@@ -44,7 +44,7 @@ This retrospective changelog covers features present in the canonical branch at 
 - Matched the main **content panel (outer)** border, corner radius, fill and padding beside the sidebar.
 - Restyled **info / warning / error / success / confirmation dialogs** with Manager-style state icons, localized text layout, themed surfaces and centered 120 px action buttons, retaining the Splitter's existing modal keyboard behavior.
 - Added UI parity regression tests; frontend test/build validation passed on both branches, and the Beta Final 2.1 WinUI browser visual smoke passed after correcting the initial 140 px modal-button mismatch to 120 px.
-- **Scope:** visual, HTML and CSS parity only. No change to resource merge/export engines or claims that Merger gameplay lag has been resolved. See PRs [#19](https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/19) and [#20](https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/20).
+- **Scope:** visual, HTML and CSS parity only. No change to resource merge/export engines or claims about player-specific storage performance. See PRs [#19](https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/19) and [#20](https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/20).
 
 ### Added — Core Splitter, Merger, and reversible operations
 
@@ -96,14 +96,16 @@ This retrospective changelog covers features present in the canonical branch at 
 - **Duplicate detection:** avoid treating shared resources or the same displayed name as proof of duplicated CC; indicate unverified same-name cases separately.
 - **TGI conflicts:** cancel ambiguous merges instead of silently choosing conflicting payload data.
 - **Source ownership and names:** retain original package-name metadata for supported Unmerge workflows, following tester feedback about names changing or being lost.
+- **Merge / Unmerge payload integrity:** read back each rebuilt TGI and compare its raw chunk bytes, compression metadata and `unknown2` against its source or manifest-preserved data before finalizing the file.
 - **Removing merged content:** preserve resources still shared by retained items and use a verified bit-for-bit backup before replacing a non-manifest source.
 - **PoseList reversal:** retain original XML/registrar resources needed for source reconstruction even when a consolidated, playable merged PoseList is produced.
 
 ### Known issues / open investigations
 
-- **Merger gameplay lag — OPEN.** GreatDaySimmer reported that the game stuttered significantly with CC merged through this tool, while the same original CCs re-merged in **s3pe** appeared to run normally. The precise cause is not yet demonstrated by a controlled same-input A/B test. Do **not** mark this issue “Fixed” yet.
+- **Skin replacement evidence — PARTIAL.** Splitter recognizes 38 adult/child EA skin texture TGIs from the supplied Cmar references and 15 EA TONE TGIs found in the installed game packages. Exact TONE matches are marked as default-replacement evidence; TONE IDs outside that compiled EA inventory are marked as probable non-default, and mixed IDs stay Unverified. This is resource-level evidence tied to the inspected EA inventory, not a guarantee for every game installation or every mixed skin package.
+- **Reported gameplay lag — environment-specific.** The report was attributed to the player's game/storage performance, not demonstrated as a regression caused by this merger. Keep it separate from merger compatibility unless a same-machine, same-storage A/B comparison shows otherwise.
 - **Catalog names — UNCONFIRMED CAUSE.** GreatDaySimmer observed some Build/Buy items without names or displaying source package filenames after unmerging through Splitter and merging with s3pe. The origin of this naming behavior has not been established.
-- **Experimental Merger compatibility changes — NOT IN THIS BRANCH.** Pull request **#18** proposes moving the private reversibility manifest away from the game's XML resource TypeID and sorting generated package index entries. As long as the PR is not merged, those proposals belong under investigation, **not** under released fixes. See https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/18.
+- **Catalog names — validation gate:** reproduce the affected Build/Buy items from the same original packages, inspect their OBJD/STBL resources before and after each merge path, then confirm the displayed names in-game. An automated package-open check alone is insufficient.
 - **Unmerge scope:** requires a valid Veiga Merge Manifest; non-manifest removal can preserve detectable shared resources but cannot reconstruct the exact original packages automatically.
 - **Performance and content compatibility:** passing automated checks or opening a DBPF file does not by itself establish smooth gameplay or proper catalog labels. Keep original CC packages and test one merged variant at a time.
 
@@ -113,7 +115,7 @@ This retrospective changelog covers features present in the canonical branch at 
   - **Suggested adding pose support** — including the impetus for the CLIP/PoseList work in this beta.
   - Provided reports and test cases about original merged/unmerged package filenames and duplicate classification.
   - Shared real-world Merger/Unmerge testing.
-  - Reported **Merger-associated lag compared with s3pe** and possibly related but as-yet-unattributed Build/Buy catalog-name differences. These are important **open bug reports**, not completed fixes.
+  - Reported a gameplay slowdown later attributed to the player's game/storage conditions, plus Build/Buy catalog-name differences that remain under investigation.
 - **Jacinda:** suggested **Shift + click** range selection and reported an export/Select All crash with hundreds of items.
 - **quietlyshout:** reported large-export RAM usage and duplicate-name export problems; suggested more compact/resizable presentation and clearer duplicate indicators.
 - **starshiphelix:** suggested **Instance ID** search for locating specific CC found through external tools.

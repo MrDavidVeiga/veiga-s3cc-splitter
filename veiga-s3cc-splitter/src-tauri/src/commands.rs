@@ -2660,17 +2660,76 @@ fn build_item(
 ) -> ResourceItem {
     let kind = kind_from_type(entry.resource_type).to_string();
     let key = key_string(entry);
-    let content_categories = content_categories_for_key(package, &key, name_map);
+    let mut content_categories = content_categories_for_key(package, &key, name_map);
+    let known_ea_skin_age = if entry.resource_type == TYPE_IMG && entry.resource_group == 0 {
+        known_ea_skin_texture_age(entry.instance)
+    } else {
+        None
+    };
+    let details = if let Some(age) = known_ea_skin_age {
+        if !content_categories.iter().any(|category| category == "Skins") {
+            content_categories.push("Skins".to_string());
+        }
+        format!(
+            "Type 0x{:08X} • Group 0x{:08X} • Textura de pele EA {age}: evidência de slot de substituição default",
+            entry.resource_type, entry.resource_group
+        )
+    } else {
+        format!(
+            "Type 0x{:08X} • Group 0x{:08X}",
+            entry.resource_type, entry.resource_group
+        )
+    };
     ResourceItem {
         label: object_display_label(package, entry, name_map),
         key,
         kind,
-        details: format!(
-            "Type 0x{:08X} • Group 0x{:08X}",
-            entry.resource_type, entry.resource_group
-        ),
+        details,
         content_categories,
     }
+}
+
+fn known_ea_skin_texture_age(instance: u64) -> Option<&'static str> {
+    const ADULT: &[u64] = &[
+        0x185D7126C73DC404, 0x1D2F81CD966E8FDB, 0x21F6BAC9B048B934,
+        0x304910BE2CB17463, 0x366FB0326A0319AB, 0x40E5744B0DBFC323,
+        0x4DB46D1662895FC1, 0x4DB46D1662895FC3, 0x503C527E546E8C5F,
+        0x598325880B644F6C, 0x59A633F6FB9D4A58, 0x629E533C0262E927,
+        0x66F8047C00C00CBB, 0x68C8D239ADDB0E02, 0x6CA41C919ECE1BE0,
+        0x6F853F0E35157E24, 0x7EDD5D417BC66680, 0xB1D30A51A5ED1903,
+        0xB4CDC208D8D51BF0, 0xB4CDC208D8D51BF2, 0xDADF32123556E4CF,
+        0xE45FCF7B35AF14CB,
+    ];
+    const CHILD: &[u64] = &[
+        0x0C922BC29347CBE7, 0x0D8C9BAD0716A2E8, 0x19D137BA2DC4D6CC,
+        0x19D137BA2DC4D6CE, 0x3A25B5F4AD0E1731, 0x4F31497B853744DF,
+        0x5A99DDFD77E6D8C6, 0x6A00EC677E971DA2, 0x75AECFABC8FE9707,
+        0x8ACF6FE36D35C202, 0xA3ADA8D8600722B8, 0xA50790B91BBD15A1,
+        0xA50790B91BBD15A3, 0xB780860913C152E6, 0xF27771ADAE43381F,
+        0xF45383776C872B5C,
+    ];
+
+    if ADULT.contains(&instance) {
+        Some("adulto")
+    } else if CHILD.contains(&instance) {
+        Some("infantil")
+    } else {
+        None
+    }
+}
+
+fn is_known_ea_skin_tone(entry: &DBPFEntry<'_>) -> bool {
+    if entry.resource_type != TYPE_SKINTONE || entry.resource_group != 0 {
+        return false;
+    }
+    const EA_TONE_INSTANCES: &[u64] = &[
+        0x15107FCE1E3B55B6, 0x262FAAF4DD56EFED, 0x2A91B8943F8375BF,
+        0x2C4A4357368204F9, 0x3A667174B5B8842D, 0x419FAADB7E084236,
+        0x4AC87CCEBDD2B1A2, 0x5ACC6BB31852D59A, 0x74CDD4F14DE5CE34,
+        0x93FF0DAF49FC1CB4, 0xB93C88CD44494517, 0xD6C2E82F80AC7338,
+        0xDC0D672E4F3DEFE8, 0xE8059D4EFFBCC3ED, 0xE8A7D5F0FEC3D90B,
+    ];
+    EA_TONE_INSTANCES.contains(&entry.instance)
 }
 
 fn build_clip_group_items(
@@ -2797,6 +2856,18 @@ fn build_skintone_group_items(
                 first.resource_type, first.resource_group
             )
         };
+        let ea_tone_count = entries
+            .iter()
+            .filter(|entry| is_known_ea_skin_tone(entry))
+            .count();
+        let classification = if ea_tone_count == entries.len() {
+            "Evidência: TONE usa ID EA conhecido (substituição default)"
+        } else if ea_tone_count == 0 {
+            "Evidência: TONE fora da base EA compilada (provável skin non-default)"
+        } else {
+            "IDs TONE mistos; classificação Unverified"
+        };
+        let details = format!("{details} • {classification}");
         let item = ResourceItem {
             label: base,
             key: joined_key,
@@ -5133,6 +5204,118 @@ pub fn collect_merge_package_files(
     Ok(result)
 }
 
+fn validate_merged_source_payloads(
+    sources: &[WritablePackage],
+    merged: &WritablePackage,
+    first_owner: &HashMap<String, (usize, usize)>,
+    pose_list_plan: Option<&PoseListMergePlan>,
+) -> Result<(), String> {
+    let merged_by_key: HashMap<String, &WritableEntry> = merged
+        .entries
+        .iter()
+        .filter(|entry| !is_manifest_tgi(entry.type_id, entry.group, entry.instance))
+        .map(|entry| (key_string_from_writable(entry), entry))
+        .collect();
+
+    for (key, (source_index, entry_index)) in first_owner {
+        if pose_list_plan
+            .map(|plan| plan.output_keys.contains(key))
+            .unwrap_or(false)
+        {
+            continue;
+        }
+        let source = sources.get(*source_index).ok_or_else(|| {
+            format!("Não foi possível validar a origem do recurso {key} no merge.")
+        })?;
+        let source_entry = source.entries.get(*entry_index).ok_or_else(|| {
+            format!("Não foi possível localizar o recurso {key} na origem do merge.")
+        })?;
+        let merged_entry = merged_by_key.get(key).ok_or_else(|| {
+            format!("Validação do merge falhou: o recurso {key} não foi gravado.")
+        })?;
+        let source_data = source
+            .get_raw_data(source_entry)
+            .map_err(|e| format!("Não foi possível validar o recurso original {key}: {e}"))?;
+        let merged_data = merged
+            .get_raw_data(merged_entry)
+            .map_err(|e| format!("Não foi possível validar o recurso mesclado {key}: {e}"))?;
+        if source_data != merged_data
+            || source_entry.file_size != merged_entry.file_size
+            || source_entry.mem_size != merged_entry.mem_size
+            || source_entry.compressed != merged_entry.compressed
+            || source_entry.unknown2 != merged_entry.unknown2
+        {
+            return Err(format!(
+                "Validação do merge falhou: os dados do recurso {key} diferem da origem."
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn validate_restored_manifest_package(
+    merged: &WritablePackage,
+    restored: &WritablePackage,
+    package_info: &ManifestPackage,
+) -> Result<(), String> {
+    let merged_by_key: HashMap<String, &WritableEntry> = merged
+        .entries
+        .iter()
+        .filter(|entry| !is_manifest_tgi(entry.type_id, entry.group, entry.instance))
+        .map(|entry| (key_string_from_writable(entry), entry))
+        .collect();
+    let restored_by_key: HashMap<String, &WritableEntry> = restored
+        .entries
+        .iter()
+        .map(|entry| (key_string_from_writable(entry), entry))
+        .collect();
+
+    for resource in &package_info.resources {
+        let merged_entry = merged_by_key.get(&resource.key).ok_or_else(|| {
+            format!("Validação do Unmerge falhou: {} perdeu {}.", package_info.name, resource.key)
+        })?;
+        let restored_entry = restored_by_key.get(&resource.key).ok_or_else(|| {
+            format!("Validação do Unmerge falhou: {} não contém {}.", package_info.name, resource.key)
+        })?;
+        let expected = merged
+            .get_raw_data(merged_entry)
+            .map_err(|e| format!("Não foi possível validar {}: {e}", resource.key))?;
+        let actual = restored
+            .get_raw_data(restored_entry)
+            .map_err(|e| format!("Não foi possível validar {}: {e}", resource.key))?;
+        if expected != actual
+            || merged_entry.file_size != restored_entry.file_size
+            || merged_entry.mem_size != restored_entry.mem_size
+            || merged_entry.compressed != restored_entry.compressed
+            || merged_entry.unknown2 != restored_entry.unknown2
+        {
+            return Err(format!(
+                "Validação do Unmerge falhou: os dados restaurados de {} diferem do merged.",
+                resource.key
+            ));
+        }
+    }
+
+    for resource in &package_info.preserved_resources {
+        let restored_entry = restored_by_key.get(&resource.key).ok_or_else(|| {
+            format!("Validação do Unmerge falhou: {} não contém {} preservado.", package_info.name, resource.key)
+        })?;
+        let expected = STANDARD.decode(&resource.data_base64).map_err(|e| {
+            format!("Metadado preservado inválido em {}: {e}", resource.key)
+        })?;
+        let actual = restored
+            .get_uncompressed_data(restored_entry)
+            .map_err(|e| format!("Não foi possível validar {}: {e}", resource.key))?;
+        if expected != actual || resource.unknown2 != restored_entry.unknown2 {
+            return Err(format!(
+                "Validação do Unmerge falhou: o recurso preservado {} foi alterado.",
+                resource.key
+            ));
+        }
+    }
+    Ok(())
+}
+
 #[tauri::command]
 pub fn merge_packages_with_manifest(
     payload: MergePackagesPayload,
@@ -5418,6 +5601,16 @@ pub fn merge_packages_with_manifest(
         .map(key_string_from_writable)
         .collect();
     rebuilt_manifest.validate_keys(&available_keys)?;
+    if let Err(error) = validate_merged_source_payloads(
+        &sources,
+        &rebuilt,
+        &first_owner,
+        pose_list_plan.as_ref(),
+    ) {
+        drop(rebuilt);
+        let _ = remove_file(&temp_path);
+        return Err(error);
+    }
     drop(rebuilt);
 
     rename(&temp_path, &output_path).map_err(|e| {
@@ -5580,10 +5773,19 @@ pub fn restore_manifest_packages(
         drop(out_f);
         drop(out_pkg);
 
-        if let Err(error) = WritablePackage::load(&temp_path) {
+        let restored = match WritablePackage::load(&temp_path) {
+            Ok(package) => package,
+            Err(error) => {
+                let _ = remove_file(&temp_path);
+                return Err(format!("Package restaurado inválido ({}): {error}", file_name));
+            }
+        };
+        if let Err(error) = validate_restored_manifest_package(&source, &restored, package_info) {
+            drop(restored);
             let _ = remove_file(&temp_path);
-            return Err(format!("Package restaurado inválido ({}): {error}", file_name));
+            return Err(error);
         }
+        drop(restored);
 
         let mut duplicate_path = None;
         for existing_path in &existing_packages {

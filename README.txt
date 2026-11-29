@@ -73,6 +73,10 @@ The duplicate detector considers the logical item and its detected related resou
 
 Package naming metadata, Veiga Merge Manifest metadata, and thumbnails are not used as proof that two logical CC items are duplicates.
 
+Skin replacement evidence
+
+The Splitter recognizes 38 adult and child EA skin texture TGIs from the supplied Cmar reference files and 15 EA TONE TGIs found in the installed game packages. Exact EA TONE matches are marked as default-replacement evidence; TONE IDs outside that compiled inventory are marked as probable non-default. Mixed TONE IDs remain Unverified. These are resource-level findings tied to the inspected EA inventory, not a guarantee for every game installation or every mixed skin package.
+
 If an unusual item cannot be analyzed safely, duplicate analysis does not block the normal package scan.
 
 Merger mode
@@ -82,7 +86,8 @@ Merger mode combines two or more supported package sources into a new merged pac
 - deduplicates identical shared TGI resources;
 - rejects a TGI conflict when the same key has different data;
 - writes a Veiga Merge Manifest into the result;
-- preserves the original package names and per-source metadata needed by the supported reversible workflow.
+- preserves the original package names and per-source metadata needed by the supported reversible workflow;
+- checks rebuilt resource bytes and DBPF metadata against their sources before finalizing.
 
 Merged package actions
 
@@ -93,6 +98,7 @@ For a valid Veiga Merge Manifest, the tool uses the recorded package ownership a
 Without a valid Veiga Merge Manifest, the same Remove from Merged action removes the selected logical content and associated resources that the Splitter can determine are safe to remove, while preserving detected shared dependencies. In this case, the X/X confirmation represents selected logical items versus the logical items detected in the loaded package. Because original package ownership is unavailable, this removal is not automatically reversible. A bit-for-bit backup of the original is created and verified before replacement.
 
 Unmerge is the only merged-package action that remains exclusive to packages with a valid Veiga Merge Manifest. It rebuilds the recorded original packages using their preserved names.
+Before writing each restored package, Unmerge checks that resource bytes and DBPF metadata match the merged source or preserved manifest data.
 
 Important notes
 
@@ -132,7 +138,7 @@ Special thanks to:
 
 - Jacinda — Shift + click range-selection suggestion and large Select All/export crash report.
 - quietlyshout — large-export RAM feedback, duplicate-name export issues, and interface/duplicate-handling suggestions.
-- GreatDaySimmer (greatdaysimmer) — suggested adding pose support (CLIP/PoseList), contributed merged/unmerged naming feedback, real-world Merger/Unmerge testing and duplicate-detection cases, and reported game lag with this Merger compared to s3pe (still under investigation).
+- GreatDaySimmer (greatdaysimmer) — suggested adding pose support (CLIP/PoseList), contributed merged/unmerged naming feedback, real-world Merger/Unmerge testing and duplicate-detection cases, and reported a slowdown attributed to the player's game/storage conditions. Build/Buy catalog-name reports remain under investigation.
 - starshiphelix — Instance ID search suggestion.
 
 Thank you
