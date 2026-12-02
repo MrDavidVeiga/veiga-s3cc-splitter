@@ -21,9 +21,9 @@ test("V2.0.0 is the final application and Rust package version", () => {
   assert.equal(lock.packages[""].version, "2.0.0");
   assert.equal(tauri.version, "2.0.0");
   for (const path of rustManifests) {
-    assert.match(read(path), /^version = "2\\.0\\.0"$/m, path);
+    assert.match(read(path), /^version = "2\.0\.0"$/m, path);
   }
-  assert.equal((html.match(/<title>([^<]+)<\\/title>/) || [])[1], "Veiga's S3CC Splitter V2.0.0");
+  assert.equal((html.match(/<title>([^<]+)<\/title>/) || [])[1], "Veiga's S3CC Splitter V2.0.0");
   assert.equal(tauri.app.windows[0].title, "Veiga's S3CC Splitter V2.0.0");
 });
 
@@ -34,10 +34,10 @@ test("V2.0.0 preserves Splitter, Merger, thumbnails and animated progress", () =
   assert.match(html, /id="splitter-workspace"/);
   assert.match(html, /id="merger-workspace"/);
   assert.match(html, /id="merger-run-btn"/);
-  assert.match(app, /function renderMergerSources\\(/);
-  assert.match(app, /function removeSelectionFromMerged\\(/);
+  assert.match(app, /function renderMergerSources\(/);
+  assert.match(app, /function removeSelectionFromMerged\(/);
   assert.match(app, /thumbBase64/);
   assert.match(app, /noPreviewImage/);
-  assert.match(css, /#merger-workspace:not\\(\\.hidden\\):has\\(#merger-source-list:empty\\)/);
+  assert.match(css, /#merger-workspace:not\(\.hidden\):has\(#merger-source-list:empty\)/);
   assert.match(css, /splitter-busy-marquee/);
 });
