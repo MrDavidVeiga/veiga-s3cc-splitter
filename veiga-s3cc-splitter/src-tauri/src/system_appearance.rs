@@ -25,7 +25,9 @@ impl SystemAppearance {
     }
 }
 
-#[cfg(target_os = "windows")]
+// WinRT appearance APIs are unavailable on some Windows Server runners. The
+// application uses this API at runtime; unit tests exercise the fallback.
+#[cfg(all(target_os = "windows", not(test)))]
 fn windows_appearance() -> Option<SystemAppearance> {
     use windows::UI::Color;
     use windows::UI::ViewManagement::{UIColorType, UISettings};
@@ -132,8 +134,10 @@ fn linux_appearance() -> SystemAppearance {
 
 #[tauri::command]
 pub fn get_system_appearance() -> SystemAppearance {
-    #[cfg(target_os = "windows")]
+    #[cfg(all(target_os = "windows", not(test)))]
     { return windows_appearance().unwrap_or_else(|| SystemAppearance::fallback("windows-fallback")); }
+    #[cfg(all(target_os = "windows", test))]
+    { return SystemAppearance::fallback("windows-test"); }
     #[cfg(target_os = "macos")]
     { return macos_appearance(); }
     #[cfg(target_os = "linux")]
