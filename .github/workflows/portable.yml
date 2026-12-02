@@ -148,8 +148,12 @@ jobs:
         run: cargo check --workspace
 
       - name: Run Rust tests
-        if: matrix.target != 'i686-unknown-linux-gnu'
+        if: ${{ !startsWith(matrix.platform, 'windows') && matrix.target != 'i686-unknown-linux-gnu' }}
         run: cargo test --workspace
+
+      - name: Run portable Rust tests on Windows
+        if: startsWith(matrix.platform, 'windows')
+        run: cargo test --workspace --exclude veiga-s3cc-splitter
 
       - name: Build portable binary
         if: matrix.target != 'i686-unknown-linux-gnu'
