@@ -1,13 +1,12 @@
 # Changelog — Veiga's S3CC Splitter
 
-## Beta 2 — Veiga's S3CC Splitter v2.0.0
+## V2.0.0 — Final release
 
-**Current development branch:** beta/v2.0.0-beta2  
-**Previous historical branch:** beta-final/v2.1.0  
-**Lineage:** former Beta 3 (previously labeled 2.2.0 / “Beta 3”), now officially **Beta 2 v2.1.0**.  
-**Documentation consolidated:** 2026-10-22 (this is NOT an invented release date).
+**Release branch:** `main`
 
-This retrospective changelog covers features present in the canonical branch at documentation time. It does not imply that the code changes were all made on this date, that all platforms have passed final acceptance, or that experimental changes proposed in other branches were released. “Beta Final” is the name of the active beta line, not a claim of production readiness.
+**Version:** `2.0.0` across the Tauri app and Rust workspace.
+
+This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
 ### WinUI 3 — padronização de geometria e controles (2026-10-22)
 
@@ -22,15 +21,15 @@ This retrospective changelog covers features present in the canonical branch at 
 - **Splitter:** "Selecione ou arraste um arquivo aqui".
 - **Merger:** "Selecione ou arraste pastas ou arquivos aqui".
 - Preserve the icon and the separate **`.package • .dbc`** format line under both instructions, including when switching between Portuguese, English, and Spanish.
-- Beta 2 keeps its established drop behavior; this is a wording/layout consistency change only, with no changes to package parsing or merging.
+- V2.0.0 keeps its established drop behavior; this is a wording/layout consistency change only, with no changes to package parsing or merging.
 - Added regression coverage for all three language strings and the format-line DOM structure.
 
-### Beta naming and file chooser (2026-10-22)
+### Version metadata and file chooser (2026-10-22)
 
-- User-facing title standardized to **Veiga's S3CC Splitter v2.0.0 | Beta 2**, with no former "Versão Beta Final" suffix. Both betas target the same future integrated **v2.0.0** release.
-- Canonical development branch is now `beta/v2.0.0-beta2`, while older beta-final/build branches are retained for historical reference.
+- User-facing title standardized to **Veiga's S3CC Splitter V2.0.0** for the final release.
+- The final release is built from `main`; older development branches are retained as historical references.
 - Native Splitter and Merger **Open** file dialog filter label changed from **Package** to **`*.package`**. Supported extensions remain `.package` and `.dbc`; source selection capabilities are otherwise unchanged.
-- Application metadata and test expectations use v2.0.0 in this Beta 2 branch, including npm, Tauri and Cargo. Builds must identify **Beta 2** to avoid confusion with the other beta until the final merge.
+- Application metadata and test expectations use **2.0.0** in npm, Tauri, and every Rust workspace crate. Portable packages identify **V2.0.0** and their platform.
 
 ### Improved — Manager WinUI 3 layout parity (2026-10-22)
 
@@ -125,14 +124,15 @@ Names above credit the **specific suggestion, bug report, or test**, not exclusi
 
 ### Builds, versioning, and history
 
-- **v2.1.0 (Beta 2 / Versão Beta Final 2.1)** replaces the historical **Beta 3** label; its canonical branch is **beta-final/v2.1.0**.
-- **v2.0.0 (Beta 1 / Versão Beta Final 2.0)** is the separate, canonical unified Beta 1 + former Beta 2 line; see its own CHANGELOG.md.
+- Earlier development snapshots used temporary labels and branches; those names are not part of the final V2.0.0 release.
+- **V2.0.0** is the current final release and contains the integrated Splitter, Merger, CLIP/Pose List, and manifest-backed Unmerge features.
 - **v1.0.0 (historical initial release):** desktop Splitter package opening, resource selection and export, supported previews, and early portable/release workflows.
-- The source contains GitHub workflows covering supported Windows, Linux, and macOS target architectures. Availability of a workflow is not a promise of successful builds on all platforms.
-- Older build/v2.1.0 and build/v2.2.0 branches remain for historical reference. Future 2.1 improvements should start at **beta-final/v2.1.0** and remain isolated until reviewed/tested.
+- The release workflow builds eight Windows, Linux, and macOS targets. Each release ZIP includes its executable, README.txt, and LICENSE.txt.
+- Older development branches remain for historical reference. New work starts from `main`.
 
 ### Documentation policy
 
-- The branch README.txt describes capabilities and testing context; BETA_FINAL.md records canonical branch names.
+- README.txt describes the released capabilities; RELEASE_V2.0.0.md records the platform package contents.
 - Add each accepted change to this changelog with one of these statuses: **Added**, **Improved**, **Fixed**, **Known issue**, or **Experimental / pending**.
 - Credit community members for suggestions, reports, or testing where identified by a source. Record the bug report separately from its eventual verified fix. Do not backdate undated historical changes.
+

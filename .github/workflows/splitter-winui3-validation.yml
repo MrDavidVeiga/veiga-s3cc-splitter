@@ -1,12 +1,14 @@
-name: Beta 2 v2.0.0 - WinUI3 validation
+name: V2.0.0 - WinUI3 validation
 on:
   push:
     branches:
-      - beta/v2.0.0-beta2
+      - main
     paths:
       - ".github/workflows/splitter-winui3-validation.yml"
-      - "BETAS_ATUAIS.md"
-      - "BETA_FINAL.md"
+      - "RELEASE_V2.0.0.md"
+      - "VERSION_HISTORY.md"
+      - "README.txt"
+      - "CHANGELOG.md"
       - "veiga-s3cc-splitter/**"
       - "sims3-core/**"
       - "sims3-pack/**"
@@ -162,13 +164,16 @@ jobs:
             Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
           if (-not $exe) { throw 'Portable Splitter exe was not generated' }
           New-Item -ItemType Directory -Path 'portable' -Force | Out-Null
-          Copy-Item -LiteralPath $exe.FullName -Destination 'portable/Veigas_S3CC_Splitter_WinUI3_Windows_x64.exe'
-          $sha = (Get-FileHash -Algorithm SHA256 'portable/Veigas_S3CC_Splitter_WinUI3_Windows_x64.exe').Hash
+          Copy-Item -LiteralPath $exe.FullName -Destination 'portable/Veigas_S3CC_Splitter_V2.0.0_WinUI3_Windows_x64.exe'
+          Copy-Item -LiteralPath 'README.txt' -Destination 'portable/README.txt'
+          Copy-Item -LiteralPath 'LICENSE.txt' -Destination 'portable/LICENSE.txt'
+          $sha = (Get-FileHash -Algorithm SHA256 'portable/Veigas_S3CC_Splitter_V2.0.0_WinUI3_Windows_x64.exe').Hash
           "Commit: ${{ github.sha }}" | Set-Content -Path 'portable/BUILD_INFO.txt'
-          "Version: 2.0.0 | Beta 2 | WinUI 3" | Add-Content -Path 'portable/BUILD_INFO.txt'
-          "$sha  Veigas_S3CC_Splitter_WinUI3_Windows_x64.exe" | Set-Content -Path 'portable/SHA256SUMS.txt'
+          "Version: V2.0.0 | WinUI 3" | Add-Content -Path 'portable/BUILD_INFO.txt'
+          "$sha  Veigas_S3CC_Splitter_V2.0.0_WinUI3_Windows_x64.exe" | Set-Content -Path 'portable/SHA256SUMS.txt'
       - uses: actions/upload-artifact@v7
         with:
-          name: Veigas_S3CC_Splitter_v2.0.0_Beta2_WinUI3_Windows_x64
+          name: Veigas_S3CC_Splitter_V2.0.0_WinUI3_Windows_x64
           path: portable/
           retention-days: 14
+
