@@ -119,13 +119,14 @@ jobs:
           cache: npm
           cache-dependency-path: veiga-s3cc-splitter/package-lock.json
 
-      - name: Install Rust stable
+      # Rust 1.100 changed never-type fallback; sims3-cli's ashpd 0.8.1 still depends on the old behavior.
+      - name: Install Rust 1.99
         if: matrix.target == ''
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@1.99.0
 
-      - name: Install Rust stable with target
+      - name: Install Rust 1.99 with target
         if: matrix.target != ''
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@1.99.0
         with:
           targets: ${{ matrix.target }}
 
