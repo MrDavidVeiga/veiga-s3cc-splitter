@@ -439,7 +439,7 @@ html[data-theme-choice="mean-girls"] body.release-v1 .winui-caption-buttons butt
 html[data-theme-choice="mean-girls"] body.release-v1 .winui-caption-buttons button:active {
   background:rgba(255,255,255,.06);
 }
-/* Beta 1/2/3 result controls: list actions below CC list; selection above preview. */
+/* Result controls: list actions below CC list; selection above preview. */
 body.release-v1 #results-state:not(.hidden) {
   display:flex;
   flex-direction:column;
@@ -619,7 +619,7 @@ body.release-v1 #results-state .results-footer-actions > button {
   body.release-v1 #results-state .preview-card {display:none;}
 }
 
-/* Beta layout correction: keep action buttons on one row under the CC list. */
+/* Layout correction: keep action buttons on one row under the CC list. */
 body.release-v1 #results-state .results-list-column {
   container-type:inline-size;
 }

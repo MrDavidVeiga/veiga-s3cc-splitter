@@ -1,6 +1,6 @@
 # Padrão WinUI 3 — Manager, Packer e Splitter
 
-**Aplicação:** as branches de desenvolvimento/beta do projeto usam a mesma camada visual `src/winui3-strict.css`, carregada **por último** em `index.html`.
+**Aplicação:** as branches de desenvolvimento do projeto usam a mesma camada visual `src/winui3-strict.css`, carregada **por último** em `index.html`.
 
 ## Fonte oficial
 
@@ -29,7 +29,7 @@ A documentação WinUI 3 utiliza:
 - A camada CSS **não substitui** a implementação por controles nativos WinUI 3. Estes aplicativos continuam usando suas tecnologias web/Tauri; efeitos do sistema operacional como Mica real e comportamento nativo exato requerem integração ou migração específica para Windows App SDK.
 - Conclusão de um teste estático não equivale a aprovação de todas as telas. Qualquer desvio visual ou de interação precisa de correção e teste antes de declarar fidelidade completa.
 
-## Política para próximas betas
+## Política para próximas versões
 
 Manter `src/winui3-strict.css` e seu teste alinhados entre as versões. Não restabelecer raios históricos (10/11/12/16/18/20/24 px) em superfícies que correspondem aos controles padronizados. Não uniformizar artificialmente indicadores circulares, avatares ou outros símbolos cuja geometria é intencionalmente distinta.
 

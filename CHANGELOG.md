@@ -42,7 +42,7 @@ This changelog covers the features included in the final V2.0.0 release. Earlier
 - Restored the Manager's **WinUI 3 native Fluent scrollbar** (12 px stable channel; 4 px resting thumb inset, 2 px on hover, 1 px when pressed) for resources, Merger inputs, preview and filter dropdown.
 - Matched the main **content panel (outer)** border, corner radius, fill and padding beside the sidebar.
 - Restyled **info / warning / error / success / confirmation dialogs** with Manager-style state icons, localized text layout, themed surfaces and centered 120 px action buttons, retaining the Splitter's existing modal keyboard behavior.
-- Added UI parity regression tests; frontend test/build validation passed on both branches, and the Beta Final 2.1 WinUI browser visual smoke passed after correcting the initial 140 px modal-button mismatch to 120 px.
+- Added UI parity regression tests; frontend test/build validation passed on both branches, and the WinUI browser visual smoke passed after correcting the initial 140 px modal-button mismatch to 120 px.
 - **Scope:** visual, HTML and CSS parity only. No change to resource merge/export engines or claims about player-specific storage performance. See PRs [#19](https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/19) and [#20](https://github.com/MrDavidVeiga/veiga-s3cc-splitter/pull/20).
 
 ### Added — Core Splitter, Merger, and reversible operations
@@ -111,7 +111,7 @@ This changelog covers the features included in the final V2.0.0 release. Earlier
 ### Community contributions — specific credit for ideas, reports and tests
 
 - **GreatDaySimmer (greatdaysimmer):**
-  - **Suggested adding pose support** — including the impetus for the CLIP/PoseList work in this beta.
+  - **Suggested adding pose support** — including the impetus for the CLIP/PoseList work in this release.
   - Provided reports and test cases about original merged/unmerged package filenames and duplicate classification.
   - Shared real-world Merger/Unmerge testing.
   - Reported a gameplay slowdown later attributed to the player's game/storage conditions, plus Build/Buy catalog-name differences that remain under investigation.
