@@ -7,3 +7,10 @@ members = [
 ]
 
 resolver = "2"
+
+# Smaller, faster portable builds. No panic = "abort": the apps catch
+# panics while reading damaged packages/thumbnail caches (catch_unwind).
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

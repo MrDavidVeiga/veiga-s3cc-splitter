@@ -1081,27 +1081,6 @@ fn selection_export_root(
     PathBuf::from(destination_folder).join(stem)
 }
 
-fn selection_reveal_root(
-    package: &DBPF<'_>,
-    destination_folder: &str,
-    base_key: &str,
-    name_map: &BTreeMap<u64, String>,
-) -> PathBuf {
-    if let Ok(parts) = parse_key(first_compound_key(base_key)) {
-        if parts.resource_type == TYPE_FACE {
-            return PathBuf::from(destination_folder).join("Sliders");
-        }
-        if let Some(entry) = package
-            .entry_index(parts.resource_type, parts.resource_group, parts.instance)
-            .and_then(|index| package.files.get(index))
-        {
-            if let Some(info) = casp_folder_info(entry, name_map) {
-                return PathBuf::from(destination_folder).join(info.main_category);
-            }
-        }
-    }
-    PathBuf::from(destination_folder)
-}
 
 fn multi_export_root(destination_folder: &str, package_path: &str) -> PathBuf {
     let package_name = Path::new(package_path)
@@ -4710,13 +4689,6 @@ fn read_valid_merge_manifest_from_dbpf(package: &DBPF<'_>) -> Option<MergeManife
     Some(manifest)
 }
 
-fn require_valid_veiga_merge_manifest(package: &DBPF<'_>) -> Result<(), String> {
-    if read_valid_merge_manifest_from_dbpf(package).is_some() {
-        Ok(())
-    } else {
-        Err("Remove from Merged requer um Veiga Merge Manifest válido.".to_string())
-    }
-}
 
 fn unique_backup_directory(destination: &Path, stem: &str) -> PathBuf {
     let base = destination.join(format!("{stem}_backup"));
@@ -6582,32 +6554,6 @@ fn zip_raw_from_loaded(
     Ok(zip_path.display().to_string())
 }
 
-fn reveal_in_file_manager(path: &Path) {
-    let target = if path.exists() {
-        path.to_path_buf()
-    } else if let Some(parent) = path.parent() {
-        if parent.exists() {
-            parent.to_path_buf()
-        } else {
-            return;
-        }
-    } else {
-        return;
-    };
-
-    #[cfg(target_os = "windows")]
-    {
-        let _ = Command::new("explorer").arg(target).spawn();
-    }
-    #[cfg(target_os = "macos")]
-    {
-        let _ = Command::new("open").arg(target).spawn();
-    }
-    #[cfg(all(unix, not(target_os = "macos")))]
-    {
-        let _ = Command::new("xdg-open").arg(target).spawn();
-    }
-}
 
 fn create_clone_package(payload: &ExportSelectionPayload) -> Result<(String, usize), String> {
     let destination_dir = PathBuf::from(&payload.destination_folder);

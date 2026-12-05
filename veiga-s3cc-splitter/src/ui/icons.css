@@ -1,0 +1,43 @@
+/*
+ * Interface icons shared by Veiga's S3CC Splitter and Veiga's S3CC Packer.
+ * Replaces the Font Awesome web font (only a handful of glyphs were used, but
+ * the whole font set was bundled). Same class names, so the JavaScript that
+ * swaps fa-angle-down / fa-angle-up keeps working. Icons are SVG masks filled
+ * with currentColor, matching the stroke style of the action-button icons.
+ */
+.fa-solid,
+.fa-regular {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  line-height:1;
+  font-style:normal;
+  vertical-align:-0.125em;
+  flex-shrink:0;
+  background-color:currentColor;
+  -webkit-mask:var(--ui-icon) center/contain no-repeat;
+  mask:var(--ui-icon) center/contain no-repeat;
+}
+
+.fa-angle-down {--ui-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 6l4.5 4.5L12.5 6'/></svg>");width:.875em;}
+.fa-angle-up {--ui-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 10L8 5.5l4.5 4.5'/></svg>");width:.875em;}
+.fa-arrow-left {--ui-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M13 8H3.5M7.5 4L3.5 8l4 4'/></svg>");width:.875em;}
+.fa-magnifying-glass {--ui-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='7' r='4.5'/><path d='M10.4 10.4L14 14'/></svg>");width:1em;}
+.fa-floppy-disk {--ui-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2.5h8l2.5 2.5v8.5H3z'/><path d='M5.5 2.5v3h4.5v-3M5.5 13.5v-4h5v4'/></svg>");width:.875em;}
+.fa-image {--ui-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='12' height='10' rx='1.5'/><circle cx='6' cy='6.5' r='1.2'/><path d='M2.5 12l3.5-3.5 2.5 2.5 2-2 3 3'/></svg>");width:1em;}
+
+/* Status symbol of the app's message dialogs (info / success / warning / error). */
+.app-modal-icon::before {
+  content:"";
+  display:block;
+  width:22px;
+  height:22px;
+  background-color:currentColor;
+  -webkit-mask:var(--ui-modal-icon) center/contain no-repeat;
+  mask:var(--ui-modal-icon) center/contain no-repeat;
+}
+.app-modal-icon {--ui-modal-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='6.5'/><path d='M8 7.2v4'/><path d='M8 4.8h.01' stroke-width='2.4'/></svg>");}
+[data-modal-kind="success"] .app-modal-icon {--ui-modal-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='6.5'/><path d='M5.2 8.2l2 2 3.6-4'/></svg>");}
+[data-modal-kind="warning"] .app-modal-icon,
+[data-modal-kind="confirm"] .app-modal-icon {--ui-modal-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2.2L14.5 13.5h-13z'/><path d='M8 6.5v3.2'/><path d='M8 11.6h.01' stroke-width='2.4'/></svg>");}
+[data-modal-kind="error"] .app-modal-icon {--ui-modal-icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='6.5'/><path d='M8 4.6v4.2'/><path d='M8 11.2h.01' stroke-width='2.4'/></svg>");}

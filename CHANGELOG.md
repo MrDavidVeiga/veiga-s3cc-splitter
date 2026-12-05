@@ -8,6 +8,12 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### Performance and cleanup (2026-12-05)
+
+- **Smaller executables:** release builds use link-time optimization, one codegen unit and stripped symbols.
+- **Icons without a web font:** Font Awesome (all icon fonts bundled for two arrows and four dialog symbols) replaced by SVG masks in `src/ui/icons.css`, shared with S3CC Packer.
+- Removed three unused functions and the unused `sha2`, `generic-array` and `thiserror` dependencies of the package crates.
+
 ### WinUI 3 — padronização de geometria e controles (2026-10-22)
 
 - Aplicada a camada compartilhada `src/winui3-strict.css` por último, seguindo a [geometria Microsoft Windows 11](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/geometry): **4 px** em controles/listas, **8 px** em overlays/dialogs, **0 px** em faces encaixadas.
