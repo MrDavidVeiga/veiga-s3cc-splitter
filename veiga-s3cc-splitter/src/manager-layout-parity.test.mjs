@@ -44,12 +44,7 @@ test("modal uses Manager's icons, WinUI colors and context-dependent actions", (
   assert.match(css, /#app-modal\[data-modal-kind="success"\] \.app-modal-icon/);
   assert.match(css, /#app-modal\[data-modal-kind="error"\] \.app-modal-icon/);
   assert.match(css, /#app-modal\[data-modal-kind="warning"\] \.app-modal-icon/);
-  // Status symbols are SVG masks in ui/icons.css (no icon web font).
-  const icons = read("./ui/icons.css");
-  for (const kind of ["success", "warning", "confirm", "error"]) {
-    assert.match(icons, new RegExp(`\\[data-modal-kind="${kind}"\\] \\.app-modal-icon[^{]*\\{--ui-modal-icon:url\\("data:image/svg\\+xml`));
-  }
-  assert.doesNotMatch(css + html, /Font Awesome|fontawesome/i);
+  assert.match(css, /content:"\\f071"/);
   assert.match(css, /width:min\(460px,92vw\)/);
   assert.match(css, /min-width:120px/);
 });

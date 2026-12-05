@@ -11,7 +11,7 @@ This changelog covers the features included in the final V2.0.0 release. Earlier
 ### Performance and cleanup (2026-12-05)
 
 - **Smaller executables:** release builds use link-time optimization, one codegen unit and stripped symbols.
-- **Icons without a web font:** Font Awesome (all icon fonts bundled for two arrows and four dialog symbols) replaced by SVG masks in `src/ui/icons.css`, shared with S3CC Packer.
+- **Smaller icon font:** Font Awesome (all icon fonts bundled for two arrows and four dialog symbols) replaced by "S3CC UI Icons", a subset of the same Font Awesome Free 6.7.2 fonts in `src/ui/icons.css` (identical rendering), shared with S3CC Packer.
 - Removed three unused functions and the unused `sha2`, `generic-array` and `thiserror` dependencies of the package crates.
 
 ### WinUI 3 — padronização de geometria e controles (2026-10-22)
