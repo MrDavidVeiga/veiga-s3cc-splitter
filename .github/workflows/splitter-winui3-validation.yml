@@ -81,8 +81,16 @@ jobs:
           # cargo's library test harness is a separate exe without that manifest.
           # Without it, a test harness importing TaskDialogIndirect from comctl32
           # exits before any tests run (0xC0000139). Keep the tests enabled.
-          cargo test --locked --workspace --no-run
+          # Ask cargo where the test executables are: newer toolchains no longer
+          # place them in target\debug\deps, so a hard-coded folder finds nothing.
+          $cargoMessages = cargo test --locked --workspace --no-run --message-format=json
           if ($LASTEXITCODE -ne 0) { throw 'Rust tests did not compile' }
+          $testExecutablePaths = @($cargoMessages |
+            Where-Object { $_.StartsWith('{') } |
+            ForEach-Object { $_ | ConvertFrom-Json } |
+            Where-Object { $_.reason -eq 'compiler-artifact' -and $_.executable -and $_.target.name -like 'veiga_s3cc_splitter*' } |
+            ForEach-Object { $_.executable } |
+            Sort-Object -Unique)
 
           $sdkBin = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
           $mt = Get-ChildItem -LiteralPath $sdkBin -Filter mt.exe -File -Recurse |
@@ -104,7 +112,7 @@ jobs:
           </assembly>
           '@ | Set-Content -LiteralPath $manifestPath -Encoding utf8
 
-          $testExecutables = @(Get-ChildItem -LiteralPath 'target\debug\deps' -Filter 'veiga_s3cc_splitter*.exe' -File)
+          $testExecutables = @($testExecutablePaths | ForEach-Object { Get-Item -LiteralPath $_ })
           if ($testExecutables.Count -eq 0) { throw 'Splitter Rust test executables were not found' }
           foreach ($testExe in $testExecutables) {
             Write-Host "Embedding Common Controls v6 manifest: $($testExe.Name)"

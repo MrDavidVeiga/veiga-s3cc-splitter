@@ -15,9 +15,9 @@ test("native open-dialog labels are *.package in both Splitter and Merger", () =
   assert.match(source, /async function pickMergerPackages\(/);
 });
 
-test("visible title and runtime title share the same release version and beta number", () => {
-  const n = /Beta 1/.test(tauri.app.windows[0].title) ? 1 : 2;
-  const expected = "Veiga's S3CC Splitter v2.0.0 | Beta " + n;
+test("visible title and runtime title share the final V2.0.0 release identity", () => {
+  // V2.0.0 is the final release: the "v2.0.0 | Beta N" titles were retired.
+  const expected = "Veiga's S3CC Splitter V2.0.0";
   assert.equal(tauri.version, "2.0.0");
   assert.equal(tauri.app.windows[0].title, expected);
   assert.equal((html.match(/<title>([^<]+)<\/title>/) || [])[1], expected);
