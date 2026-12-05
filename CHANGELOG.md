@@ -75,7 +75,7 @@ This changelog covers the features included in the final V2.0.0 release. Earlier
 ### Added — Resource thumbnail fallback
 
 - Prefer an embedded thumbnail linked to the selected resource whenever it is usable.
-- When a normal resource lacks a package thumbnail, search supported game thumbnail-cache packages under the actual Documents/The Sims 3/Thumbnails directory: **CASThumbnails.package**, **ObjectThumbnails.package**, and **DownloadsThumbnails.package**.
+- When a normal resource lacks a package thumbnail, search supported game thumbnail-cache packages under the actual The Sims 3 user-data folder's Thumbnails directory — including localized folder names (Os Sims 3, Los Sims 3, Les Sims 3, Die Sims 3…) and Documents redirected to OneDrive, using the same discovery as S3CC Packer, with Documents/Electronic Arts/The Sims 3 kept as fallback: **CASThumbnails.package**, **ObjectThumbnails.package**, and **DownloadsThumbnails.package**.
 - Try the most relevant cache first and identify candidates by Instance ID. If neither embedded nor external thumbnails match, the preview is unavailable or shows the interface's established llama fallback where applicable; no unrelated image should be treated as a match.
 
 ### Improved — Performance and user interface

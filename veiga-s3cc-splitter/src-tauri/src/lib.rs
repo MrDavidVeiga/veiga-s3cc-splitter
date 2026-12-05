@@ -1,4 +1,5 @@
 mod commands;
+mod game_paths;
 mod merge_manifest;
 mod system_appearance;
 

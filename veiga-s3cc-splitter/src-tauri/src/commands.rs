@@ -3088,6 +3088,16 @@ fn find_preview_base64(package: &DBPF<'_>, key: ResourceKeyParts) -> Option<Stri
 }
 
 fn sims3_thumbnails_dir(app: &AppHandle) -> Option<PathBuf> {
+    // The user-data folder is localized (Os Sims 3, Los Sims 3, Die Sims 3...)
+    // and Documents may be redirected to OneDrive. Use the same discovery as
+    // S3CC Packer, then keep the original English Documents path as fallback.
+    if let Some(path) = crate::game_paths::resolve_root(app, None)
+        .ok()
+        .map(|root| root.join("Thumbnails"))
+        .filter(|path| path.is_dir())
+    {
+        return Some(path);
+    }
     let documents = app.path().document_dir().ok()?;
     let path = documents
         .join("Electronic Arts")
