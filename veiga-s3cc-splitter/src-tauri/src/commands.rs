@@ -8548,13 +8548,30 @@ mod remove_selected_tests {
         let package = DBPF::new(&mmap).unwrap();
         assert!(!package.files.iter().any(|entry| entry.resource_type == TYPE_KEY));
         let name_map = package_resource_names(&package);
-        assert_eq!(name_map.get(&tone_a).map(String::as_str), Some("GLAM SKIN_custom_0"));
-        assert_eq!(name_map.get(&tone_b).map(String::as_str), Some("PYXIS_custom_1"));
+        // Tones (manifest anchors) are named after their source package;
+        // the other resources get their names back from the preserved _KEY.
+        assert_eq!(name_map.get(&tone_a).map(String::as_str), Some("Glam Skin"));
+        assert_eq!(name_map.get(&tone_b).map(String::as_str), Some("Pyxis"));
+        assert_eq!(name_map.get(&dds_a).map(String::as_str), Some("GLAM SKIN_afBody_m"));
         let labels: Vec<String> = build_skintone_group_items(&package, "", &name_map)
             .into_iter()
             .map(|item| item.label)
             .collect();
-        assert_eq!(labels, vec!["GLAM SKIN".to_string(), "PYXIS".to_string()]);
+        assert_eq!(labels, vec!["Glam Skin".to_string(), "Pyxis".to_string()]);
+        let glam: HashSet<String> = tone_group_members(
+            &package,
+            ResourceKeyParts {
+                resource_type: TYPE_SKINTONE,
+                resource_group: 0,
+                instance: tone_a,
+            },
+            &name_map,
+        )
+        .into_iter()
+        .map(key_string_from_parts)
+        .collect();
+        assert!(glam.contains(&test_resource_key(TYPE_IMG, 0, dds_a)));
+        assert!(!glam.contains(&test_resource_key(TYPE_IMG, 0, dds_b)));
 
         drop(package);
         drop(mmap);
