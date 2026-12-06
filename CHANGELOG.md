@@ -8,6 +8,10 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### Merger list thumbnails (2026-12-06)
+
+- Each package in the Merger list shows its thumbnail, found the same way as the resource preview (CAS part, skin tone, object, pattern or face; then the game's thumbnail caches; then any thumbnail stored in the package). Thumbnails load a few at a time in the background and are cached; the default image is shown when none is found.
+
 ### Performance and cleanup (2026-12-05)
 
 - **Smaller executables:** release builds use link-time optimization, one codegen unit and stripped symbols.

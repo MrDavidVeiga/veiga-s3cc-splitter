@@ -747,3 +747,13 @@ html[data-theme-choice] body.release-v1 #merger-workspace:not(.hidden):has(#merg
 html[data-theme-choice] body.release-v1 #merger-workspace:not(.hidden):has(#merger-source-list:empty) #merger-source-list {
   display: none;
 }
+
+/* Merger list: package thumbnail on the left of each row. */
+body.release-v1 .merger-source-row{grid-template-columns:48px minmax(0,1fr) auto;}
+body.release-v1 .merger-source-info{min-width:0;}
+body.release-v1 .merger-source-thumb{
+ display:block;width:48px;height:48px;object-fit:contain;
+ border-radius:var(--winui-control-radius,4px);background:var(--winui-control-fill);
+ border:1px solid var(--winui-control-stroke);
+}
+body.release-v1 .merger-source-thumb.is-fallback{object-fit:cover;opacity:.85;}

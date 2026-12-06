@@ -199,6 +199,12 @@ pub struct ScanResult {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct MergeSourceThumbnailPayload {
+    pub package_path: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PreviewPayload {
     pub package_path: String,
     pub resource_key: String,
@@ -7113,6 +7119,70 @@ fn remove_selected_from_merged_inner(
         shared_resources_preserved: shared_preserved.len(),
         selected_resources_preserved: plan.selected_resources_preserved,
     })
+}
+
+/// Thumbnail shown next to each package in the Merger list. Uses the same
+/// lookup as the resource preview, on the package's main resources (CAS part,
+/// skin tone, object, pattern, face), then the game's thumbnail caches, then
+/// any thumbnail image stored in the package. `None` shows the default image.
+fn merge_source_thumbnail(app: Option<&AppHandle>, package_path: &str) -> Option<String> {
+    let bytes = open_package(package_path).ok()?;
+    let package = DBPF::new(&bytes).ok()?;
+    let mut candidates = Vec::new();
+    for resource_type in [TYPE_CASP, TYPE_SKINTONE, TYPE_OBJD, TYPE_PATTERN, TYPE_FACE] {
+        for &index in package.entries_for_type(resource_type).iter().take(32) {
+            let entry = &package.files[index];
+            candidates.push(ResourceKeyParts {
+                resource_type: entry.resource_type,
+                resource_group: entry.resource_group,
+                instance: entry.instance,
+            });
+        }
+    }
+    if let Some(found) = candidates
+        .iter()
+        .find_map(|&key| find_preview_base64(&package, key))
+    {
+        return Some(found);
+    }
+    if let Some(app) = app {
+        if let Some(found) = candidates
+            .iter()
+            .find_map(|&key| external_thumbnail_base64(app, key))
+        {
+            return Some(found);
+        }
+    }
+    encode_best_preview(
+        package
+            .files
+            .iter()
+            .filter(|entry| {
+                matches!(
+                    entry.resource_type,
+                    TYPE_THUM_SMALL | TYPE_THUM_MED | TYPE_THUM_LARGE
+                        | 0x0580A2B4 | 0x0580A2B5 | 0x0580A2B6 | TYPE_ICON
+                ) && is_valid_png(entry.data())
+            })
+            .take(16)
+            .map(|entry| (entry.data().len(), entry.data().to_vec())),
+    )
+}
+
+#[tauri::command]
+pub async fn get_merge_source_thumbnail(
+    app: AppHandle,
+    payload: MergeSourceThumbnailPayload,
+) -> Result<Option<String>, String> {
+    validate_package_extension(&payload.package_path)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            merge_source_thumbnail(Some(&app), &payload.package_path)
+        }))
+        .unwrap_or(None)
+    })
+    .await
+    .map_err(|e| format!("Thumbnail task failed: {e}"))
 }
 
 #[tauri::command]

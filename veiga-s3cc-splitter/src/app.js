@@ -871,6 +871,47 @@ function fileNameFromPath(path) {
   return normalized.split("/").pop() || normalized;
 }
 
+// Merger list thumbnails: loaded once per path (a few at a time, off the UI
+// thread in Rust) and cached; the llama is shown until/unless one is found.
+const mergerThumbCache = new Map();
+const mergerThumbQueue = [];
+let mergerThumbActive = 0;
+const MERGER_THUMB_CONCURRENCY = 3;
+
+function applyMergerThumb(img, path) {
+  const cached = mergerThumbCache.get(path);
+  const found = typeof cached === "string" && cached;
+  img.src = found ? `data:image/png;base64,${cached}` : noPreviewImage;
+  img.classList.toggle("is-fallback", !found);
+}
+
+function pumpMergerThumbQueue() {
+  while (mergerThumbActive < MERGER_THUMB_CONCURRENCY && mergerThumbQueue.length) {
+    const path = mergerThumbQueue.shift();
+    if (mergerThumbCache.has(path)) continue;
+    mergerThumbCache.set(path, undefined);
+    mergerThumbActive += 1;
+    invoke("get_merge_source_thumbnail", { payload: { packagePath: path } })
+      .then((thumb) => mergerThumbCache.set(path, thumb || null))
+      .catch(() => mergerThumbCache.set(path, null))
+      .finally(() => {
+        mergerThumbActive -= 1;
+        el.mergerSourceList
+          ?.querySelectorAll("img.merger-source-thumb")
+          .forEach((img) => {
+            if (img.dataset.path === path) applyMergerThumb(img, path);
+          });
+        pumpMergerThumbQueue();
+      });
+  }
+}
+
+function requestMergerThumb(path) {
+  if (mergerThumbCache.has(path) || mergerThumbQueue.includes(path)) return;
+  mergerThumbQueue.push(path);
+  pumpMergerThumbQueue();
+}
+
 function renderMergerSources() {
   if (!el.mergerSourceList) return;
   el.mergerSourceList.innerHTML = "";
@@ -893,7 +934,17 @@ function renderMergerSources() {
     const row = document.createElement("div");
     row.className = "merger-source-row";
 
+    const thumb = document.createElement("img");
+    thumb.className = "merger-source-thumb";
+    thumb.alt = "";
+    thumb.loading = "lazy";
+    thumb.decoding = "async";
+    thumb.dataset.path = path;
+    applyMergerThumb(thumb, path);
+    requestMergerThumb(path);
+
     const info = document.createElement("div");
+    info.className = "merger-source-info";
     const name = document.createElement("div");
     name.className = "merger-source-name";
     name.textContent = fileNameFromPath(path);
@@ -913,7 +964,7 @@ function renderMergerSources() {
       render();
     });
 
-    row.append(info, remove);
+    row.append(thumb, info, remove);
     el.mergerSourceList.appendChild(row);
   });
 

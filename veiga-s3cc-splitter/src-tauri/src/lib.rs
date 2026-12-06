@@ -40,6 +40,7 @@ pub fn run() {
             commands::scan_package_resources,
             commands::cancel_package_operation,
             commands::get_resource_preview,
+            commands::get_merge_source_thumbnail,
             commands::analyze_remove_selection,
             commands::remove_selected_from_merged,
             commands::collect_merge_package_files,
