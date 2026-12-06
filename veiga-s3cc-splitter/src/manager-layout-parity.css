@@ -557,3 +557,23 @@ html[data-theme-choice] body.release-v1 .topbar #lang-menu .lang-menu-item.hidde
     padding:0;
   }
 }
+
+/* Language control with the same geometry as S3CC Manager: "Language:" at
+ * 12px, a button that fits its content (EN + arrow, 8px apart) and the
+ * arrow at 14px in the button's text color. */
+html[data-theme-choice] body.release-v1 .topbar #lang-label {
+  font:400 12px/16px var(--fluent-body-font);
+}
+html[data-theme-choice] body.release-v1 .topbar #lang-toggle-btn {
+  width:auto;
+  min-width:0;
+  justify-content:center;
+}
+html[data-theme-choice] body.release-v1 .topbar #lang-toggle-icon {
+  flex:0 0 auto;
+  width:auto;
+  height:auto;
+  font-size:14px;
+  line-height:1;
+  color:inherit;
+}

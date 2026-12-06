@@ -40,6 +40,10 @@ const translations = {
     mergerAddHint: "Select or drag folders or files here",
     mergerRun: "Merge Packages",
     mergerClear: "Clear List",
+    mergerAddPackagesTip: "Select .package or .dbc files, or folders, to add to the merge list.",
+    mergerRunTip: "Combine the listed packages into a single merged package.",
+    mergerClearTip: "Remove all packages from the merge list.",
+    mergerRemoveTip: "Remove this package from the list.",
     mergerTitle: "Packages to Merge",
     mergerNoPackages: "No packages selected.",
     mergerCount: (count) => `${count} package${count === 1 ? "" : "s"} selected.`,
@@ -185,6 +189,10 @@ const translations = {
     mergerAddHint: "Selecione ou arraste pastas ou arquivos aqui",
     mergerRun: "Mesclar Packages",
     mergerClear: "Limpar Lista",
+    mergerAddPackagesTip: "Selecione arquivos .package ou .dbc, ou pastas, para adicionar à lista de mesclagem.",
+    mergerRunTip: "Junta os packages da lista em um único package mesclado.",
+    mergerClearTip: "Remove todos os packages da lista de mesclagem.",
+    mergerRemoveTip: "Remover este package da lista.",
     mergerTitle: "Packages para Mesclar",
     mergerNoPackages: "Nenhum package selecionado.",
     mergerCount: (count) => `${count} package${count === 1 ? "" : "s"} selecionado${count === 1 ? "" : "s"}.`,
@@ -330,6 +338,10 @@ const translations = {
     mergerAddHint: "Selecciona o arrastra carpetas o archivos aquí",
     mergerRun: "Fusionar Packages",
     mergerClear: "Limpiar Lista",
+    mergerAddPackagesTip: "Selecciona archivos .package o .dbc, o carpetas, para añadirlos a la lista de fusión.",
+    mergerRunTip: "Combina los packages de la lista en un único package fusionado.",
+    mergerClearTip: "Quita todos los packages de la lista de fusión.",
+    mergerRemoveTip: "Quitar este package de la lista.",
     mergerTitle: "Packages para Fusionar",
     mergerNoPackages: "Ningún package seleccionado.",
     mergerCount: (count) => `${count} package${count === 1 ? "" : "s"} seleccionado${count === 1 ? "" : "s"}.`,
@@ -636,10 +648,17 @@ function applyStaticTranslations() {
   if (el.scanBtn) el.scanBtn.textContent = t("scanList");
   if (el.modeSplitterBtn) el.modeSplitterBtn.textContent = t("modeSplitter");
   if (el.modeMergerBtn) el.modeMergerBtn.textContent = t("modeMerger");
-  if (el.mergerAddPackagesBtn) el.mergerAddPackagesBtn.textContent = t("mergerAddPackages");
+  if (el.mergerAddPackagesBtn) {
+    el.mergerAddPackagesBtn.textContent = t("mergerAddPackages");
+    el.mergerAddPackagesBtn.title = t("mergerAddPackagesTip");
+  }
   if (el.mergerAddHint) el.mergerAddHint.querySelector(".drop-hint-title")?.replaceChildren(t("mergerAddHint"));
   if (el.mergerRunBtn) el.mergerRunBtn.innerHTML = `${buttonIcons.zip}<span>${state.mergerBusy ? t("mergerBusy") : t("mergerRun")}</span>`;
-  if (el.mergerClearBtn) el.mergerClearBtn.innerHTML = `${buttonIcons.clear}<span>${t("mergerClear")}</span>`;
+  if (el.mergerRunBtn) el.mergerRunBtn.title = t("mergerRunTip");
+  if (el.mergerClearBtn) {
+    el.mergerClearBtn.innerHTML = `${buttonIcons.clear}<span>${t("mergerClear")}</span>`;
+    el.mergerClearBtn.title = t("mergerClearTip");
+  }
   if (el.mergerTitle) el.mergerTitle.textContent = t("mergerTitle");
   if (el.restoreManifestBtn) {
     el.restoreManifestBtn.innerHTML = `${buttonIcons.revert}<span>${t("restoreOriginals")}</span>`;
@@ -957,7 +976,8 @@ function renderMergerSources() {
     remove.type = "button";
     remove.className = "merger-remove-btn";
     remove.textContent = "×";
-    remove.title = t("removeFromMerged");
+    remove.title = t("mergerRemoveTip");
+    remove.setAttribute("aria-label", t("mergerRemoveTip"));
     remove.addEventListener("click", () => {
       state.mergerSources.splice(index, 1);
       state.mergerResult = null;

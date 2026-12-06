@@ -8,6 +8,12 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### Merger tooltips and top bar polish (2026-12-06)
+
+- **Added:** hover text on the Merger buttons (Add Packages, Merge Packages, Clear List and the remove button on each row), in English, Portuguese and Spanish.
+- **Changed:** the language control now uses the same geometry as S3CC Manager: a 12px label, a button sized to its content and the arrow 8px after the language code.
+- **Fixed:** the "Cancel operation" button no longer wraps onto two lines in Portuguese and Spanish.
+
 ### Skin splitting in merged packages (2026-12-06)
 
 - **Skins keep their DDS when split from a Splitter merge.** Merged packages store each source's _KEY in the merge manifest (for Unmerge), so the resource names were missing and a skin tone's textures, found by name, were left out. Names are now read from the manifest too, and a tone's textures are also taken from the instances listed in the TONE itself, which works even without names.

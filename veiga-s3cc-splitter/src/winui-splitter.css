@@ -697,7 +697,8 @@ html[data-theme-choice] body.release-v1 #busy-state .progress-fill {
   to   {transform:translate3d(435%,0,0);}
 }
 html[data-theme-choice] body.release-v1 #busy-state .operation-cancel {
-  align-self:center; margin-top:20px; width:120px; max-width:100%;
+  align-self:center; margin-top:20px; width:auto; min-width:120px; max-width:100%;
+  padding-inline:12px; white-space:nowrap;
 }
 /* Keep OK, Cancel, Remove: same compact button width, centered in modal. */
 html[data-theme-choice] body.release-v1 #app-modal .app-modal-actions {
