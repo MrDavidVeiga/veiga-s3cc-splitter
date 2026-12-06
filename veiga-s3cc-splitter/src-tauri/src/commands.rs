@@ -43,6 +43,9 @@ const TYPE_VPXY: u32 = 0x736884F1;
 const TYPE_MODL: u32 = 0x01661233;
 const TYPE_KEY: u32 = 0x0166038C;
 const TYPE_PACKAGE_MANIFEST: u32 = 0x73E93EEB;
+// Per-file DBC/Store content index (DCCache catalog). It describes only its own
+// container's contents, so it differs between any two files.
+const TYPE_DBC_CATALOG: u32 = 0x7672F0C5;
 const TYPE_MLOD: u32 = 0x01D10F34;
 const TYPE_MTST: u32 = 0x02019972;
 const TYPE_BONE: u32 = 0x00AE6C67;
@@ -5105,6 +5108,15 @@ fn is_per_source_metadata_type(resource_type: u32) -> bool {
     matches!(resource_type, TYPE_KEY | TYPE_PACKAGE_MANIFEST)
 }
 
+/// Per-container catalog/index resources that describe only their own file's
+/// contents (the DCCache `.dbc` catalog). They are never real CC payloads, so
+/// they must not be treated as a content conflict, written to the merged
+/// output, or recorded in the merge manifest. This mirrors the legacy merger,
+/// which always skipped these types.
+fn is_discardable_catalog_type(resource_type: u32) -> bool {
+    resource_type == TYPE_DBC_CATALOG
+}
+
 fn preserved_source_metadata(
     source: &WritablePackage,
 ) -> Result<Vec<ManifestPreservedResource>, String> {
@@ -5138,6 +5150,7 @@ fn source_manifest_entries(
         .entries
         .iter()
         .filter(|entry| !is_per_source_metadata_type(entry.type_id))
+        .filter(|entry| !is_discardable_catalog_type(entry.type_id))
         .filter(|entry| !is_manifest_tgi(entry.type_id, entry.group, entry.instance))
         .map(key_string_from_writable)
         .collect();
@@ -5493,6 +5506,7 @@ pub fn merge_packages_with_manifest(
     for (source_index, source) in sources.iter().enumerate() {
         for (entry_index, entry) in source.entries.iter().enumerate() {
             if is_per_source_metadata_type(entry.type_id)
+                || is_discardable_catalog_type(entry.type_id)
                 || is_manifest_tgi(entry.type_id, entry.group, entry.instance)
             {
                 continue;
@@ -5612,6 +5626,7 @@ pub fn merge_packages_with_manifest(
     for (source_index, source) in sources.iter().enumerate() {
         for (entry_index, entry) in source.entries.iter().enumerate() {
             if is_per_source_metadata_type(entry.type_id)
+                || is_discardable_catalog_type(entry.type_id)
                 || is_manifest_tgi(entry.type_id, entry.group, entry.instance)
             {
                 continue;
@@ -8431,6 +8446,65 @@ mod remove_selected_tests {
 
         assert!(error.contains("Conflito de TGI"));
         assert!(!destination.join("Conflict.package").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn reversible_merger_skips_dbc_catalog_instead_of_reporting_conflict() {
+        // Each DCCache .dbc carries one 0x7672F0C5 catalog of its own contents,
+        // so two of them always differ. That must not block the merge, and the
+        // catalog must never reach the merged output.
+        let root = test_dir("merge-dbc-catalog");
+        let source_a = root.join("A.dbc");
+        let source_b = root.join("B.dbc");
+        let destination = root.join("out");
+        std::fs::create_dir_all(&destination).unwrap();
+
+        let shared_img = 0x1111_0000_0000_0001u64;
+        let only_b = 0x2222_0000_0000_0002u64;
+        write_test_package(
+            &source_a,
+            &[
+                (TYPE_IMG, 0, shared_img, vec![7, 7, 7]),
+                (TYPE_DBC_CATALOG, 0, 0, vec![1, 2, 3, 4]),
+            ],
+        );
+        write_test_package(
+            &source_b,
+            &[
+                (TYPE_IMG, 0, shared_img, vec![7, 7, 7]),
+                (TYPE_IMG, 0, only_b, vec![8, 8, 8]),
+                (TYPE_DBC_CATALOG, 0, 0, vec![9, 9, 9, 9, 9]),
+            ],
+        );
+
+        merge_packages_with_manifest(MergePackagesPayload {
+            package_paths: vec![
+                source_a.display().to_string(),
+                source_b.display().to_string(),
+            ],
+            destination_folder: destination.display().to_string(),
+            output_name: "Catalog.package".to_string(),
+        })
+        .expect("merge must succeed when only the DBC catalog differs");
+
+        let merged = WritablePackage::load(&destination.join("Catalog.package")).unwrap();
+        assert!(
+            !merged
+                .entries
+                .iter()
+                .any(|entry| entry.type_id == TYPE_DBC_CATALOG),
+            "the DBC catalog must be dropped from the merged output"
+        );
+        assert_eq!(
+            merged
+                .entries
+                .iter()
+                .filter(|entry| entry.type_id == TYPE_IMG)
+                .count(),
+            2,
+            "both unique images must survive the merge"
+        );
         let _ = std::fs::remove_dir_all(&root);
     }
 

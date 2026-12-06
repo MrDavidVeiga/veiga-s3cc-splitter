@@ -8,6 +8,10 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### DBC catalog no longer blocks merges (2026-12-06)
+
+- **Fixed:** merging two `.dbc` files no longer fails with a false "TGI conflict" on resource `0x7672F0C5`. That resource is each DCCache file's own internal content index, so it always differs between files; it is now skipped during the merge and left out of the merged output, matching the legacy merger. Genuine conflicts between real resources are still reported.
+
 ### Merger tooltips and top bar polish (2026-12-06)
 
 - **Added:** hover text on the Merger buttons (Add Packages, Merge Packages, Clear List and the remove button on each row), in English, Portuguese and Spanish.
