@@ -8,6 +8,12 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### Skin splitting in merged packages (2026-12-06)
+
+- **Skins keep their DDS when split from a Splitter merge.** Merged packages store each source's _KEY in the merge manifest (for Unmerge), so the resource names were missing and a skin tone's textures, found by name, were left out. Names are now read from the manifest too, and a tone's textures are also taken from the instances listed in the TONE itself, which works even without names.
+- **Same title + suffix = same skin.** A tone whose title is another tone's title plus a suffix ("GLAM SKIN_Alien" next to "GLAM SKIN_custom_0/1") is grouped with it when they share textures, so 5 merged skins show as 5, not 6.
+- Compression checked against a package saved by s3pe: all 112 compressed resources are byte-identical.
+
 ### Compression like s3pe and skin detection (2026-12-06)
 
 - **"Enable compression" now works.** It used to be ignored. When it is on, clones/package exports compress every resource that would be written uncompressed (the rebuilt KEY and resources stored uncompressed in the source) with the same RefPack compressor s3pe uses for new or edited resources (s3pi `Tiger.DBPFCompression`, level 5), and record it in the index the same way (`0xFFFF`). Resources that are already compressed keep their original bytes, as s3pe does for unchanged resources; recompressing them would make the file larger.
