@@ -2687,7 +2687,7 @@ fn known_ea_skin_texture_age(instance: u64) -> Option<&'static str> {
     ];
     const CHILD: &[u64] = &[
         0x0C922BC29347CBE7, 0x0D8C9BAD0716A2E8, 0x19D137BA2DC4D6CC,
-        0x19D137BA2DC4D6CE, 0x3A25B5F4AD0E1731, 0x4F31497B853744DF,
+        0x19D137BA2DC4D6CE, 0x19D137BA2DC4D6CF, 0x3A25B5F4AD0E1731, 0x4F31497B853744DF,
         0x5A99DDFD77E6D8C6, 0x6A00EC677E971DA2, 0x75AECFABC8FE9707,
         0x8ACF6FE36D35C202, 0xA3ADA8D8600722B8, 0xA50790B91BBD15A1,
         0xA50790B91BBD15A3, 0xB780860913C152E6, 0xF27771ADAE43381F,
@@ -6268,6 +6268,21 @@ fn unique_directory_path(path: PathBuf, used: &mut HashSet<String>) -> PathBuf {
     }
 }
 
+/// "Enable compression": compresses a stored (uncompressed) resource with the
+/// same RefPack compressor s3pe uses for new/edited resources. Returns the
+/// bytes to write, the index file size and the index compression flag
+/// (0xFFFF compressed, 0 stored), exactly as s3pe records them.
+fn compress_like_s3pe(data: Vec<u8>, enable_compression: bool) -> (Vec<u8>, u32, u16) {
+    if enable_compression {
+        if let Some(packed) = sims3_pack::refpack_compress::compress(&data) {
+            let size = packed.len() as u32;
+            return (packed, size, 0xFFFF);
+        }
+    }
+    let size = data.len() as u32;
+    (data, size, 0)
+}
+
 fn read_raw_writable_entry(
     source_file: &mut File,
     entry: &WritableEntry,
@@ -6352,8 +6367,16 @@ fn create_clone_package_from_loaded(
         }
 
         let raw = read_raw_writable_entry(source_file, entry)?;
+        // Already-compressed resources keep their original bytes; stored
+        // ones are compressed like s3pe when the option is on.
+        let (payload, file_size, compressed) = if entry.compressed == 0 {
+            compress_like_s3pe(raw, enable_compression)
+        } else {
+            let file_size = entry.file_size;
+            (raw, file_size, entry.compressed)
+        };
         let chunk_offset = out_f.stream_position().map_err(|e| e.to_string())? as u32;
-        out_f.write_all(&raw).map_err(|e| e.to_string())?;
+        out_f.write_all(&payload).map_err(|e| e.to_string())?;
         out_pkg.entries.push(WritableEntry {
             type_id: entry.type_id,
             group: entry.group,
@@ -6361,9 +6384,9 @@ fn create_clone_package_from_loaded(
             id2: entry.id2,
             instance: entry.instance,
             chunk_offset,
-            file_size: entry.file_size,
+            file_size,
             mem_size: entry.mem_size,
-            compressed: entry.compressed,
+            compressed,
             unknown2: entry.unknown2,
         });
         count += 1;
@@ -6375,8 +6398,10 @@ fn create_clone_package_from_loaded(
             .iter()
             .find(|entry| entry.type_id == TYPE_KEY)
         {
+            let mem_size = raw.len() as u32;
+            let (payload, file_size, compressed) = compress_like_s3pe(raw, enable_compression);
             let chunk_offset = out_f.stream_position().map_err(|e| e.to_string())? as u32;
-            out_f.write_all(&raw).map_err(|e| e.to_string())?;
+            out_f.write_all(&payload).map_err(|e| e.to_string())?;
             out_pkg.entries.push(WritableEntry {
                 type_id: template.type_id,
                 group: template.group,
@@ -6384,9 +6409,9 @@ fn create_clone_package_from_loaded(
                 id2: template.id2,
                 instance: template.instance,
                 chunk_offset,
-                file_size: raw.len() as u32,
-                mem_size: raw.len() as u32,
-                compressed: 0,
+                file_size,
+                mem_size,
+                compressed,
                 unknown2: template.unknown2,
             });
             count += 1;
@@ -7419,6 +7444,14 @@ pub fn zip_selected_resources(payload: ExportSelectionPayload) -> Result<String,
 
 #[cfg(test)]
 mod remove_selected_tests {
+    #[test]
+    fn toddler_body_normal_map_is_a_known_ea_skin_slot() {
+        // KBPrimerSD (Skininator) default replacement: puBody_n.
+        assert_eq!(super::known_ea_skin_texture_age(0x19D1_37BA_2DC4_D6CF), Some("infantil"));
+        assert_eq!(super::known_ea_skin_texture_age(0x19D1_37BA_2DC4_D6CC), Some("infantil"));
+        assert_eq!(super::known_ea_skin_texture_age(0x70D5_AD26_3E9B_01CE), None);
+    }
+
     use super::*;
     use std::time::{SystemTime, UNIX_EPOCH};
 

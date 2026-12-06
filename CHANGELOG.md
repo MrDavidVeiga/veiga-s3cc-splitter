@@ -8,6 +8,12 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### Compression like s3pe and skin detection (2026-12-06)
+
+- **"Enable compression" now works.** It used to be ignored. When it is on, clones/package exports compress every resource that would be written uncompressed (the rebuilt KEY and resources stored uncompressed in the source) with the same RefPack compressor s3pe uses for new or edited resources (s3pi `Tiger.DBPFCompression`, level 5), and record it in the index the same way (`0xFFFF`). Resources that are already compressed keep their original bytes, as s3pe does for unchanged resources; recompressing them would make the file larger.
+- New `sims3_pack::refpack_compress` module with round-trip tests against the s3pi decompressor.
+- Default skin replacements: the EA toddler body normal map (`puBody_n`, `0x19D137BA2DC4D6CF`) is now recognized as a default skin slot.
+
 ### Merger list thumbnails (2026-12-06)
 
 - Each package in the Merger list shows its thumbnail, found the same way as the resource preview (CAS part, skin tone, object, pattern or face; then the game's thumbnail caches; then any thumbnail stored in the package). Thumbnails load a few at a time in the background and are cached; the default image is shown when none is found.
