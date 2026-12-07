@@ -252,7 +252,10 @@ def run():
                       themeWeight:getComputedStyle(document.getElementById('theme-button-label')).fontWeight,
                       langWeight:getComputedStyle(document.getElementById('lang-label')).fontWeight
                     })""")
-                    assert font["tema"]==font["idioma"]==font["code"]=="14px",(width,theme,font)
+                    # Language control mirrors S3CC Manager: the "Idioma:" label
+                    # is 12px, while the theme label and the language code are 14px.
+                    assert font["tema"]==font["code"]=="14px",(width,theme,font)
+                    assert font["idioma"]=="12px",(width,theme,font)
                     assert font["themeWeight"]!=font["langWeight"],(width,theme,font)
                     page.evaluate("""() => {
                       document.getElementById('busy-state').classList.add('hidden');
