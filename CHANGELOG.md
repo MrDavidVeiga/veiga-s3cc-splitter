@@ -8,6 +8,18 @@
 
 This changelog covers the features included in the final V2.0.0 release. Earlier development labels remain only as historical context.
 
+### Summary — changes since Beta 2
+
+Everything added after the Beta 2 prerelease, grouped:
+
+- **New:** thumbnails in the Merger list; hover tooltips on the Merger buttons (PT/EN/ES); working s3pe-compatible compression ("Enable compression" was previously ignored), byte-identical to s3pe (112/112).
+- **Fixed:** merging `.dbc` files no longer fails with a false "TGI conflict" on the DCCache catalog (`0x7672F0C5`); skins keep their DDS when split from a Splitter merge (names read from the manifest, textures taken from the TONE itself); "GLAM SKIN_Alien" is grouped with "GLAM SKIN" so 5 merged skins show as 5, not 6; the EA toddler body normal map is recognized as a default skin slot; the "Cancel operation" button no longer wraps.
+- **Changed:** the language control matches S3CC Manager (12 px label, content-width button, arrow 8 px after the code).
+- **Improved:** smaller executables (LTO, stripped symbols), a 2.8 KB icon-font subset, and removal of unused functions and dependencies.
+- **Removed:** the "Beta" label across the title, versions, artifact names and tag — this is the final V2.0.0; the `0x7672F0C5` catalog is also left out of merged output.
+
+The dated sections below detail each change.
+
 ### DBC catalog no longer blocks merges (2026-12-06)
 
 - **Fixed:** merging two `.dbc` files no longer fails with a false "TGI conflict" on resource `0x7672F0C5`. That resource is each DCCache file's own internal content index, so it always differs between files; it is now skipped during the merge and left out of the merged output, matching the legacy merger. Genuine conflicts between real resources are still reported.
