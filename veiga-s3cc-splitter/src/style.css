@@ -1472,3 +1472,7 @@ body.release-v1 .resource-heading .same-name-badge {
 
 /* Shared S3CC row geometry: 72px min-height, 12px 10px padding, 12px radius. */
 .resource-row, .merger-source-row { min-height: 72px; box-sizing: border-box; }
+
+/* WinUI 3 ListView item: 4px ControlCornerRadius, transparent until
+   hover/selection, accent selection indicator. */
+.resource-row, .merger-source-row { border-radius: 4px; }
