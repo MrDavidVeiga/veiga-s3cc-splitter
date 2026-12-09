@@ -195,7 +195,7 @@ body {
   grid-template-columns: 48px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  padding: 11px 12px;
+  padding: 12px 10px;
   border: 1px solid rgba(186, 196, 206, 0.16);
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.18);
@@ -1469,3 +1469,6 @@ body.release-v1 .resource-heading .same-name-badge {
   font-size:.66rem;
   line-height:1.2;
 }
+
+/* Shared S3CC row geometry: 72px min-height, 12px 10px padding, 12px radius. */
+.resource-row, .merger-source-row { min-height: 72px; box-sizing: border-box; }
