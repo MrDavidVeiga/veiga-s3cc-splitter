@@ -1779,3 +1779,8 @@ body :is(h1, h2, h3) { margin-top: 0; }
   border-radius: 4px !important;
   text-align: center;
 }
+.merger-remove-btn {
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+.merger-remove-btn:hover { background: #5c1717 !important; }
