@@ -1817,3 +1817,76 @@ body .resource-row.active {
   background: rgba(128,128,128,.14) !important;
   box-shadow: inset 3px 0 0 var(--green) !important;
 }
+
+/* ===== Shared WinUI 3 standard: Manager, Splitter and Packer =====
+   One rule set for every common element. Do not diverge per app. */
+body :is(.topbar, .winui-navview, .titlebar) {
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+body :is(button, .primary-btn, .secondary-btn, .danger-btn) {
+  min-height: 32px; border-radius: 4px !important;
+  font-size: 14px; line-height: 20px;
+}
+body :is(input[type="text"], input[type="search"], select, textarea, .text-input) {
+  min-height: 32px; border-radius: 4px !important;
+  font-size: 14px; line-height: 20px;
+}
+body input[type="checkbox"], body input[type="radio"] {
+  width: 20px; height: 20px; border-radius: 4px;
+}
+body :is(.list-card, .manager-list-card, .preview-card, .duplicates-list,
+  .conflicts-list, .resource-list, .merger-source-list, .package-list,
+  .tools-card, .tools-list, .health-card, .aux-preview-card,
+  .library-preview, .save-list-panel, .save-detail) {
+  border: 1px solid rgba(128,128,128,.25) !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+}
+body :is(.package-row, .resource-row, .merger-source-row, .dashboard-row,
+  .duplicate-row, .conflict-row, .save-game-row) {
+  min-height: 72px; padding: 12px 10px !important;
+  border: 0 !important; border-radius: 4px !important;
+  background: transparent !important; box-shadow: none;
+}
+body :is(.package-row, .resource-row, .merger-source-row, .dashboard-row,
+  .duplicate-row, .conflict-row, .save-game-row):hover {
+  background: rgba(128,128,128,.10) !important;
+}
+body :is(.package-row, .resource-row, .dashboard-row).active,
+body :is(.package-row, .resource-row, .dashboard-row)[aria-selected="true"] {
+  background: rgba(128,128,128,.14) !important;
+  box-shadow: inset 3px 0 0 var(--accent, #4cc2ff) !important;
+}
+body :is(.organize-list-head, .dashboard-list-head, .list-header) {
+  min-height: 32px; padding: 6px 10px !important;
+  font-size: 12px; line-height: 16px;
+  border-bottom: 1px solid rgba(128,128,128,.18) !important;
+}
+body :is(.preview-thumb-wrap, .package-preview-thumb-wrap,
+  .library-preview-thumb-wrap, .aux-preview-thumb-wrap) {
+  padding: 0 !important; overflow: hidden; border-radius: 4px !important;
+}
+body :is(.preview-thumb, .package-preview-thumb, .library-preview-thumb,
+  .preview-thumb-wrap img, .aux-preview-thumb-wrap img) {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; object-position: center !important;
+  display: block;
+}
+body :is(.lang-menu, .theme-flyout, .menu-flyout, .dropdown-menu,
+  .context-menu, .popover, .flyout, .modal-backdrop section, .card.modal) {
+  border-radius: 8px !important;
+}
+body :is(.badge, .pill, .kind-pill, .library-kind-pill, .type-pill) {
+  border-radius: 999px !important; font-size: 12px; line-height: 16px;
+}
+body :is(.drop-zone, .drop-hint) { border-radius: 8px !important; }
+body :focus-visible {
+  outline: 2px solid var(--accent, #4cc2ff); outline-offset: 1px;
+}
+body ::-webkit-scrollbar { width: 10px; height: 10px; }
+body ::-webkit-scrollbar-thumb {
+  border-radius: 999px; background: rgba(128,128,128,.45);
+  border: 2px solid transparent; background-clip: padding-box;
+}
+body ::-webkit-scrollbar-track { background: transparent; }
