@@ -311,3 +311,9 @@ html body .winui-navview, html body .topbar.winui-navview {
   background: transparent !important; border: 0 !important; box-shadow: none !important;
   backdrop-filter: none !important;
 }
+html body .list-header, html body .resource-list-header, html body .package-list-header,
+html body .cc-links-list-header {
+  min-height: 32px; padding: 6px 10px; box-sizing: border-box;
+  border-bottom: 1px solid rgba(128,128,128,.28) !important;
+  background: transparent !important;
+}
