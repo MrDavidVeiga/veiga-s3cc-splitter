@@ -1796,3 +1796,24 @@ body :is(.preview-thumb, .preview-thumb-wrap img, .aux-preview-thumb-wrap img) {
   object-fit: cover !important; object-position: center !important;
   display: block;
 }
+
+/* Splitter/Merger list box and rows match Manager Organize/Cleanup. */
+body :is(.resource-list, .merger-source-list) {
+  border: 1px solid rgba(128,128,128,.25) !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+  box-sizing: border-box;
+}
+body :is(.resource-row, .merger-source-row) {
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none;
+}
+body :is(.resource-row, .merger-source-row):hover {
+  background: rgba(128,128,128,.10) !important;
+}
+body .resource-row.active {
+  background: rgba(128,128,128,.14) !important;
+  box-shadow: inset 3px 0 0 var(--green) !important;
+}
