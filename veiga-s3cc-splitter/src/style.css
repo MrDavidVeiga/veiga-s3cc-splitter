@@ -1476,3 +1476,9 @@ body.release-v1 .resource-heading .same-name-badge {
 /* WinUI 3 ListView item: 4px ControlCornerRadius, transparent until
    hover/selection, accent selection indicator. */
 .resource-row, .merger-source-row { border-radius: 4px; }
+
+/* WinUI 3 list box and item states, matching the Manager. */
+.list-card, .preview-card { border-radius: 8px; }
+.resource-row, .merger-source-row { border-color: transparent; background: transparent; }
+.resource-row:hover, .merger-source-row:hover { background: rgba(255,255,255,.06); }
+.resource-row.active { background: rgba(255,255,255,.08); box-shadow: inset 3px 0 0 var(--green); }
