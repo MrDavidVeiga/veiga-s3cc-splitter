@@ -307,3 +307,7 @@ html body .resource-row.active {
   background: rgba(128,128,128,.14) !important;
   box-shadow: inset 3px 0 0 var(--accent, #4cc2ff) !important;
 }
+html body .winui-navview, html body .topbar.winui-navview {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none !important;
+}
