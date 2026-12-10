@@ -284,3 +284,26 @@ body :is(input[type="search"], input[type="text"], .text-input, select):focus {
     forced-color-adjust: auto;
   }
 }
+
+/* Manager standard, applied last: tabs without strip, flat list rows, 8px boxes. */
+html body .topbar, html body .topbar-mode-switcher, html body .mode-switcher {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+html body .resource-list, html body .merger-source-list, html body .preview-card {
+  border: 1px solid rgba(128,128,128,.28) !important;
+  border-radius: 8px !important; box-sizing: border-box;
+}
+html body .resource-row, html body .merger-source-row,
+html body .resource-row.same-name, html body .resource-row.duplicate,
+html body .resource-row.tgi-conflict {
+  border: 0 !important; border-color: transparent !important;
+  border-radius: 4px !important; background: transparent !important;
+  box-shadow: none !important; min-height: 72px; padding: 12px 10px;
+}
+html body .resource-row:hover, html body .merger-source-row:hover {
+  background: rgba(128,128,128,.10) !important;
+}
+html body .resource-row.active {
+  background: rgba(128,128,128,.14) !important;
+  box-shadow: inset 3px 0 0 var(--accent, #4cc2ff) !important;
+}
