@@ -322,3 +322,22 @@ html body .cc-links-list-header {
     width: calc(100% - clamp(185px, 24vw, 360px) - 16px) !important;
   }
 }
+
+/* Audit correction: outer list box only, no double inner border. */
+html body .list-card, html body .manager-list-card {
+  border: 1px solid rgba(128,128,128,.28) !important;
+  border-radius: 8px !important; box-sizing: border-box; overflow: hidden;
+}
+html body .list-card .resource-list, html body .list-card .package-list {
+  border: 0 !important; border-radius: 0 !important;
+}
+@media (max-width: 1399px) {
+  html body .results-footer-actions {
+    width: calc(100% + clamp(185px, 24vw, 360px) + clamp(8px, 1.1vw, 16px)) !important;
+  }
+}
+@media (min-width: 1400px) {
+  html body .results-footer-actions, html body .merger-footer-actions {
+    width: 100% !important;
+  }
+}
