@@ -1784,3 +1784,15 @@ body :is(h1, h2, h3) { margin-top: 0; }
   color: #fff !important;
 }
 .merger-remove-btn:hover { background: #5c1717 !important; }
+
+/* Same layer radius for list boxes and preview sidebars; thumb fills frame. */
+body :is(.list-card, .preview-card, .aux-preview-card, .resource-list,
+  .merger-source-list, .package-list) { border-radius: 8px !important; }
+body :is(.preview-thumb-wrap, .aux-preview-thumb-wrap) {
+  padding: 0 !important; overflow: hidden; border-radius: 4px !important;
+}
+body :is(.preview-thumb, .preview-thumb-wrap img, .aux-preview-thumb-wrap img) {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; object-position: center !important;
+  display: block;
+}
