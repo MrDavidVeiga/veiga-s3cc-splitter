@@ -1890,3 +1890,10 @@ body ::-webkit-scrollbar-thumb {
   border: 2px solid transparent; background-clip: padding-box;
 }
 body ::-webkit-scrollbar-track { background: transparent; }
+
+/* Top mode tabs: no strip behind them, WinUI NavigationView style. */
+body :is(.topbar-mode-switcher, .mode-switcher, .tab-bar, .tabs, .nav-tabs) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
