@@ -515,6 +515,7 @@ const el = {
   mergerAddHint: document.querySelector("#merger-add-hint"),
   mergerSourceCount: document.querySelector("#merger-source-count"),
   mergerFooterActions: document.querySelector("#merger-footer-actions"),
+  resultsFooterActions: document.querySelector("#results-footer-actions"),
   mergerRunBtn: document.querySelector("#merger-run-btn"),
   mergerClearBtn: document.querySelector("#merger-clear-btn"),
   mergerTitle: document.querySelector("#merger-title"),
@@ -560,6 +561,7 @@ const el = {
   busyTitle: document.querySelector("#busy-title"),
   busyMessage: document.querySelector("#busy-message"),
   progressBar: document.querySelector("#progress-bar"),
+  busyPercent: document.querySelector("#busy-percent"),
   cancelOperationBtn: document.querySelector("#cancel-operation-btn"),
   resourceList: document.querySelector("#resource-list"),
   previewThumb: document.querySelector("#preview-thumb"),
@@ -947,7 +949,7 @@ function renderMergerSources() {
   }
 
   const hasMergerSources = state.mergerSources.length > 0;
-  el.mergerFooterActions?.classList.toggle("hidden", !hasMergerSources);
+  el.mergerFooterActions?.classList.toggle("hidden", !hasMergerSources || state.mode !== "merger");
 
   state.mergerSources.forEach((path, index) => {
     const row = document.createElement("div");
@@ -1010,6 +1012,7 @@ function render() {
   el.mergerControls?.classList.toggle("hidden", splitterMode);
   el.splitterWorkspace?.classList.toggle("hidden", !splitterMode);
   el.mergerWorkspace?.classList.toggle("hidden", splitterMode);
+  document.documentElement.dataset.mode = state.mode;
 
   // Carregar Lista is available only after a valid source package is chosen.
   if (el.scanBtn) el.scanBtn.disabled = state.isBusy || !isScannablePackagePath(state.packagePath);
@@ -1026,6 +1029,8 @@ function render() {
   el.busyTitle.textContent = state.busyTitle || t("busyDefaultTitle");
   el.busyMessage.textContent = state.busyMessage || t("busyDefaultMessage");
   el.progressBar.style.width = `${state.progress}%`;
+  if (el.busyPercent) el.busyPercent.textContent = `${Math.round(state.progress)}%`;
+  el.progressBar.parentElement?.setAttribute("aria-valuenow", String(Math.round(state.progress)));
   if (el.cancelOperationBtn) {
     el.cancelOperationBtn.classList.toggle("hidden", !state.isBusy || !state.operationCancellable);
     el.cancelOperationBtn.disabled = state.operationCancelRequested;
@@ -1034,7 +1039,15 @@ function render() {
 
   el.emptyState.classList.toggle("hidden", state.packagePath || state.isBusy || state.resources.length > 0);
   el.busyState.classList.toggle("hidden", !state.isBusy);
+  el.busyState.setAttribute("aria-hidden", String(!state.isBusy));
   el.resultsState.classList.toggle("hidden", state.isBusy || state.resources.length === 0);
+  // Footer row lives in the main layout grid (below sidebar + list, or
+  // below the list only when maximized); it follows the results list.
+  el.resultsFooterActions?.classList.toggle(
+    "hidden",
+    !splitterMode || state.isBusy || state.resources.length === 0,
+  );
+  if (splitterMode) el.mergerFooterActions?.classList.add("hidden");
 
   if (!state.isBusy && state.resources.length === 0 && state.packagePath) {
     el.emptyState.classList.remove("hidden");
@@ -1813,6 +1826,8 @@ async function setupProgressEvents() {
       el.busyTitle.textContent = state.busyTitle;
       el.busyMessage.textContent = state.busyMessage;
       el.progressBar.style.width = `${state.progress}%`;
+      if (el.busyPercent) el.busyPercent.textContent = `${Math.round(state.progress)}%`;
+      el.progressBar.parentElement?.setAttribute("aria-valuenow", String(Math.round(state.progress)));
     });
     await listen("package-relations", (event) => {
       const payload = event.payload || {};

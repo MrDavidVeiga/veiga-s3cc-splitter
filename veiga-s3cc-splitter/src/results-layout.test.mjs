@@ -4,29 +4,27 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("./winui-splitter.css", import.meta.url), "utf8");
+const strictCss = readFileSync(new URL("./winui3-strict.css", import.meta.url), "utf8");
 const source = readFileSync(new URL("./app.js", import.meta.url), "utf8");
 
-test("List-only actions appear below the CC list, not below the preview", () => {
-  const results = html.slice(html.indexOf('id="results-state"'));
-  const grid = results.indexOf('class="results-grid"');
-  const column = results.indexOf('class="results-list-column"');
-  const list = results.indexOf('id="resource-list"');
-  const footer = results.indexOf('class="footer-actions results-footer-actions');
-  const preview = results.indexOf('class="preview-card"');
-  assert.ok(grid >= 0 && column > grid && list > column && footer > list && preview > footer);
-  const listColumnEnd = results.indexOf("</div>", footer);
-  assert.ok(listColumnEnd > footer && results.slice(footer, listColumnEnd).includes('id="export-btn"'));
-  for (const id of ["export-btn", "remove-merged-btn", "clear-btn"]) {
-    const matches = [...results.matchAll(new RegExp('id="' + id + '"', "g"))];
+test("Footer actions are a layout grid row below sidebar + list, list only when maximized", () => {
+  // Footers live in main.layout (after the right panel), not inside the
+  // list column widened past it over the preview/sidebar.
+  const layout = html.slice(html.indexOf('class="layout"'));
+  const rightPanelEnd = layout.indexOf('id="results-footer-actions"');
+  const mergerFooter = layout.indexOf('id="merger-footer-actions"');
+  assert.ok(rightPanelEnd > layout.indexOf('id="merger-workspace"'));
+  assert.ok(mergerFooter > rightPanelEnd);
+  for (const id of ["export-btn", "remove-merged-btn", "restore-manifest-btn", "clear-btn", "merger-run-btn", "merger-clear-btn"]) {
+    const matches = [...html.matchAll(new RegExp('id="' + id + '"', "g"))];
     assert.equal(matches.length, 1, id);
-    assert.ok(matches[0].index > footer && matches[0].index < preview, id);
     assert.ok(source.includes('"#' + id + '"'), "existing event binding " + id);
   }
-  if (html.includes('id="restore-manifest-btn"')) {
-    const undo = results.indexOf('id="restore-manifest-btn"');
-    assert.ok(undo > footer && undo < preview);
-    assert.ok(source.includes('"#restore-manifest-btn"'));
-  }
+  assert.ok(strictCss.includes('"sidebar content"'));
+  assert.ok(strictCss.includes('"footer footer"'));
+  assert.ok(strictCss.includes('[data-window-maximized="true"]'));
+  assert.ok(strictCss.includes('"sidebar footer"'));
+  assert.ok(!strictCss.includes("calc(100% + clamp(185px"));
 });
 
 test("Filter and search share a row with selection controls above preview", () => {

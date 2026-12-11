@@ -128,14 +128,6 @@
         </aside>
         <section class="right-panel card">
           <div id="splitter-workspace" class="mode-workspace">
-          <div id="busy-state" class="panel-state hidden">
-            <div class="progress-card">
-              <div id="busy-title" class="state-title">Reading package...</div>
-              <div id="busy-message" class="state-subtitle">Building the resource list from the file.</div>
-              <div class="progress-track" role="progressbar" aria-label="Processing package"><div id="progress-bar" class="progress-fill"></div></div>
-              <button id="cancel-operation-btn" class="secondary-btn operation-cancel hidden" type="button">Cancel operation</button>
-            </div>
-          </div>
           <div id="empty-state" class="panel-state empty-state">
             <div>
               <div class="state-title">Packages to Split</div>
@@ -176,12 +168,6 @@
     <div class="list-header"><span></span></div>
     <div id="resource-list" class="resource-list package-list" aria-live="polite"></div>
   </section>
-                  <div class="footer-actions results-footer-actions">
-              <button id="export-btn" class="primary-btn">Export Selection</button>
-              <button id="remove-merged-btn" class="danger-btn hidden">Remove from Merged</button>
-              <button id="restore-manifest-btn" class="secondary-btn hidden">Unmerge</button>
-              <button id="clear-btn" class="danger-btn">Clear List</button>
-            </div>
                 </div>
               <aside class="preview-card">
                 <div class="preview-title">Preview</div>
@@ -206,14 +192,36 @@
             </div>
             <div id="merger-source-list" class="merger-source-list"></div>
             <div id="merger-result" class="merger-result hidden"></div>
-            <div id="merger-footer-actions" class="footer-actions merger-footer-actions hidden">
-              <button id="merger-run-btn" class="primary-btn">Merge packages</button>
-              <button id="merger-clear-btn" class="danger-btn">Clear List</button>
-            </div>
           </div>
         </section>
+        <div id="results-footer-actions" class="footer-actions results-footer-actions hidden">
+          <button id="export-btn" class="primary-btn">Export Selection</button>
+          <button id="remove-merged-btn" class="danger-btn hidden">Remove from Merged</button>
+          <button id="restore-manifest-btn" class="secondary-btn hidden">Unmerge</button>
+          <button id="clear-btn" class="danger-btn">Clear List</button>
+        </div>
+        <div id="merger-footer-actions" class="footer-actions merger-footer-actions hidden">
+          <button id="merger-run-btn" class="primary-btn">Merge packages</button>
+          <button id="merger-clear-btn" class="danger-btn">Clear List</button>
+        </div>
       </main>
 
+
+      <!-- Global processing popup (Manager operation-modal pattern): small
+           loading dialog first; the results list opens after it closes. -->
+      <div id="busy-state" class="modal-backdrop operation-modal hidden" aria-hidden="true">
+        <div class="busy-dialog operation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="busy-title" aria-describedby="busy-message">
+          <div id="busy-title" class="busy-title state-title">Reading package...</div>
+          <div class="operation-progress operation-progress-card">
+            <div class="operation-progress-topline">
+              <span id="busy-message" class="operation-progress-text state-subtitle" aria-live="polite">Building the resource list from the file.</span>
+              <strong id="busy-percent" class="operation-progress-percent">0%</strong>
+            </div>
+            <div class="operation-progress-track progress-track" role="progressbar" aria-labelledby="busy-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar" class="progress-fill"></span></div>
+            <button id="cancel-operation-btn" class="secondary-btn operation-cancel hidden" type="button">Cancel operation</button>
+          </div>
+        </div>
+      </div>
       <div id="app-modal" class="app-modal hidden" aria-hidden="true">
         <section
           id="app-modal-panel"

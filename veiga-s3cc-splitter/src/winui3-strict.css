@@ -317,11 +317,8 @@ html body .cc-links-list-header {
   border-bottom: 1px solid rgba(128,128,128,.28) !important;
   background: transparent !important;
 }
-@media (min-width: 1600px) {
-  html body .footer-actions, html body .merger-footer-actions, html body .results-actions {
-    width: calc(100% - clamp(185px, 24vw, 360px) - 16px) !important;
-  }
-}
+/* Footer width hacks removed 2026-12-11: the footer row is a real
+   grid item of .layout now (see final block). */
 
 /* Audit correction: outer list box only, no double inner border. */
 html body .list-card, html body .manager-list-card {
@@ -330,16 +327,6 @@ html body .list-card, html body .manager-list-card {
 }
 html body .list-card .resource-list, html body .list-card .package-list {
   border: 0 !important; border-radius: 0 !important;
-}
-@media (max-width: 1399px) {
-  html body .results-footer-actions {
-    width: calc(100% + clamp(185px, 24vw, 360px) + clamp(8px, 1.1vw, 16px)) !important;
-  }
-}
-@media (min-width: 1400px) {
-  html body .results-footer-actions, html body .merger-footer-actions {
-    width: 100% !important;
-  }
 }
 
 /* ===== Manager WinUI 3 standard (2026-12-10) =====
@@ -999,4 +986,158 @@ html[data-theme-choice] body.release-v1 .left-panel .control-block.last-action {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+/* ===== Footer row as a real layout grid item (David, 2026-12-11) =====
+   The action buttons used to live inside the list column and were
+   widened with calc() past it, painting over the preview/sidebar.
+   Now both footers are items of the main .layout grid:
+   - not maximized: footer row below sidebar + list;
+   - maximized (real state from the Tauri window API, published as
+     html[data-window-maximized] by winui-theme.js): sidebar spans
+     both rows and the footer sits below the list only.
+   The Splitter footer stops at the list's right edge (preview width
+   + gap + panel padding reserved on the right); the Merger has no
+   preview, so its footer runs to the panel's right padding. */
+html[data-theme-choice] body.release-v1 .layout {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "sidebar content"
+    "footer footer";
+}
+html[data-theme-choice][data-window-maximized="true"] body.release-v1 .layout {
+  grid-template-areas:
+    "sidebar content"
+    "sidebar footer";
+}
+html[data-theme-choice] body.release-v1 .left-panel { grid-area: sidebar; min-height: 0; }
+html[data-theme-choice] body.release-v1 .right-panel { grid-area: content; min-height: 0; }
+html[data-theme-choice] body.release-v1 :is(#results-footer-actions, #merger-footer-actions) {
+  grid-area: footer;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 8px;
+  width: auto !important;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 10px clamp(18px, 1.5vw, 26px) 14px 12px;
+}
+html[data-theme-choice] body.release-v1 #results-footer-actions {
+  margin-right: calc(clamp(185px, 24vw, 360px) + clamp(8px, 1.1vw, 16px));
+}
+html[data-theme-choice][data-window-maximized="true"] body.release-v1
+  :is(#results-footer-actions, #merger-footer-actions) {
+  padding-left: clamp(18px, 1.5vw, 26px);
+}
+html[data-theme-choice] body.release-v1
+  :is(#results-footer-actions, #merger-footer-actions) > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+html[data-theme-choice] body.release-v1
+  :is(#results-footer-actions, #merger-footer-actions).hidden {
+  display: none !important;
+}
+
+/* ===== Processing popup: Manager operation modal (David, 2026-12-11)
+   Small centered loading dialog first (Manager busy-dialog /
+   operation-dialog: 520px, title, topline text + percent, 8px bar,
+   Cancel); when processing ends it closes and the results list —
+   the larger view — opens. Values from Manager single-analysis. */
+html[data-theme-choice] body.release-v1 #busy-state.operation-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 42px);
+  background: rgba(0, 0, 0, .48);
+  backdrop-filter: blur(1.5px);
+}
+html[data-theme-choice] body.release-v1 #busy-state.operation-modal.hidden {
+  display: none !important;
+}
+html[data-theme-choice] body.release-v1 #busy-state .busy-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(92vw, 520px);
+  padding: 28px 28px 30px;
+  border: 1px solid var(--winui-control-stroke);
+  border-radius: 8px;
+  background: var(--winui-popup);
+  color: var(--winui-text-primary);
+  box-shadow: 0 22px 56px var(--winui-shadow);
+  text-align: center;
+}
+html[data-theme-choice] body.release-v1 #busy-state .busy-title {
+  color: var(--winui-text-primary);
+  font: 600 20px/28px "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-card {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .14);
+  text-align: left;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-text {
+  min-width: 0;
+  margin: 0;
+  color: var(--winui-text-secondary);
+  font-size: .72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-percent {
+  flex: 0 0 auto;
+  color: var(--winui-text-primary);
+  font-size: .78rem;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-track {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 8px;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .16s linear;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-cancel {
+  justify-self: center;
+  width: auto;
+  min-width: 120px;
+  margin: 0;
+  padding: 7px 14px;
+  white-space: nowrap;
 }

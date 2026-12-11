@@ -5,6 +5,7 @@ const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const theme=readFileSync(new URL("./winui-theme.js",import.meta.url),"utf8");
 const app=readFileSync(new URL("./app.js",import.meta.url),"utf8");
 const css=readFileSync(new URL("./winui-splitter.css",import.meta.url),"utf8");
+const strictCss=readFileSync(new URL("./winui3-strict.css",import.meta.url),"utf8");
 
 test("Manager theme swatches show two tones for all seven options",()=>{
  const names=["system","veiga-light","veiga-dark","mean-girls","ea-app","winui-light","winui-dark"];
@@ -35,14 +36,16 @@ test("Original llama stays as fallback while real package thumbnails win",()=>{
 });
 
 
-test("Centered cardless busy status and animated indeterminate progress",()=>{
- assert.ok(css.includes("#splitter-workspace #busy-state:not(.hidden)"));
- assert.ok(css.includes("align-items:center; justify-content:center"));
- assert.ok(css.includes("#splitter-workspace #busy-state .progress-card"));
- assert.ok(css.includes("background:transparent; backdrop-filter:none; text-align:center;"));
- assert.ok(css.includes("animation:splitter-busy-marquee"));
- assert.ok(css.includes("@keyframes splitter-busy-marquee"));
+test("Manager small processing popup with determinate progress bar",()=>{
+ assert.ok(html.includes('id="busy-state" class="modal-backdrop operation-modal hidden"'));
+ assert.ok(html.includes('class="busy-dialog operation-dialog"'));
+ assert.ok(html.includes('id="busy-percent"'));
+ assert.ok(strictCss.includes("#busy-state .busy-dialog"));
+ assert.ok(strictCss.includes("width: min(92vw, 520px)"));
+ assert.ok(strictCss.includes(".operation-progress-track"));
+ assert.ok(!css.includes("animation:splitter-busy-marquee"));
  assert.ok(html.includes('role="progressbar"'));
+ assert.ok(app.includes("el.busyPercent.textContent"));
 });
 test("Equal compact modal buttons for OK, Cancel and Remove",()=>{
  assert.ok(css.includes("#app-modal .app-modal-actions"));

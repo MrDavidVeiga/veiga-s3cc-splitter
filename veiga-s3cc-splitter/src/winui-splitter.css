@@ -684,13 +684,12 @@ html[data-theme-choice] body.release-v1 #busy-state .progress-track {
   background:var(--winui-control-fill-pressed);
   border:1px solid var(--winui-control-stroke); border-radius:999px;
 }
-/* Backend percentages are milestones, NOT a fraction of total work. Keep the
-   marquee moving independently of stage events, including during long reads. */
+/* Manager operation bar: determinate fill driven by the backend percent
+   (inline width from app.js), like the Manager's scan popup. */
 html[data-theme-choice] body.release-v1 #busy-state .progress-fill {
-  width:32% !important; height:100%; border-radius:999px;
-  background:linear-gradient(90deg,transparent,var(--accent) 48%,transparent);
-  animation:splitter-busy-marquee 1.55s ease-in-out infinite;
-  will-change:transform;
+  height:100%; border-radius:999px;
+  background:var(--accent);
+  transition:width .16s linear;
 }
 @keyframes splitter-busy-marquee {
   from {transform:translate3d(-115%,0,0);}
