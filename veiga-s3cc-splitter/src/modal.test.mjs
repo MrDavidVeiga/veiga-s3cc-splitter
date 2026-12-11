@@ -160,14 +160,24 @@ function fixture() {
   await pending;
 }
 
-// I) close X dismisses a normal modal and restores focus.
-{
+// I) single-action dialogs (only OK/Okay or Close/Fechar) show no
+// close X; the one button dismisses and restores focus.
+for (const primaryLabel of ["OK", "Okay", "Close", "Fechar"]) {
   const f = fixture();
-  const pending = f.modal.showInfo({ titleText: "Info", messageText: "Ready", primaryLabel: "OK" });
-  assert.equal(f.closeButton.getAttribute("aria-label"), "Close");
-  f.closeButton.click();
+  const pending = f.modal.showInfo({ titleText: "Info", messageText: "Ready", primaryLabel });
+  assert.equal(f.closeButton.classList.contains("hidden"), true, primaryLabel);
+  assert.equal(f.cancelButton.classList.contains("hidden"), true, primaryLabel);
+  f.primaryButton.click();
   assert.equal(await pending, true);
   assert.equal(f.doc.activeElement, f.trigger);
+}
+// Error dialog with only Close likewise has no X.
+{
+  const f = fixture();
+  const pending = f.modal.showError({ titleText: "Error", messageText: "Failure", primaryLabel: "Close" });
+  assert.equal(f.closeButton.classList.contains("hidden"), true);
+  f.primaryButton.click();
+  assert.equal(await pending, true);
 }
 
 // J) close X on confirmation is equivalent to Cancel and never runs the action.
@@ -183,6 +193,7 @@ function fixture() {
         primaryLabel: "Remove",
         danger: true,
       });
+      assert.equal(f.closeButton.classList.contains("hidden"), false);
       f.closeButton.click();
       return pending;
     },

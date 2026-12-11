@@ -67,6 +67,10 @@ export function createModalController(elements, environment = {}) {
     }
 
     const isConfirm = kind === "confirm";
+    // Single-action dialogs (only OK/Okay or Close/Fechar) show no
+    // close X: the one button is the way out (David, 2026-12-11).
+    // Confirmations keep the X alongside Cancel/primary.
+    setHidden(closeButton, !isConfirm);
     if (cancelButton) {
       cancelButton.textContent = cancelLabel;
       setHidden(cancelButton, !isConfirm);
@@ -100,7 +104,7 @@ export function createModalController(elements, environment = {}) {
 
     if (event.key !== "Tab") return;
     const buttons = [closeButton, ...focusableButtons(cancelButton, primaryButton)].filter(
-      (button) => button && !button.disabled,
+      (button) => button && !button.disabled && !button.classList.contains("hidden"),
     );
     if (!buttons.length) return;
 
