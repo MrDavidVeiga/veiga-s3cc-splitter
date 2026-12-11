@@ -5403,7 +5403,7 @@ checksum = "e320a6c5ad31d271ad523dcf3ad13e2767ad8b1cb8f047f75a8aeaf8da139da2"
 
 [[package]]
 name = "sims3-cli"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "eframe",
  "egui",
@@ -5420,7 +5420,7 @@ dependencies = [
 
 [[package]]
 name = "sims3-core"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "byteorder",
@@ -5440,7 +5440,7 @@ dependencies = [
 
 [[package]]
 name = "sims3-pack"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "byteorder",
@@ -6746,7 +6746,7 @@ checksum = "f1bddf1187be692e79c5ffeab891132dfb0f236ed36a43c7ed39f1165ee20191"
 
 [[package]]
 name = "veiga-s3cc-splitter"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "base64 0.22.1",
   "memmap 0.7.0",

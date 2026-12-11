@@ -1,10 +1,10 @@
-Veiga's S3CC Splitter V2.0.0
+Veiga's S3CC Splitter V2.0.1
 
-Final release: **V2.0.0**. The file chooser displays `*.package` and still opens `.dbc` files.
+Final release: **V2.0.1**. The file chooser displays `*.package` and still opens `.dbc` files.
 
 Detailed change history, known issues and contributor credits: see CHANGELOG.md in this branch.
 
-What's included in V2.0.0
+What's included in V2.0.1
 
 - Splitter and Merger modes are available in the same application.
 - Results can be filtered and searched, with zero preselection, multiple selection, Shift + click, and Select All / Select None limited to the visible result set.
@@ -28,7 +28,7 @@ What's included in V2.0.0
   - quietlyshout reported excessive RAM usage during large exports, duplicate-name export issues, and suggested improvements for a more compact/resizable interface and clearer duplicate handling.
 - The portable build workflow covers Windows x64, Windows x86, Windows ARM64, Linux x64, Linux x86, Linux ARM64, macOS Intel, and macOS Apple Silicon.
 
-Additional capabilities included in V2.0.0
+Additional capabilities included in V2.0.1
 
 CLIP and Pose List support
 
@@ -146,5 +146,5 @@ Thank you
 Thank you to everyone who tests the tool, reports problems, and helps improve compatibility with real The Sims 3 custom-content collections.
 
 
-This is the final V2.0.0 release. Historical development labels and branches are not release identifiers.
+This is the final V2.0.1 release. Historical development labels and branches are not release identifiers.
 

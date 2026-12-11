@@ -249,7 +249,6 @@ async function updateCaptionMaximize() {
   if (!maximizeButton) return;
   try {
     const maximized = await appWindow.isMaximized();
-    document.documentElement.dataset.windowMaximized = String(maximized);
     maximizeButton.querySelector(".winui-maximize-glyph")?.toggleAttribute("hidden",maximized);
     maximizeButton.querySelector(".winui-restore-glyph")?.toggleAttribute("hidden",!maximized);
     const captions=captionLabels[currentInterfaceLanguage()];

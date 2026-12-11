@@ -515,7 +515,6 @@ const el = {
   mergerAddHint: document.querySelector("#merger-add-hint"),
   mergerSourceCount: document.querySelector("#merger-source-count"),
   mergerFooterActions: document.querySelector("#merger-footer-actions"),
-  resultsFooterActions: document.querySelector("#results-footer-actions"),
   mergerRunBtn: document.querySelector("#merger-run-btn"),
   mergerClearBtn: document.querySelector("#merger-clear-btn"),
   mergerTitle: document.querySelector("#merger-title"),
@@ -949,7 +948,7 @@ function renderMergerSources() {
   }
 
   const hasMergerSources = state.mergerSources.length > 0;
-  el.mergerFooterActions?.classList.toggle("hidden", !hasMergerSources || state.mode !== "merger");
+  el.mergerFooterActions?.classList.toggle("hidden", !hasMergerSources);
 
   state.mergerSources.forEach((path, index) => {
     const row = document.createElement("div");
@@ -1002,6 +1001,27 @@ function renderMergerSources() {
   }
 }
 
+// Sidebar height follows the list box (David, 2026-12-11): the
+// sidebar background ends at the same height as the CC list box,
+// with the social footer inside it and the action buttons below
+// that line. Layout is otherwise the build #138 layout. When no
+// list is showing, the sidebar keeps its full height.
+function syncSidebarHeight() {
+  const sidebar = document.querySelector(".left-panel");
+  const layout = document.querySelector(".layout");
+  if (!sidebar || !layout) return;
+  const splitterList = document.querySelector("#results-state:not(.hidden) .list-card");
+  const mergerList = document.querySelector("#merger-workspace:not(.hidden) #merger-source-list");
+  const mergerFooter = document.querySelector("#merger-footer-actions:not(.hidden)");
+  const target = splitterList || (mergerFooter ? mergerList : null);
+  if (!target) {
+    sidebar.style.height = "";
+    return;
+  }
+  const height = target.getBoundingClientRect().bottom - layout.getBoundingClientRect().top;
+  if (height > 0) sidebar.style.height = `${height}px`;
+}
+
 function render() {
   const splitterMode = state.mode === "splitter";
   el.modeSplitterBtn?.classList.toggle("active", splitterMode);
@@ -1012,7 +1032,6 @@ function render() {
   el.mergerControls?.classList.toggle("hidden", splitterMode);
   el.splitterWorkspace?.classList.toggle("hidden", !splitterMode);
   el.mergerWorkspace?.classList.toggle("hidden", splitterMode);
-  document.documentElement.dataset.mode = state.mode;
 
   // Carregar Lista is available only after a valid source package is chosen.
   if (el.scanBtn) el.scanBtn.disabled = state.isBusy || !isScannablePackagePath(state.packagePath);
@@ -1041,13 +1060,7 @@ function render() {
   el.busyState.classList.toggle("hidden", !state.isBusy);
   el.busyState.setAttribute("aria-hidden", String(!state.isBusy));
   el.resultsState.classList.toggle("hidden", state.isBusy || state.resources.length === 0);
-  // Footer row lives in the main layout grid (below sidebar + list, or
-  // below the list only when maximized); it follows the results list.
-  el.resultsFooterActions?.classList.toggle(
-    "hidden",
-    !splitterMode || state.isBusy || state.resources.length === 0,
-  );
-  if (splitterMode) el.mergerFooterActions?.classList.add("hidden");
+  requestAnimationFrame(syncSidebarHeight);
 
   if (!state.isBusy && state.resources.length === 0 && state.packagePath) {
     el.emptyState.classList.remove("hidden");
@@ -1845,3 +1858,12 @@ async function setupProgressEvents() {
 }
 
 void setupProgressEvents();
+
+window.addEventListener("resize", () => requestAnimationFrame(syncSidebarHeight));
+if (typeof ResizeObserver !== "undefined") {
+  const sidebarHeightObserver = new ResizeObserver(() => requestAnimationFrame(syncSidebarHeight));
+  for (const selector of [".layout", ".right-panel", "#results-state .list-card", "#merger-source-list", ".results-footer-actions", "#merger-footer-actions"]) {
+    const node = document.querySelector(selector);
+    if (node) sidebarHeightObserver.observe(node);
+  }
+}

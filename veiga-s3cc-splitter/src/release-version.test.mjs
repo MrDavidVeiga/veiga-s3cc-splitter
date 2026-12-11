@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const read = (relativePath) => readFileSync(new URL(relativePath, import.meta.url), "utf8");
 
-test("V2.0.0 is the final application and Rust package version", () => {
+test("V2.0.1 is the application and Rust package version", () => {
   const npm = JSON.parse(read("../package.json"));
   const lock = JSON.parse(read("../package-lock.json"));
   const tauri = JSON.parse(read("../src-tauri/tauri.conf.json"));
@@ -16,18 +16,18 @@ test("V2.0.0 is the final application and Rust package version", () => {
     "../src-tauri/Cargo.toml",
   ];
 
-  assert.equal(npm.version, "2.0.0");
-  assert.equal(lock.version, "2.0.0");
-  assert.equal(lock.packages[""].version, "2.0.0");
-  assert.equal(tauri.version, "2.0.0");
+  assert.equal(npm.version, "2.0.1");
+  assert.equal(lock.version, "2.0.1");
+  assert.equal(lock.packages[""].version, "2.0.1");
+  assert.equal(tauri.version, "2.0.1");
   for (const path of rustManifests) {
-    assert.match(read(path), /^version = "2\.0\.0"$/m, path);
+    assert.match(read(path), /^version = "2\.0\.1"$/m, path);
   }
-  assert.equal((html.match(/<title>([^<]+)<\/title>/) || [])[1], "Veiga's S3CC Splitter V2.0.0");
-  assert.equal(tauri.app.windows[0].title, "Veiga's S3CC Splitter V2.0.0");
+  assert.equal((html.match(/<title>([^<]+)<\/title>/) || [])[1], "Veiga's S3CC Splitter V2.0.1");
+  assert.equal(tauri.app.windows[0].title, "Veiga's S3CC Splitter V2.0.1");
 });
 
-test("V2.0.0 preserves Splitter, Merger, thumbnails and animated progress", () => {
+test("V2.0.1 preserves Splitter, Merger, thumbnails and animated progress", () => {
   const html = read("../index.html");
   const app = read("./app.js");
   const css = read("./winui-splitter.css");
