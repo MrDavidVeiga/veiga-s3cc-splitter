@@ -962,3 +962,41 @@ html[data-theme-choice] body.release-v1 :is(.theme-flyout, .lang-menu, .content-
   -webkit-backdrop-filter: none !important;
   z-index: 3000 !important;
 }
+
+/* Sidebar buttons carry no border in any state (David, 2026-12-11):
+   the shared button block above draws a 1px control stroke (darker
+   bottom edge on primary) and the social links gain an accent border
+   on hover. Remove the outline drawing entirely for the sidebar
+   CTAs and social icon links, normal/hover/active/disabled alike.
+   The keyboard focus ring (:focus-visible outline, offset 2px) is a
+   separate indicator and stays. */
+html[data-theme-choice] body.release-v1 .left-panel :is(
+  #pick-package-btn, #scan-btn, #merger-add-packages-btn,
+  .social-icons-list a
+),
+html[data-theme-choice] body.release-v1 .left-panel :is(
+  #pick-package-btn, #scan-btn, #merger-add-packages-btn,
+  .social-icons-list a
+):is(:hover, :active, :disabled) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Social divider row pinned to the sidebar bottom (David,
+   2026-12-11, as in earlier builds): winui-splitter.css already had
+   margin-top:auto, but the shared block above reset it to 4px.
+   Restore the auto margin so the footer sits at the end of the
+   flex-column sidebar in both Splitter and Merger modes. */
+html[data-theme-choice] body.release-v1 .left-panel .winui-social-footer {
+  margin-top: auto !important;
+  flex: 0 0 auto;
+}
+
+/* The Load List button sits alone in a .control-block that draws its
+   own 1px stroke + fill, reading as a border around the button.
+   Unbox it so no outline remains around the sidebar CTA. */
+html[data-theme-choice] body.release-v1 .left-panel .control-block.last-action {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
