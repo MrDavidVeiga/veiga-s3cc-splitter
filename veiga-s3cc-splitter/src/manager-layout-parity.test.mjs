@@ -29,11 +29,13 @@ test("native scrollbar matches the Manager's Fluent fixed-width thumb without co
 
 test("Manager search, language, theme and outer panel shape are ported", () => {
   assert.match(html, /id="search-input"[^>]*type="search"/);
-  for (const id of ["lang-label", "lang-current-code", "theme-button-label", "content-filter-menu"]) {
+  for (const id of ["lang-label", "lang-current-code", "theme-button", "content-filter-menu"]) {
     assert.match(html, new RegExp('id="' + id + '"'));
   }
+  // Theme button is icon-only (Manager palette with three dots, no label).
+  assert.doesNotMatch(html, /id="theme-button-label"/);
+  assert.match(html, /id="theme-button"[\s\S]*?<circle cx="7\.5" cy="10\.5" r="1" fill="currentColor" stroke="none"\/>/);
   assert.match(css, /#lang-toggle-btn[\s\S]*?width:76px/);
-  assert.match(css, /#theme-button-label[\s\S]*?font:600 14px/);
   assert.match(css, /#results-state #search-input[\s\S]*?font:400 13px/);
   assert.match(css, /border-radius:var\(--winui-overlay-radius\) 0 0 0/);
 });

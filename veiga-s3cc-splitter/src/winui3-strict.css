@@ -508,7 +508,7 @@ html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .dange
   opacity: .45; cursor: default; box-shadow: none;
 }
 /* Sidebar calls to action: Manager left-panel CTA geometry (52px). */
-html[data-theme-choice] body.release-v1 .left-panel :is(.primary-btn, .secondary-btn) {
+html[data-theme-choice] body.release-v1 .left-panel :is(#pick-package-btn, #scan-btn, #merger-add-packages-btn) {
   width: 100%; min-width: 0; min-height: 52px; height: auto;
   padding: 12px 14px; margin: 0; box-shadow: none;
 }
@@ -914,7 +914,7 @@ html[data-theme-choice="ea-app"] body.release-v1 :is(input.text-input, select.te
 }
 
 /* Cascade winners over ID/context rules in parity layers. */
-html[data-theme-choice] body.release-v1 .left-panel :is(.primary-btn, .secondary-btn) {
+html[data-theme-choice] body.release-v1 .left-panel :is(#pick-package-btn, #scan-btn, #merger-add-packages-btn) {
   min-height: 52px !important; padding: 12px 14px !important; font-weight: 600 !important;
 }
 html[data-theme-choice] body.release-v1 :is(#search-input, .results-search-input) {
@@ -934,13 +934,31 @@ html[data-theme-choice] body.release-v1 :is(.footer-actions, .results-footer-act
   height: auto !important; font-size: 14px !important; font-weight: 400 !important;
 }
 
-/* Theme button is icon-only (palette), 32px titlebar standard. */
+/* Theme button: Manager palette icon (single-analysis ed6b9de).
+   Icon-only, 32px tall, width fits icon + 10px side padding (~38px).
+   The fill rules keep the palette outline hollow and its three dots
+   filled, immune to older fill:currentColor rules. */
 html[data-theme-choice] body.release-v1 .topbar #theme-button {
-  width: 32px;
+  width: max-content;
   min-width: 32px;
-  padding: 0;
-  gap: 0;
+  padding: 0 10px;
+  gap: 8px;
 }
 html[data-theme-choice] body.release-v1 .topbar #theme-button > svg {
-  fill: none;
+  fill: none !important;
+}
+html[data-theme-choice] body.release-v1 .topbar #theme-button > svg circle {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+/* Flyouts opaque above content (Manager ed6b9de). */
+html[data-theme-choice] body.release-v1 .topbar {
+  position: relative;
+  z-index: 2500;
+}
+html[data-theme-choice] body.release-v1 :is(.theme-flyout, .lang-menu, .content-filter-menu) {
+  background: var(--winui-popup) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 3000 !important;
 }
