@@ -30,14 +30,16 @@ test("List-only actions appear below the CC list, not below the preview", () => 
   }
 });
 
-test("Sidebar box equals the inner list box, social row fixed", () => {
-  // No JS shrinking after load: CSS offsets align sidebar top/bottom
-  // with the inner list box in both modes, empty or loaded.
+test("Sidebar runs to the window bottom, social row pinned there", () => {
+  // No JS shrinking after load. The sidebar top aligns with the inner
+  // list box; its bottom runs to the window bottom (Manager pattern),
+  // so the social divider/icons sit at the very bottom, beside the
+  // footer buttons, fixed before/after loading in both modes.
   assert.ok(!source.includes("syncSidebarHeight"));
   assert.ok(strictCss.includes("--sidebar-list-top-offset: calc(clamp(18px, 1.5vw, 26px) + 104px)"));
   assert.ok(strictCss.includes(":has(#merger-workspace:not(.hidden))"));
   assert.ok(strictCss.includes("calc(clamp(18px, 1.5vw, 26px) + 54.6px)"));
-  assert.ok(strictCss.includes("height: calc(100% - var(--sidebar-list-top-offset) - var(--sidebar-list-bottom-reserve))"));
+  assert.ok(strictCss.includes("height: calc(100% - var(--sidebar-list-top-offset)) !important"));
   assert.ok(strictCss.includes("transform: translateY(calc(-1 * var(--sidebar-list-top-offset)))"));
   assert.ok(strictCss.includes("margin-top: auto !important"));
   // Footer never widens under the preview/sidebar.

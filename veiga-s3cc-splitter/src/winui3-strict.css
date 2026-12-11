@@ -1255,3 +1255,18 @@ html[data-theme-choice] body.release-v1 :is(
   min-width: 0 !important;
   max-width: none !important;
 }
+
+/* Social divider + icons pinned at the window bottom, Manager
+   pattern (David, 2026-12-11, build #145 screenshot): the sidebar
+   box used to stop at the inner list-box bottom, so the social
+   row stopped well above the window bottom with an empty gap
+   under the icons down to the footer buttons. In the Manager the
+   sidebar runs to the window bottom and the social footer sits
+   there (padding-bottom 14px, margin-top:auto). Extend the left
+   sidebar to the layout/window bottom, beside the footer buttons
+   (its own grid column, so it never invades them); controls keep
+   their positions via the existing translate, preview stays
+   aligned with the list box. */
+html[data-theme-choice] body.release-v1 .left-panel.card {
+  height: calc(100% - var(--sidebar-list-top-offset)) !important;
+}
