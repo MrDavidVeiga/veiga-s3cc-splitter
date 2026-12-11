@@ -933,3 +933,14 @@ html[data-theme-choice] body.release-v1 :is(.footer-actions, .results-footer-act
   > :is(.primary-btn, .secondary-btn, .danger-btn) {
   height: auto !important; font-size: 14px !important; font-weight: 400 !important;
 }
+
+/* Theme button is icon-only (palette), 32px titlebar standard. */
+html[data-theme-choice] body.release-v1 .topbar #theme-button {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+  gap: 0;
+}
+html[data-theme-choice] body.release-v1 .topbar #theme-button > svg {
+  fill: none;
+}

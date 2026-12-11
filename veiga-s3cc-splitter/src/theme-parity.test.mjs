@@ -8,8 +8,8 @@ const css = read("./winui-splitter.css");
 const foundation = read("./winui-foundation.css");
 const engine = read("./winui-theme.js");
 
-test("Theme selector displays the localized label beside the icon", () => {
-  assert.match(html, /<span id="theme-button-label">Theme<\/span>/);
+test("Theme selector is icon-only with localized aria label", () => {
+  assert.doesNotMatch(html, /theme-button-label/);
   assert.match(css, /Packer-compatible icon \+ localized label in theme button/);
   assert.match(css, /html\[data-theme-choice\] body\.release-v1 \.topbar \.theme-button\s*\{[\s\S]*?width:auto;[\s\S]*?display:inline-flex;[\s\S]*?gap:7px;/);
   assert.match(css, /html\[data-theme-choice\] body\.release-v1 \.topbar #theme-button-label\s*\{[\s\S]*?white-space:nowrap;/);

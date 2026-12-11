@@ -35,7 +35,7 @@ test("The only clickable preview surface is the image, with one Explorer handler
   assert.match(app,/await revealItemInDir\(state\.packagePath\)/);
   assert.match(theme,/#preview-thumb\.reveal-source:hover/);
   assert.match(theme,/outline-color:var\(--accent\)/);
-  assert.match(html,/id="theme-button-label">Theme<\/span>/);
+  assert.doesNotMatch(html,/theme-button-label/);
 });
 
 test("Load List stays disabled until a .package or .dbc is chosen, including after Clear List",()=>{
