@@ -30,11 +30,15 @@ test("List-only actions appear below the CC list, not below the preview", () => 
   }
 });
 
-test("Sidebar exactly as tall as the list panel, social row fixed", () => {
-  // No JS shrinking after load: sidebar and panel share the row.
+test("Sidebar box equals the inner list box, social row fixed", () => {
+  // No JS shrinking after load: CSS offsets align sidebar top/bottom
+  // with the inner list box in both modes, empty or loaded.
   assert.ok(!source.includes("syncSidebarHeight"));
-  assert.ok(strictCss.includes("align-items: stretch"));
-  assert.ok(strictCss.includes("padding-bottom: calc(clamp(18px, 1.5vw, 26px) + 43px)"));
+  assert.ok(strictCss.includes("--sidebar-list-top-offset: calc(clamp(18px, 1.5vw, 26px) + 104px)"));
+  assert.ok(strictCss.includes(":has(#merger-workspace:not(.hidden))"));
+  assert.ok(strictCss.includes("calc(clamp(18px, 1.5vw, 26px) + 54.6px)"));
+  assert.ok(strictCss.includes("height: calc(100% - var(--sidebar-list-top-offset) - var(--sidebar-list-bottom-reserve))"));
+  assert.ok(strictCss.includes("transform: translateY(calc(-1 * var(--sidebar-list-top-offset)))"));
   assert.ok(strictCss.includes("margin-top: auto !important"));
   // Footer never widens under the preview/sidebar.
   assert.ok(!strictCss.includes("calc(100% + clamp(185px"));

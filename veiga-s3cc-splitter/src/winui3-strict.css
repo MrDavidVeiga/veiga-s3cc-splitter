@@ -1135,3 +1135,87 @@ html[data-theme-choice] body.release-v1 #busy-state .operation-cancel {
   padding: 7px 14px;
   white-space: nowrap;
 }
+
+/* ===== Audit divergences vs Manager (David, 2026-12-11) =====
+   Sidebar box = inner list box, literally: same top and bottom in
+   Splitter and Merger, loaded or empty. The mode controls keep
+   their build-138 visual positions by translating up by exactly
+   the sidebar offset; the social row stays anchored to the
+   sidebar/list bottom (margin-top:auto, no bottom padding), so
+   it never moves when a list loads. Offsets: right-panel padding
+   + results header/actions (104px)
+   in Splitter; right-panel padding + workspace header (54.6px)
+   in Merger. Bottom reserve: panel padding + 43px footer row. */
+html[data-theme-choice] body.release-v1 .layout {
+  --sidebar-list-top-offset: calc(clamp(18px, 1.5vw, 26px) + 104px);
+  --sidebar-list-bottom-reserve: calc(clamp(18px, 1.5vw, 26px) + 43px);
+  align-items: start;
+}
+html[data-theme-choice] body.release-v1:has(#merger-workspace:not(.hidden)) .layout {
+  --sidebar-list-top-offset: calc(clamp(18px, 1.5vw, 26px) + 54.6px);
+}
+html[data-theme-choice] body.release-v1 .left-panel.card {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  height: calc(100% - var(--sidebar-list-top-offset) - var(--sidebar-list-bottom-reserve)) !important;
+  margin-top: var(--sidebar-list-top-offset);
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+  font-size: 12.8px;
+  line-height: 20px;
+}
+html[data-theme-choice] body.release-v1 .left-panel .mode-controls {
+  transform: translateY(calc(-1 * var(--sidebar-list-top-offset)));
+}
+/* Caption buttons: Manager 14px/20px. */
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button {
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+/* Preview border: Manager rgba(128,128,128,.25). */
+html[data-theme-choice] body.release-v1 .preview-card {
+  border: 1px solid rgba(128, 128, 128, .25) !important;
+}
+/* Search field: Manager 32px, padding 5px 10px. */
+html[data-theme-choice] body.release-v1 :is(#search-input, .results-search-input) {
+  box-sizing: border-box !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 5px 10px !important;
+}
+/* Footer labels never wrap (Manager nowrap + ellipsis). */
+html[data-theme-choice] body.release-v1 :is(.footer-actions, .results-footer-actions,
+  .merger-footer-actions, .aux-footer-actions)
+  > :is(.primary-btn, .secondary-btn, .danger-btn) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+/* Active row fill: Manager rgba(128,128,128,.14). */
+html[data-theme-choice] body.release-v1 :is(.package-row, .resource-row, .merger-source-row,
+  .cc-link-row, .cc-links-master-row, .save-game-row):is(.active, .selected, [aria-selected="true"]) {
+  background: rgba(128, 128, 128, .14) !important;
+}
+/* Scrollbar thumb: Manager pill radius 99px everywhere. */
+html[data-theme-choice] body.release-v1 *::-webkit-scrollbar-thumb,
+html[data-theme-choice] body.release-v1 :is(#resource-list, #merger-source-list,
+  #content-filter-menu, .preview-card, .resource-list, .merger-source-list,
+  .left-panel, .right-panel)::-webkit-scrollbar-thumb {
+  border-radius: 99px !important;
+}
+/* Processing popup: Manager 520x250 with counter line. Cancel is
+   shown only for operations the backend can actually cancel
+   (package reading); min-height keeps the Manager size either way. */
+html[data-theme-choice] body.release-v1 #busy-state .busy-dialog {
+  min-height: 250px;
+}
+html[data-theme-choice] body.release-v1 #busy-state .operation-progress-count {
+  padding: 5px 0 2px;
+  text-align: center;
+  color: var(--winui-text-primary);
+  font-size: 1.2rem;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}

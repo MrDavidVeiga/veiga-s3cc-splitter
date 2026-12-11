@@ -40,12 +40,15 @@ test("Manager small processing popup with determinate progress bar",()=>{
  assert.ok(html.includes('id="busy-state" class="modal-backdrop operation-modal hidden"'));
  assert.ok(html.includes('class="busy-dialog operation-dialog"'));
  assert.ok(html.includes('id="busy-percent"'));
+ assert.ok(html.includes('id="busy-count" class="operation-progress-count">0 / 0</div>'));
  assert.ok(strictCss.includes("#busy-state .busy-dialog"));
  assert.ok(strictCss.includes("width: min(92vw, 520px)"));
  assert.ok(strictCss.includes(".operation-progress-track"));
  assert.ok(!css.includes("animation:splitter-busy-marquee"));
  assert.ok(html.includes('role="progressbar"'));
  assert.ok(app.includes("el.busyPercent.textContent"));
+ assert.ok(app.includes("payload.completedStages"));
+ assert.ok(app.includes("el.busyCount.textContent"));
 });
 test("Equal compact modal buttons for OK, Cancel and Remove",()=>{
  assert.ok(css.includes("#app-modal .app-modal-actions"));

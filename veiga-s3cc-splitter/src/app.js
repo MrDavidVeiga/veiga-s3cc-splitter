@@ -491,6 +491,8 @@ const state = {
   busyTitle: "",
   busyMessage: "",
   progress: 0,
+  progressCompleted: 0,
+  progressTotal: 0,
   operationCancellable: false,
   operationCancelRequested: false,
   language: "en",
@@ -561,6 +563,7 @@ const el = {
   busyMessage: document.querySelector("#busy-message"),
   progressBar: document.querySelector("#progress-bar"),
   busyPercent: document.querySelector("#busy-percent"),
+  busyCount: document.querySelector("#busy-count"),
   cancelOperationBtn: document.querySelector("#cancel-operation-btn"),
   resourceList: document.querySelector("#resource-list"),
   previewThumb: document.querySelector("#preview-thumb"),
@@ -713,6 +716,8 @@ function setBusy(title, message) {
   state.busyTitle = title;
   state.busyMessage = message;
   state.progress = 0;
+  state.progressCompleted = 0;
+  state.progressTotal = 0;
   state.operationCancellable = false;
   state.operationCancelRequested = false;
   render();
@@ -732,6 +737,8 @@ function clearBusy() {
   state.busyTitle = "";
   state.busyMessage = "";
   state.progress = 0;
+  state.progressCompleted = 0;
+  state.progressTotal = 0;
   state.operationCancellable = false;
   state.operationCancelRequested = false;
   const pending = state.pendingRelationUpdates.splice(0);
@@ -1028,6 +1035,7 @@ function render() {
   el.busyMessage.textContent = state.busyMessage || t("busyDefaultMessage");
   el.progressBar.style.width = `${state.progress}%`;
   if (el.busyPercent) el.busyPercent.textContent = `${Math.round(state.progress)}%`;
+  if (el.busyCount) el.busyCount.textContent = `${state.progressCompleted} / ${state.progressTotal}`;
   el.progressBar.parentElement?.setAttribute("aria-valuenow", String(Math.round(state.progress)));
   if (el.cancelOperationBtn) {
     el.cancelOperationBtn.classList.toggle("hidden", !state.isBusy || !state.operationCancellable);
@@ -1808,6 +1816,8 @@ async function setupProgressEvents() {
       const payload = event.payload || {};
       if (!state.isBusy) return;
       state.progress = Math.max(0, Math.min(100, Number(payload.percent) || 0));
+      state.progressCompleted = Math.max(0, Math.round(Number(payload.completedStages) || 0));
+      state.progressTotal = Math.max(0, Math.round(Number(payload.totalStages) || 0));
       state.busyTitle = payload.stage || state.busyTitle;
       state.busyMessage = payload.message || state.busyMessage;
       // Progress events can arrive every few hundred milliseconds while
@@ -1818,6 +1828,7 @@ async function setupProgressEvents() {
       el.busyMessage.textContent = state.busyMessage;
       el.progressBar.style.width = `${state.progress}%`;
       if (el.busyPercent) el.busyPercent.textContent = `${Math.round(state.progress)}%`;
+      if (el.busyCount) el.busyCount.textContent = `${state.progressCompleted} / ${state.progressTotal}`;
       el.progressBar.parentElement?.setAttribute("aria-valuenow", String(Math.round(state.progress)));
     });
     await listen("package-relations", (event) => {
