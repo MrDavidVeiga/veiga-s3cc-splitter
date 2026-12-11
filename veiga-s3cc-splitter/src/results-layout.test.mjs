@@ -30,10 +30,14 @@ test("List-only actions appear below the CC list, not below the preview", () => 
   }
 });
 
-test("Sidebar height follows the list box, build 138 layout otherwise", () => {
-  assert.ok(source.includes("function syncSidebarHeight()"));
-  assert.ok(source.includes('document.querySelector("#results-state:not(.hidden) .list-card")'));
-  assert.ok(strictCss.includes("align-items: start"));
+test("Sidebar exactly as tall as the list panel, social row fixed", () => {
+  // No JS shrinking after load: sidebar and panel share the row.
+  assert.ok(!source.includes("syncSidebarHeight"));
+  assert.ok(strictCss.includes("align-items: stretch"));
+  assert.ok(strictCss.includes("padding-bottom: calc(clamp(18px, 1.5vw, 26px) + 43px)"));
+  assert.ok(strictCss.includes("margin-top: auto !important"));
+  // Footer never widens under the preview/sidebar.
+  assert.ok(!strictCss.includes("calc(100% + clamp(185px"));
   assert.ok(!strictCss.includes("data-window-maximized"));
   assert.ok(!strictCss.includes('"footer footer"'));
   assert.ok(!html.includes('id="results-footer-actions"'));

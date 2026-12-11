@@ -331,9 +331,25 @@ html body .list-card, html body .manager-list-card {
 html body .list-card .resource-list, html body .list-card .package-list {
   border: 0 !important; border-radius: 0 !important;
 }
+/* Footer stays inside the list column at every width (David,
+   2026-12-11): the old <1400px expansion widened it under the
+   preview and made Desmesclar/Limpar Lista overlap. */
+html body .results-footer-actions {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
 @media (max-width: 1399px) {
-  html body .results-footer-actions {
-    width: calc(100% + clamp(185px, 24vw, 360px) + clamp(8px, 1.1vw, 16px)) !important;
+  /* One row inside the list width: wider tracks for the long
+     labels so no button wraps taller or overlaps its neighbour. */
+  html[data-theme-choice] body.release-v1 #results-state .results-list-column .results-footer-actions {
+    grid-template-columns: 1.15fr 1.35fr 0.85fr 0.95fr !important;
+  }
+  html[data-theme-choice] body.release-v1 #results-state .results-footer-actions > button {
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 @media (min-width: 1400px) {
@@ -1001,18 +1017,25 @@ html[data-theme-choice] body.release-v1 .left-panel .control-block.last-action {
   box-shadow: none !important;
 }
 
-/* Sidebar height follows the list box (David, 2026-12-11):
-   build #138 layout restored; the only layout change is that the
-   sidebar background ends at the same height as the CC list box
-   (syncSidebarHeight in app.js sets the exact height; the social
-   footer stays inside the sidebar, action buttons below that
-   line). align-items:start lets the sidebar be shorter than the
-   content panel without stretching. */
+/* Sidebar exactly as tall as the list panel (David, 2026-12-11):
+   sidebar and right panel share the layout row at full height,
+   top and bottom aligned, before and after loading, in Splitter
+   and Merger. No JS shrinking: the earlier syncSidebarHeight cut
+   the sidebar to the inner list-card bottom once results loaded,
+   so the social divider/icons jumped up and ended above the list
+   box. The social row is anchored inside the sidebar with a
+   bottom padding equal to the panel padding + footer row
+   (33px + 10px margin), so its bottom aligns with the inner
+   list-card bottom and never moves when a list loads. */
 html[data-theme-choice] body.release-v1 .layout {
-  align-items: start;
+  align-items: stretch;
 }
+html[data-theme-choice] body.release-v1 .left-panel.card,
 html[data-theme-choice] body.release-v1 .right-panel {
   height: 100%;
+}
+html[data-theme-choice] body.release-v1 .left-panel.card {
+  padding-bottom: calc(clamp(18px, 1.5vw, 26px) + 43px) !important;
 }
 
 /* ===== Processing popup: Manager operation modal (David, 2026-12-11)
