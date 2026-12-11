@@ -88,7 +88,7 @@ def run():
                         socialWidths:links.map(e=>e.getBoundingClientRect().width),
                         extraWidth:document.documentElement.scrollWidth>innerWidth+1,
                         buttonColor:getComputedStyle(document.querySelector('#pick-package-btn')).color,
-                        themeLabelSize:getComputedStyle(document.querySelector('#theme-button-label')).fontSize,
+                        themeLabelSize:getComputedStyle(document.querySelector('#theme-button')).fontSize,
                         languageCodeSize:getComputedStyle(document.querySelector('#lang-current-code')).fontSize,
                         samples:Array.from(document.querySelectorAll('.theme-option .theme-swatch'))
                           .map(s=>getComputedStyle(s).backgroundImage)
@@ -246,10 +246,10 @@ def run():
                     if theme=="veiga-dark" and width==1280:
                         page.screenshot(path=str(image_dir / f"busy-1280-{theme}.png"))
                     font=page.evaluate("""() => ({
-                      tema:getComputedStyle(document.getElementById('theme-button-label')).fontSize,
+                      tema:getComputedStyle(document.getElementById('theme-button')).fontSize,
                       idioma:getComputedStyle(document.getElementById('lang-label')).fontSize,
                       code:getComputedStyle(document.getElementById('lang-current-code')).fontSize,
-                      themeWeight:getComputedStyle(document.getElementById('theme-button-label')).fontWeight,
+                      themeWeight:getComputedStyle(document.getElementById('theme-button')).fontWeight,
                       langWeight:getComputedStyle(document.getElementById('lang-label')).fontWeight
                     })""")
                     # Language control mirrors S3CC Manager: the "Idioma:" label
