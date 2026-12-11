@@ -1270,3 +1270,22 @@ html[data-theme-choice] body.release-v1 :is(
 html[data-theme-choice] body.release-v1 .left-panel.card {
   height: calc(100% - var(--sidebar-list-top-offset)) !important;
 }
+
+/* Version marker below the social icons, Manager pattern (David,
+   2026-12-11): Manager .build-id is a full-width centered line
+   under the icons — 400 11px/14px, tertiary text, margin-top 6px.
+   The social footer bottom stays 14px above the window bottom. */
+html[data-theme-choice] body.release-v1 .left-panel .winui-social-footer {
+  display: flex;
+  flex-wrap: wrap;
+}
+html[data-theme-choice] body.release-v1 .left-panel .build-id {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 6px;
+  text-align: center;
+  color: var(--winui-text-tertiary);
+  font: 400 11px/14px var(--fluent-body-font);
+  letter-spacing: .01em;
+  user-select: text;
+}

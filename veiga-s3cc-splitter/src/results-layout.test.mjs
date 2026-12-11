@@ -78,6 +78,10 @@ test("Social pinned Manager-style, preview bottom = list bottom, Remove label sh
     assert.ok(source.includes(full), full);
   assert.ok(source.includes('el.removeMergedBtn.title = removalLabel'));
   assert.ok(html.includes('title="Remove from Merged"'));
+  // Version marker below the social icons, Manager .build-id pattern.
+  assert.ok(html.includes('<span id="build-id" class="build-id"'));
+  assert.ok(html.includes('>V2.0.1</span>'));
+  assert.ok(strictCss.includes("font: 400 11px/14px var(--fluent-body-font)"));
 });
 
 test("Footer buttons share equal columns", () => {
