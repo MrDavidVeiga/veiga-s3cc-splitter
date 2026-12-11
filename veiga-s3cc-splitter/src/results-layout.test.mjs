@@ -63,3 +63,17 @@ test("Filter and search share a row with selection controls above preview", () =
   assert.match(css,/\.results-selection-controls > button,[\s\S]*?\.results-search-input\s*\{[\s\S]*?height:36px/);
   assert.match(css,/\.results-footer-actions\s*\{[\s\S]*?grid-template-columns:repeat\(4/);
 });
+
+test("Social pinned Manager-style, preview bottom = list bottom, Remove label short", () => {
+  // Manager sidebar padding-bottom 14px, social margin-top:auto.
+  assert.ok(strictCss.includes("padding-bottom: 14px !important"));
+  // Preview stops at the list-card bottom (43px footer row below it).
+  assert.ok(strictCss.includes("height: calc(100% - 43px) !important"));
+  // Short visible label in every language, full text stays as tooltip/aria.
+  for (const short of ['removeMergedShort: "Remove"', 'removeMergedShort: "Remover"', 'removeMergedShort: "Eliminar"'])
+    assert.ok(source.includes(short), short);
+  for (const full of ['removeFromMerged: "Remove from Merged"', 'removeFromMerged: "Remover do Mesclado"', 'removeFromMerged: "Eliminar del Fusionado"'])
+    assert.ok(source.includes(full), full);
+  assert.ok(source.includes('el.removeMergedBtn.title = removalLabel'));
+  assert.ok(html.includes('title="Remove from Merged"'));
+});

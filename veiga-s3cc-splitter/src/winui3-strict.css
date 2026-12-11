@@ -1219,3 +1219,23 @@ html[data-theme-choice] body.release-v1 #busy-state .operation-progress-count {
   font-weight: 800;
   letter-spacing: .02em;
 }
+
+/* Social row pinned to the sidebar end, Manager pattern (David,
+   2026-12-11): Manager sidebar padding is 20px 12px 14px with
+   margin-top:auto on the social footer, so the icons sit 14px
+   above the sidebar bottom and never move when a list loads.
+   Preview (right sidebar) bottom aligned with the CC list box:
+   the grid row includes the 43px footer row (33px buttons +
+   10px margin) under the list, so the preview stops 43px
+   short of the row bottom, exactly at the list-card bottom. */
+html[data-theme-choice] body.release-v1 .left-panel.card {
+  padding-bottom: 14px !important;
+}
+html[data-theme-choice] body.release-v1 .left-panel .winui-social-footer {
+  margin-top: auto !important;
+  flex: 0 0 auto;
+}
+html[data-theme-choice] body.release-v1 #results-state .preview-card {
+  align-self: start;
+  height: calc(100% - 43px) !important;
+}

@@ -162,6 +162,7 @@ const translations = {
     previewUnavailable: "No thumbnail found in this package.",
     exportSelection: "Export Selection",
     removeFromMerged: "Remove from Merged",
+    removeMergedShort: "Remove",
     removeSelectedFiles: "Remove Selected Files",
     removeAnalyzeTitle: "Analyzing selected packages...",
     removeAnalyzeMessage: "Checking dependencies and preparing a safe removal plan.",
@@ -311,6 +312,7 @@ const translations = {
     previewUnavailable: "Nenhuma miniatura encontrada neste package.",
     exportSelection: "Exportar Seleção",
     removeFromMerged: "Remover do Mesclado",
+    removeMergedShort: "Remover",
     removeSelectedFiles: "Remover Arquivos Selecionados",
     removeAnalyzeTitle: "Analisando os packages selecionados...",
     removeAnalyzeMessage: "Verificando dependências e preparando um plano de remoção seguro.",
@@ -460,6 +462,7 @@ const translations = {
     previewUnavailable: "No se encontró miniatura en este package.",
     exportSelection: "Exportar Selección",
     removeFromMerged: "Eliminar del Fusionado",
+    removeMergedShort: "Eliminar",
   removeSelectedFiles: "Eliminar Archivos Seleccionados",
     removeAnalyzeTitle: "Analizando los packages seleccionados...",
     removeAnalyzeMessage: "Verificando dependencias y preparando un plan de eliminación seguro.",
@@ -681,7 +684,7 @@ function applyStaticTranslations() {
   if (el.exportBtn) el.exportBtn.innerHTML = `${buttonIcons.export}<span>${t("exportSelection")}</span>`;
   if (el.removeMergedBtn) {
     const removalLabel = t("removeFromMerged");
-    el.removeMergedBtn.innerHTML = `${buttonIcons.remove}<span>${removalLabel}</span>`;
+    el.removeMergedBtn.innerHTML = `${buttonIcons.remove}<span>${t("removeMergedShort")}</span>`;
     el.removeMergedBtn.title = removalLabel;
     el.removeMergedBtn.setAttribute("aria-label", removalLabel);
   }
@@ -1061,7 +1064,7 @@ function render() {
     el.removeMergedBtn.classList.remove("hidden");
     el.removeMergedBtn.disabled = state.isBusy || state.removalPending || state.selectedKeys.length === 0;
     const removalLabel = t("removeFromMerged");
-    el.removeMergedBtn.innerHTML = `${buttonIcons.remove}<span>${removalLabel}</span>`;
+    el.removeMergedBtn.innerHTML = `${buttonIcons.remove}<span>${t("removeMergedShort")}</span>`;
     el.removeMergedBtn.title = removalLabel;
     el.removeMergedBtn.setAttribute("aria-label", removalLabel);
   }
