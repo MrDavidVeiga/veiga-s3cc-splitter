@@ -1239,3 +1239,19 @@ html[data-theme-choice] body.release-v1 #results-state .preview-card {
   align-self: start;
   height: calc(100% - 43px) !important;
 }
+
+/* Footer buttons all the same width (David, 2026-12-11): equal
+   1fr columns under the list box in both modes, at every width,
+   replacing the unequal <1400px tracks. Labels keep
+   nowrap/ellipsis. */
+html[data-theme-choice] body.release-v1 :is(
+  #results-state .results-list-column .results-footer-actions,
+  #merger-workspace .merger-footer-actions) {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+}
+html[data-theme-choice] body.release-v1 :is(
+  .results-footer-actions, .merger-footer-actions) > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}

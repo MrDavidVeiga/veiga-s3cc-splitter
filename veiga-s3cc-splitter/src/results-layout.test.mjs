@@ -77,3 +77,7 @@ test("Social pinned Manager-style, preview bottom = list bottom, Remove label sh
   assert.ok(source.includes('el.removeMergedBtn.title = removalLabel'));
   assert.ok(html.includes('title="Remove from Merged"'));
 });
+
+test("Footer buttons share equal columns", () => {
+  assert.ok(strictCss.includes("grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important"));
+});
