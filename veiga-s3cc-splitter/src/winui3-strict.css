@@ -341,3 +341,595 @@ html body .list-card .resource-list, html body .list-card .package-list {
     width: 100% !important;
   }
 }
+
+/* ===== Manager WinUI 3 standard (2026-12-10) =====
+   Canonical source: MrDavidVeiga/S3CC-Manager single-analysis 28ba786
+   (src/winui.css, src/ui/fluent/{tokens,controls,fields,scrollbars,
+   button-geometry}.css, src/winui3-strict.css final blocks).
+   This block lives in the LAST-loaded stylesheet on purpose: earlier
+   attempts put these rules in style.css, which every later layer
+   overrode, so the changes never became visible. Every common element
+   below carries the Manager's effective value. Do not diverge per app. */
+
+/* Typography: Manager body/headings (winui3-strict final pass). */
+html[data-theme-choice] body.release-v1 {
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px; line-height: 20px;
+  background: var(--winui-mica-base);
+  color: var(--winui-text-primary);
+}
+html[data-theme-choice] body.release-v1 :is(h1, h2, h3) {
+  font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  margin-top: 0;
+}
+html[data-theme-choice] body.release-v1 h1 { font-size: 28px; line-height: 36px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 :is(small, .caption, .hint, .helper-text) { font-size: 12px; line-height: 16px; }
+
+/* Window chrome: titlebar + caption buttons (Manager winui.css). */
+html[data-theme-choice] body.release-v1 .winui-titlebar {
+  height: 32px; min-height: 32px !important; padding-left: 12px;
+  display: flex; align-items: stretch; justify-content: space-between;
+  background: transparent; color: var(--winui-text-primary); user-select: none;
+}
+html[data-theme-choice] body.release-v1 .winui-titlebar-identity {
+  min-width: 0; display: flex; align-items: center; gap: 8px;
+  font-size: 12px; line-height: 16px;
+}
+html[data-theme-choice] body.release-v1 .winui-app-icon { width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
+html[data-theme-choice] body.release-v1 .winui-window-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+html[data-theme-choice] body.release-v1 .winui-caption-buttons { align-self: stretch; display: flex; flex: 0 0 auto; }
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button {
+  width: 46px; min-width: 46px; height: 32px; min-height: 32px !important; padding: 0;
+  border: 0; border-radius: 0 !important; display: grid; place-items: center;
+  background: transparent; color: var(--winui-text-primary);
+  font-family: "Segoe UI Symbol", "Segoe UI", sans-serif;
+  font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; cursor: default;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button:hover { background: var(--winui-control-fill-hover); }
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button:active { background: var(--winui-control-fill-pressed); }
+html[data-theme-choice] body.release-v1 .winui-caption-buttons .winui-caption-close:hover { background: #c42b1c; color: #fff; }
+html[data-theme-choice] body.release-v1 .winui-caption-buttons .winui-caption-close:active { background: #a82418; color: #fff; }
+html[data-theme-choice] body.release-v1 .winui-caption-icon { width: 12px; height: 12px; }
+
+/* Top navigation (Splitter/Merger; Padrao/Library/Save Game):
+   Manager NavigationView strip. The strip behind the tabs is the
+   Manager's own: faint layer fill + 1px divider, NOT transparent and
+   NOT a solid band. Regression fix: "remove strip" passes had zeroed
+   background and border here, which the baseline never had. */
+html[data-theme-choice] body.release-v1 .topbar.winui-navview {
+  width: 100%; min-height: 48px; margin: 0; padding: 6px 10px 8px;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,.015) !important;
+  border: 0 !important; border-bottom: 1px solid var(--winui-divider) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+html[data-theme-choice] body.release-v1 .topbar-mode-switcher { width: auto; min-width: 0; flex: 1 1 auto; }
+html[data-theme-choice] body.release-v1 :is(.topbar-mode-switcher, .mode-switcher, .input-mode-switch, .tabs) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  gap: 2px; padding: 2px; border-radius: 4px !important;
+}
+html[data-theme-choice] body.release-v1 .mode-btn {
+  position: relative; min-width: 0; min-height: 32px !important; padding: 5px 12px 6px !important;
+  border: 0 !important; border-radius: 4px !important;
+  background: transparent; color: var(--winui-text-secondary);
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  white-space: nowrap; text-align: center; transition: none;
+}
+html[data-theme-choice] body.release-v1 .mode-btn:hover { background: var(--winui-control-fill); color: var(--winui-text-primary); }
+html[data-theme-choice] body.release-v1 .mode-btn:active { background: var(--winui-control-fill-pressed); }
+html[data-theme-choice] body.release-v1 .mode-btn.active,
+html[data-theme-choice] body.release-v1 .mode-btn[aria-selected="true"] {
+  border: 0 !important; background: var(--winui-control-fill-hover);
+  color: var(--winui-text-primary); font-weight: 400;
+}
+html[data-theme-choice] body.release-v1 .mode-btn.active::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 16px; height: 3px;
+  transform: translateX(-50%); border-radius: 2px; background: var(--accent);
+}
+html[data-theme-choice] body.release-v1 .mode-btn:focus-visible { outline: 2px solid var(--fluent-focus-outer, var(--accent)); outline-offset: -2px; }
+html[data-theme-choice] body.release-v1 .language-switcher {
+  gap: 8px; margin-left: auto; color: var(--winui-text-secondary); font-size: 12px;
+  display: flex; align-items: center;
+}
+html[data-theme-choice] body.release-v1 :is(.lang-toggle-btn, .theme-button) {
+  min-width: 0; height: 32px; min-height: 32px !important; padding: 0 10px;
+  border: 1px solid var(--winui-control-stroke);
+  border-bottom-color: var(--winui-control-stroke-strong);
+  border-radius: 4px !important; background: var(--winui-control-fill);
+  color: var(--winui-text-primary);
+  font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap;
+}
+html[data-theme-choice] body.release-v1 :is(.lang-toggle-btn, .theme-button):hover { background: var(--winui-control-fill-hover); }
+html[data-theme-choice] body.release-v1 .theme-button { min-width: 32px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; }
+html[data-theme-choice] body.release-v1 .theme-button svg { width: 16px; height: 16px; flex: 0 0 16px; fill: currentColor; }
+
+/* Layout / sidebar / content host (Manager winui.css). */
+html[data-theme-choice] body.release-v1 .app-shell {
+  --sidebar-width: clamp(220px, 19vw, 276px);
+  display: grid; grid-template-rows: 32px 48px minmax(0, 1fr);
+  width: 100%; max-width: none; height: 100vh; height: 100dvh;
+  min-height: 0; margin: 0; padding: 0; overflow: hidden;
+  background: radial-gradient(900px 520px at 10% -8%, var(--accent-low), transparent 64%), var(--winui-mica-base);
+}
+html[data-theme-choice] body.release-v1 .layout {
+  display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 0; width: 100%; min-height: 0; overflow: hidden;
+}
+html[data-theme-choice] body.release-v1 :is(.left-panel, .sidebar) {
+  padding: 20px 12px 14px; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; backdrop-filter: none;
+}
+html[data-theme-choice] body.release-v1 .right-panel {
+  padding: clamp(18px, 1.5vw, 26px);
+  border: 1px solid var(--winui-control-stroke) !important;
+  border-right: 0 !important; border-bottom: 0 !important;
+  border-radius: 8px 0 0 0 !important;
+  background: var(--winui-layer-fill); box-shadow: none; backdrop-filter: none;
+}
+html[data-theme-choice] body.release-v1 .card { box-shadow: none; }
+
+/* Buttons: Manager geometry (button-geometry.css + winui.css + strict).
+   Primary/secondary/danger/compact share size; appearance differs.
+   Long labels wrap (white-space normal) instead of clipping. */
+html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .compact-btn) {
+  box-sizing: border-box; min-height: 32px !important; padding: 5px 12px 6px !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  vertical-align: middle; text-align: center; white-space: normal; overflow-wrap: anywhere;
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 20px;
+  border: 1px solid var(--winui-control-stroke);
+  border-bottom-color: var(--winui-control-stroke-strong);
+  border-radius: 4px !important;
+  background: var(--winui-control-fill); color: var(--winui-text-primary);
+  box-shadow: inset 0 1px rgba(255,255,255,.025); transition: none;
+}
+html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .compact-btn) > :is(i, svg, .btn-icon) {
+  flex: 0 0 auto; width: 16px; height: 16px;
+}
+html[data-theme-choice] body.release-v1 .primary-btn {
+  font-weight: 600;
+  border-color: rgba(0,0,0,.14); border-bottom-color: rgba(0,0,0,.28);
+  background: var(--accent); color: var(--fluent-accent-foreground, #fff);
+}
+html[data-theme-choice] body.release-v1 .primary-btn:hover:not(:disabled) { background: var(--accent-light-1); }
+html[data-theme-choice] body.release-v1 .primary-btn:active:not(:disabled) { background: var(--accent-dark-1); }
+html[data-theme-choice] body.release-v1 :is(.secondary-btn, .compact-btn):hover:not(:disabled) { background: var(--winui-control-fill-hover); }
+html[data-theme-choice] body.release-v1 :is(.secondary-btn, .compact-btn):active:not(:disabled) { background: var(--winui-control-fill-pressed); }
+html[data-theme-choice] body.release-v1 .danger-btn:hover:not(:disabled) {
+  color: var(--fluent-danger, #c42b1c); border-color: rgba(196,43,28,.34); background: rgba(196,43,28,.14);
+}
+html[data-theme-choice] body.release-v1 .danger-btn:active:not(:disabled) { background: var(--winui-control-fill-pressed); }
+html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .compact-btn):disabled {
+  opacity: .45; cursor: default; box-shadow: none;
+}
+/* Sidebar calls to action: Manager left-panel CTA geometry (52px). */
+html[data-theme-choice] body.release-v1 .left-panel :is(.primary-btn, .secondary-btn) {
+  width: 100%; min-width: 0; min-height: 52px; height: auto;
+  padding: 12px 14px; margin: 0; box-shadow: none;
+}
+html[data-theme-choice] body.release-v1 .icon-btn {
+  width: 32px; height: 32px; min-height: 32px !important; padding: 0;
+  display: inline-grid; place-items: center; border-radius: 4px !important;
+}
+
+/* TextBox / SearchBox / ComboBox (Manager controls.css + strict). */
+html[data-theme-choice] body.release-v1 :is(input.text-input, textarea.text-input, select.text-input, .results-search-input) {
+  box-sizing: border-box; min-height: 32px !important; height: auto; padding: 5px 10px 6px !important;
+  border: 1px solid var(--winui-control-stroke) !important;
+  border-bottom-color: rgba(128,128,128,.65) !important;
+  border-radius: 4px !important; background: var(--winui-control-fill);
+  color: var(--winui-text-primary); color-scheme: inherit; box-shadow: none;
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px; line-height: 20px;
+}
+html[data-theme-choice] body.release-v1 :is(input.text-input, textarea.text-input)::placeholder { color: var(--winui-text-tertiary); opacity: 1; }
+html[data-theme-choice] body.release-v1 :is(input.text-input, select.text-input):not(:disabled):hover { background: var(--winui-control-fill-hover); }
+html[data-theme-choice] body.release-v1 :is(input.text-input, textarea.text-input, select.text-input):focus {
+  border-color: var(--winui-control-stroke);
+  border-bottom: 2px solid var(--accent);
+  background: var(--winui-control-fill-hover); box-shadow: none; outline: none;
+}
+html[data-theme-choice] body.release-v1 select.text-input {
+  appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 16px 16px;
+}
+html[data-theme-choice] body.release-v1 select.text-input option { background: var(--winui-popup); color: var(--winui-text-primary); font-size: 14px; line-height: 20px; }
+html[data-theme-choice] body.release-v1 :is(input.text-input, select.text-input):disabled { opacity: .5; cursor: default; }
+html[data-theme-choice] body.release-v1 .content-filter-toggle-btn {
+  min-height: 32px !important; height: 32px; padding: 5px 10px 6px !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--winui-control-stroke);
+  border-bottom-color: var(--winui-control-stroke-strong);
+  border-radius: 4px !important; background: var(--winui-control-fill);
+  color: var(--winui-text-primary); box-shadow: inset 0 1px rgba(255,255,255,.025);
+  font-size: 14px; line-height: 20px; font-weight: 400; white-space: nowrap;
+}
+html[data-theme-choice] body.release-v1 .content-filter-toggle-btn:hover:not(:disabled) { background: var(--winui-control-fill-hover); }
+
+/* CheckBox / RadioButton / ToggleSwitch: Manager 20px geometry. */
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]),
+html[data-theme-choice] body.release-v1 input[type="radio"] {
+  appearance: none; -webkit-appearance: none;
+  width: 20px; height: 20px; min-width: 20px; min-height: 20px; flex: 0 0 20px;
+  margin: 0; padding: 0; cursor: pointer; vertical-align: middle;
+  border: 1px solid var(--fluent-checkbox-border, var(--winui-control-stroke-strong));
+  background-color: var(--fluent-checkbox-fill, var(--winui-control-fill));
+  background-repeat: no-repeat; background-position: center; background-size: 14px 14px;
+}
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]) { border-radius: 4px !important; display: inline-grid; place-content: center; }
+html[data-theme-choice] body.release-v1 input[type="radio"] { border-radius: 50% !important; }
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]):checked,
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]):indeterminate {
+  background-color: var(--accent); border-color: var(--accent);
+}
+html[data-theme-choice] body.release-v1 input[type="radio"]:checked {
+  border-color: var(--accent);
+  background-image: radial-gradient(circle, var(--accent) 0 5px, transparent 6px);
+  background-size: 20px 20px;
+}
+html[data-theme-choice] body.release-v1 :is(input[type="checkbox"], input[type="radio"]):disabled { opacity: .4; cursor: default; }
+
+/* List boxes and preview sidebar: one Manager box (Organize/Cleanup):
+   1px control stroke, 8px radius, card-fill-alt, 8px padding.
+   The inner list itself is borderless/transparent (no double box). */
+html[data-theme-choice] body.release-v1 :is(.list-card, .manager-list-card, .preview-card,
+  .library-preview, .aux-preview-card, .save-list-panel, .save-detail,
+  .cc-links-list, .library-grid) {
+  border: 1px solid var(--winui-control-stroke) !important;
+  border-radius: 8px !important;
+  background: var(--winui-card-fill-alt) !important;
+  box-sizing: border-box; box-shadow: none;
+}
+html[data-theme-choice] body.release-v1 :is(.list-card, .manager-list-card) { padding: 8px !important; overflow: hidden; }
+html[data-theme-choice] body.release-v1 :is(.preview-card, .library-preview, .aux-preview-card) { padding: 12px !important; }
+html[data-theme-choice] body.release-v1 :is(.list-card, .manager-list-card) :is(.package-list, .resource-list, .merger-source-list),
+html[data-theme-choice] body.release-v1 :is(.package-list, .resource-list, .merger-source-list) {
+  border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; padding: 0 !important;
+  min-height: 0; overscroll-behavior: contain;
+}
+/* Standalone CC list (no outer card): the list itself is the box. */
+html[data-theme-choice] body.release-v1 :is(.cc-links-list, .library-grid) { padding: 8px !important; }
+
+/* List header + divider: Manager organize/cleanup head. */
+html[data-theme-choice] body.release-v1 :is(.list-header, .cc-links-list-header) {
+  min-height: 32px !important; height: auto; padding: 6px 10px !important;
+  display: grid; align-items: center; gap: 8px;
+  color: var(--winui-text-secondary);
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 12px; line-height: 16px; font-weight: 400;
+  white-space: nowrap; overflow: hidden;
+  background: transparent !important;
+  border: 0 !important; border-bottom: 1px solid rgba(128,128,128,.18) !important;
+  border-radius: 0 !important; box-sizing: border-box;
+}
+html[data-theme-choice] body.release-v1 :is(.list-header, .cc-links-list-header) > * {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* Rows: Manager 72px, 12px 10px, 4px radius, transparent at rest,
+   hover fill, selection fill + 3px accent bar. */
+html[data-theme-choice] body.release-v1 :is(.package-row, .resource-row, .merger-source-row,
+  .cc-link-row, .cc-links-master-row, .save-game-row) {
+  min-height: 72px; height: 72px; box-sizing: border-box;
+  padding: 12px 10px !important;
+  border: 0 !important; border-color: transparent !important;
+  border-radius: 4px !important;
+  background: transparent !important; box-shadow: none;
+  color: var(--winui-text-primary);
+  font-size: 14px; line-height: 20px;
+}
+html[data-theme-choice] body.release-v1 :is(.package-row, .resource-row, .merger-source-row,
+  .cc-link-row, .cc-links-master-row, .save-game-row):hover {
+  background: var(--winui-control-fill) !important;
+}
+html[data-theme-choice] body.release-v1 :is(.package-row, .resource-row, .merger-source-row,
+  .cc-link-row, .cc-links-master-row, .save-game-row):is(.active, .selected, [aria-selected="true"]) {
+  background: var(--winui-control-fill-hover) !important;
+  box-shadow: inset 3px 0 0 var(--accent) !important;
+}
+/* Row thumbnails: 48px frame, image fills it (Manager row thumb). */
+html[data-theme-choice] body.release-v1 :is(.package-row, .resource-row, .merger-source-row) img,
+html[data-theme-choice] body.release-v1 :is(.merger-source-thumb, .row-thumb) {
+  width: 48px; height: 48px; flex: 0 0 48px;
+  border-radius: 4px !important; object-fit: cover; object-position: center; display: block;
+}
+
+/* Preview thumbnails fill their frame (Manager package-preview). */
+html[data-theme-choice] body.release-v1 :is(.preview-thumb-wrap, .library-preview-thumb-wrap,
+  .aux-preview-thumb-wrap, .save-preview-thumb-wrap) {
+  padding: 0 !important; overflow: hidden; border-radius: 4px !important;
+  aspect-ratio: 1 / 1; width: 100%;
+}
+html[data-theme-choice] body.release-v1 :is(.preview-thumb, .library-preview-thumb, .save-preview-thumb,
+  .preview-thumb-wrap img, .library-preview-thumb-wrap img, .aux-preview-thumb-wrap img) {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; object-position: center !important; display: block;
+  border-radius: 4px !important;
+}
+
+/* Packer Library / Save Game thumbs: Manager card standard.
+   Card = list-box surface (8px, control stroke, card-fill-alt);
+   thumb fills the card width square, 4px radius, contained. */
+html[data-theme-choice] body.release-v1 .library-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px; align-content: start; align-items: start; grid-auto-rows: auto;
+  overflow: auto; min-height: 0;
+}
+html[data-theme-choice] body.release-v1 .library-thumb-card {
+  min-width: 0; height: auto !important; min-height: 0 !important; max-height: none !important;
+  padding: 8px; overflow: hidden; display: block; text-align: left;
+  border: 1px solid var(--winui-control-stroke) !important;
+  border-radius: 8px !important;
+  background: var(--winui-card-fill-alt) !important;
+  color: var(--winui-text-primary); box-shadow: none;
+  font-size: 14px; line-height: 20px; white-space: normal;
+}
+html[data-theme-choice] body.release-v1 .library-thumb-card:hover { background: rgba(128,128,128,.10) !important; }
+html[data-theme-choice] body.release-v1 .library-thumb-card.active {
+  background: rgba(128,128,128,.14) !important;
+  box-shadow: inset 3px 0 0 var(--accent) !important;
+}
+html[data-theme-choice] body.release-v1 .library-thumb-card img {
+  display: block; width: 100% !important; height: auto !important;
+  aspect-ratio: 1 / 1 !important; object-fit: cover !important; object-position: center;
+  border-radius: 4px !important;
+}
+html[data-theme-choice] body.release-v1 .library-thumb-card b {
+  display: block; margin: 8px 2px 2px; font-size: 13px; line-height: 18px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html[data-theme-choice] body.release-v1 .library-thumb-card small {
+  display: block; margin: 0 2px 2px; color: var(--winui-text-secondary);
+  font-size: 12px; line-height: 16px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html[data-theme-choice] body.release-v1 .save-game-row {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px; align-items: center; width: 100%; text-align: left;
+}
+html[data-theme-choice] body.release-v1 .save-game-row img {
+  width: 48px !important; height: 48px !important; flex: 0 0 48px;
+  border-radius: 4px !important; object-fit: cover !important; object-position: center; display: block;
+}
+html[data-theme-choice] body.release-v1 :is(.library-kind-pill, .selected-pill, .badge, .pill, .type-pill, .preview-kind) {
+  border-radius: 999px !important; font-size: 12px; line-height: 16px; white-space: nowrap;
+}
+
+/* Library subtabs follow the Manager subtab/mode pattern. */
+html[data-theme-choice] body.release-v1 .library-tab {
+  min-height: 32px !important; padding: 5px 12px 6px !important; border-radius: 4px !important;
+  font-size: 14px; line-height: 20px; font-weight: 400; white-space: nowrap;
+  color: var(--winui-text-secondary);
+}
+html[data-theme-choice] body.release-v1 .library-tab:hover { background: var(--winui-control-fill); color: var(--winui-text-primary); }
+html[data-theme-choice] body.release-v1 .library-tab.active {
+  background: var(--winui-control-fill-hover); color: var(--winui-text-primary);
+  box-shadow: inset 3px 0 0 var(--accent); font-weight: 400;
+}
+
+/* Menus / flyouts / dialogs: Manager overlay radius + popup surface. */
+html[data-theme-choice] body.release-v1 :is(.lang-menu, .theme-flyout, .content-filter-menu) {
+  border: 1px solid var(--winui-control-stroke) !important;
+  border-radius: 8px !important; background: var(--winui-popup);
+  color: var(--winui-text-primary); box-shadow: 0 12px 30px var(--winui-shadow); padding: 6px;
+}
+html[data-theme-choice] body.release-v1 :is(.lang-menu-item, .content-filter-menu-item) {
+  min-height: 30px; padding: 10px 12px; border-radius: 4px !important;
+  font-size: 12px; line-height: 18px; font-weight: 400; white-space: nowrap;
+  color: var(--winui-text-primary); background: transparent;
+}
+html[data-theme-choice] body.release-v1 :is(.lang-menu-item, .content-filter-menu-item):hover { background: var(--winui-control-fill-hover); }
+html[data-theme-choice] body.release-v1 .theme-flyout { width: 250px; }
+html[data-theme-choice] body.release-v1 .theme-flyout-title { padding: 7px 9px 8px; font-size: 13px; line-height: 18px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 .theme-option {
+  width: 100%; min-height: 36px; padding: 5px 8px; border: 0; border-radius: 4px !important;
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) 14px; gap: 8px; align-items: center;
+  background: transparent; color: var(--winui-text-primary); text-align: left;
+  font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap;
+}
+html[data-theme-choice] body.release-v1 .theme-option:hover { background: var(--winui-control-fill-hover); }
+html[data-theme-choice] body.release-v1 .theme-option:active { background: var(--winui-control-fill-pressed); }
+html[data-theme-choice] body.release-v1 .theme-swatch { width: 12px; height: 12px; border-radius: 50% !important; }
+html[data-theme-choice] body.release-v1 .theme-flyout-divider { height: 1px; margin: 5px 7px; background: var(--winui-divider); }
+html[data-theme-choice] body.release-v1 .theme-flyout-footnote { padding: 7px 9px 5px; color: var(--winui-text-tertiary); font-size: 11px; line-height: 15px; }
+html[data-theme-choice] body.release-v1 :is(.app-modal-panel, .modal-panel, .confirm-modal) {
+  border: 1px solid var(--winui-control-stroke) !important;
+  border-radius: 8px !important; background: var(--winui-popup);
+  color: var(--winui-text-primary); box-shadow: 0 22px 56px var(--winui-shadow); padding: 24px;
+}
+html[data-theme-choice] body.release-v1 :is(.app-modal, .modal-overlay, .modal-backdrop) {
+  background: rgba(0,0,0,.48); border-radius: 0 !important;
+}
+html[data-theme-choice] body.release-v1 :is(.modal-title, .app-modal-title) { font-size: 18px; line-height: 24px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 :is(.modal-message, .app-modal-message) { font-size: 14px; line-height: 20px; }
+html[data-theme-choice] body.release-v1 .fluent-tooltip {
+  padding: 6px 10px; border: 1px solid var(--winui-control-stroke);
+  border-radius: 4px !important; background: var(--winui-popup);
+  color: var(--winui-text-primary); box-shadow: 0 6px 18px var(--winui-shadow);
+  font-size: 12px; line-height: 18px;
+}
+
+/* Progress, drop hint, social footer, labels (Manager values). */
+html[data-theme-choice] body.release-v1 :is(.progress-track, .busy-track) {
+  height: 8px; min-height: 3px; border-radius: 999px !important;
+  background: var(--winui-card-fill-alt); overflow: hidden;
+}
+html[data-theme-choice] body.release-v1 :is(.progress-fill, .busy-fill) { border-radius: 999px !important; background: var(--accent); }
+html[data-theme-choice] body.release-v1 :is(.drag-zone > .drop-hint, .drop-hint) {
+  border-radius: 8px !important; padding: 10px 8px; min-height: 90px;
+}
+html[data-theme-choice] body.release-v1 .path-label {
+  color: var(--winui-text-secondary); font-size: 13px; line-height: 20px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer {
+  width: 100%; margin-top: 4px; padding: 10px 4px 0;
+  border-top: 1px solid var(--winui-divider);
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list {
+  width: 100%; margin: 0; padding: 0; display: flex; align-items: center;
+  justify-content: space-between; list-style: none;
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list a {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 4px !important; color: var(--winui-text-secondary); background: transparent;
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list a:hover {
+  color: var(--winui-text-primary); background: var(--winui-control-fill-hover);
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list svg { width: 17px; height: 17px; fill: currentColor; }
+
+/* Scrollbars: Manager standard (scrollbars.css): 12px channel,
+   transparent track, slim thumb thickening on hover/press. */
+html[data-theme-choice] body.release-v1,
+html[data-theme-choice] body.release-v1 * {
+  scrollbar-width: auto; scrollbar-color: auto; overscroll-behavior: contain;
+}
+html[data-theme-choice] body.release-v1::-webkit-scrollbar,
+html[data-theme-choice] body.release-v1 *::-webkit-scrollbar { width: 12px; height: 12px; }
+html[data-theme-choice] body.release-v1::-webkit-scrollbar-track,
+html[data-theme-choice] body.release-v1 *::-webkit-scrollbar-track { background: transparent; }
+html[data-theme-choice] body.release-v1::-webkit-scrollbar-thumb,
+html[data-theme-choice] body.release-v1 *::-webkit-scrollbar-thumb {
+  min-height: 28px; min-width: 28px; border-radius: 99px !important;
+  border: 4px solid transparent;
+  background: var(--fluent-scrollbar-thumb, rgba(140,147,155,.72));
+  background-clip: padding-box;
+}
+html[data-theme-choice] body.release-v1 *:hover::-webkit-scrollbar-thumb,
+html[data-theme-choice] body.release-v1 *::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background: var(--fluent-scrollbar-thumb-hover, rgba(165,172,181,.88));
+  background-clip: padding-box;
+}
+html[data-theme-choice] body.release-v1 *::-webkit-scrollbar-thumb:active {
+  border-width: 1px;
+  background: var(--fluent-scrollbar-thumb-pressed, rgba(188,196,204,.95));
+  background-clip: padding-box;
+}
+
+/* Visible focus: Manager double ring. */
+html[data-theme-choice] body.release-v1 :is(button, input, select, textarea, a, [role="button"]):focus-visible {
+  outline: 2px solid var(--fluent-focus-outer, var(--accent));
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  html[data-theme-choice] body.release-v1 .app-shell { --sidebar-width: max(180px, 30vw); }
+  html[data-theme-choice] body.release-v1 .topbar.winui-navview { padding-inline: 6px; }
+  html[data-theme-choice] body.release-v1 .mode-btn { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .compact-btn, .mode-btn) { transition: none; }
+}
+
+/* Manager effective details (cascade audit): caption glyph, flyout
+   shadow, menu item size, state title, footer/selection buttons,
+   mini/close buttons, checkbox/radio strokes, sidebar note blocks,
+   social color, preview name, CC cards, pill, dialog width, motion. */
+html[data-theme-choice] body.release-v1 .winui-caption-icon { stroke-width: 1; }
+html[data-theme-choice] body.release-v1 :is(.lang-menu, .theme-flyout, .content-filter-menu) {
+  box-shadow: 0 8px 16px rgba(0,0,0,.28) !important;
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+html[data-theme-choice] body.release-v1 .content-filter-menu-item { font-size: 14px; line-height: 20px; }
+html[data-theme-choice] body.release-v1 .state-title { font-size: 20px; line-height: 28px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 :is(.footer-actions, .results-footer-actions, .merger-footer-actions,
+  .aux-footer-actions, .results-selection-controls) > :is(.primary-btn, .secondary-btn, .danger-btn) {
+  height: auto; min-height: 32px !important; padding: 5px 12px 6px !important;
+  font-size: 14px; line-height: 20px; font-weight: 400;
+}
+html[data-theme-choice] body.release-v1 :is(.mini-btn, .modal-close, .app-modal-close) {
+  width: 32px; height: 32px; min-width: 32px; min-height: 32px !important; padding: 0;
+  display: inline-grid; place-items: center; border-radius: 4px !important; font-weight: 400;
+}
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]),
+html[data-theme-choice] body.release-v1 input[type="radio"] {
+  border-color: rgba(128,128,128,.75);
+  background-color: var(--winui-control-fill);
+}
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]):checked,
+html[data-theme-choice] body.release-v1 input[type="checkbox"]:not([role="switch"]):indeterminate {
+  background-color: var(--accent); border-color: var(--accent);
+}
+html[data-theme-choice] body.release-v1 input[type="radio"]:checked {
+  border-color: var(--accent);
+  background-color: var(--winui-control-fill);
+  background-image: radial-gradient(circle, var(--accent) 0 5px, transparent 6px);
+}
+html[data-theme-choice] body.release-v1 input[type="radio"]:checked::after { content: none; }
+html[data-theme-choice] body.release-v1 :is(.organize-usage-block, .sims3pack-menu, .sidebar-note, .control-block) {
+  border: 1px solid var(--winui-control-stroke);
+  border-radius: 4px !important;
+  background: var(--winui-card-fill);
+  color: var(--winui-text-secondary);
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list a {
+  color: var(--winui-text-secondary) !important; transform: none !important;
+}
+html[data-theme-choice] body.release-v1 .preview-name { font-size: 16px; line-height: 22px; font-weight: 600; }
+html[data-theme-choice] body.release-v1 :is(.cc-links-master-block, .cc-links-export-bar, .cc-links-stat) {
+  border: 1px solid var(--winui-control-stroke);
+  border-radius: 8px !important; background: var(--winui-card-fill); padding: 16px;
+}
+html[data-theme-choice] body.release-v1 .library-kind-pill { padding: 4px 8px; font-size: .68rem; font-weight: 400; }
+html[data-theme-choice] body.release-v1 .selected-pill {
+  border: 1px solid rgba(255,255,255,.12); border-radius: 999px !important;
+  padding: 4px 8px; font-size: .68rem; line-height: 16px;
+}
+html[data-theme-choice] body.release-v1 .app-modal-panel { width: min(460px, 92vw); }
+html[data-theme-choice] body.release-v1 :is(button, input, select, textarea, .package-row, .resource-row, .merger-source-row) {
+  transition: background-color .1s ease, border-color .1s ease, color .1s ease;
+}
+html[data-theme-choice] body.release-v1 .cc-links-list { border: 0 !important; background: transparent !important; padding: 0 !important; }
+html[data-theme-choice] body.release-v1 :is(.cc-link-input, .cc-link-select) { padding: 5px 10px 6px !important; }
+
+/* Mean Girls / EA App component overrides (Manager winui.css). */
+html[data-theme-choice="mean-girls"] body.release-v1 .winui-titlebar { background: #5F1B3F; color: #fff; }
+html[data-theme-choice="mean-girls"] body.release-v1 .winui-caption-buttons button { color: #fff; }
+html[data-theme-choice="mean-girls"] body.release-v1 .topbar.winui-navview {
+  background: rgba(255,255,255,.14) !important; border-bottom-color: rgba(77,19,50,.12) !important;
+}
+html[data-theme-choice="mean-girls"] body.release-v1 .right-panel { background: #FEF9FD; border-color: rgba(77,19,50,.10) !important; }
+html[data-theme-choice="mean-girls"] body.release-v1 .mode-btn.active { background: rgba(249,47,96,.10); }
+html[data-theme-choice="mean-girls"] body.release-v1 .mode-btn.active::after { background: #F92F60; }
+html[data-theme-choice="mean-girls"] body.release-v1 .primary-btn { background: #101010; color: #fff; border-color: #101010; }
+html[data-theme-choice="ea-app"] body.release-v1 .winui-titlebar { background: #000; color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+html[data-theme-choice="ea-app"] body.release-v1 .winui-caption-buttons button { color: #fff; }
+html[data-theme-choice="ea-app"] body.release-v1 .topbar.winui-navview { background: #181B2A !important; border-bottom-color: rgba(255,255,255,.08) !important; }
+html[data-theme-choice="ea-app"] body.release-v1 .left-panel { background: #181B2A !important; }
+html[data-theme-choice="ea-app"] body.release-v1 .right-panel { background: #1D2030; border-color: rgba(255,255,255,.08) !important; }
+html[data-theme-choice="ea-app"] body.release-v1 .mode-btn { color: #D9DAE0; }
+html[data-theme-choice="ea-app"] body.release-v1 .mode-btn.active { background: #343647; color: #fff; }
+html[data-theme-choice="ea-app"] body.release-v1 .mode-btn.active::after { background: #fff; }
+html[data-theme-choice="ea-app"] body.release-v1 :is(input.text-input, select.text-input) {
+  background: #fff; color: #282936; border-color: #6E7080 !important;
+}
+
+/* Cascade winners over ID/context rules in parity layers. */
+html[data-theme-choice] body.release-v1 .left-panel :is(.primary-btn, .secondary-btn) {
+  min-height: 52px !important; padding: 12px 14px !important; font-weight: 600 !important;
+}
+html[data-theme-choice] body.release-v1 :is(#search-input, .results-search-input) {
+  height: auto !important; min-height: 32px !important;
+  font-size: 14px !important; line-height: 20px !important;
+}
+html[data-theme-choice] body.release-v1 #content-filter-toggle-btn {
+  height: 32px !important; min-height: 32px !important;
+  font-size: 14px !important; font-weight: 400 !important;
+}
+html[data-theme-choice] body.release-v1 :is(.list-header, .cc-links-list-header) {
+  height: auto !important; font-size: .74rem !important; font-weight: 400 !important;
+}
+html[data-theme-choice] body.release-v1 :is(.footer-actions, .results-footer-actions,
+  .merger-footer-actions, .aux-footer-actions, .results-selection-controls)
+  > :is(.primary-btn, .secondary-btn, .danger-btn) {
+  height: auto !important; font-size: 14px !important; font-weight: 400 !important;
+}
