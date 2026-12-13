@@ -987,12 +987,10 @@ html[data-theme-choice] body.release-v1 :is(.theme-flyout, .lang-menu, .content-
    The keyboard focus ring (:focus-visible outline, offset 2px) is a
    separate indicator and stays. */
 html[data-theme-choice] body.release-v1 .left-panel :is(
-  #pick-package-btn, #scan-btn, #merger-add-packages-btn,
-  .social-icons-list a
+  #pick-package-btn, #scan-btn, #merger-add-packages-btn
 ),
 html[data-theme-choice] body.release-v1 .left-panel :is(
-  #pick-package-btn, #scan-btn, #merger-add-packages-btn,
-  .social-icons-list a
+  #pick-package-btn, #scan-btn, #merger-add-packages-btn
 ):is(:hover, :active, :disabled) {
   border: 0 !important;
   box-shadow: none !important;
