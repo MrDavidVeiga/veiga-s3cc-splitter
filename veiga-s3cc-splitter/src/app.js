@@ -64,6 +64,8 @@ const translations = {
     manifestFound: (count) => `Merge Manifest: ${count} ${countForm(count, "original package", "original packages")}`,
     contentFilter: "Filter",
     filterAll: "All",
+    packageHeader: "Package",
+    categoryHeader: "Category",
     filterLabels: {
       "Hair": "Hair",
       "Facial Hair": "Facial Hair",
@@ -214,6 +216,8 @@ const translations = {
     manifestFound: (count) => `Merge Manifest: ${count} ${countForm(count, "package original", "packages originais")}`,
     contentFilter: "Filtro",
     filterAll: "Todos",
+    packageHeader: "Package",
+    categoryHeader: "Categoria",
     filterLabels: {
       "Hair": "Cabelo",
       "Facial Hair": "Pelos Faciais",
@@ -364,6 +368,8 @@ const translations = {
     manifestFound: (count) => `Merge Manifest: ${count} ${countForm(count, "package original", "packages originales")}`,
     contentFilter: "Filtro",
     filterAll: "Todos",
+    packageHeader: "Paquete",
+    categoryHeader: "Categoría",
     filterLabels: {
       "Hair": "Cabello",
       "Facial Hair": "Vello Facial",
@@ -544,6 +550,8 @@ const el = {
   contentFilterCurrent: document.querySelector("#content-filter-current"),
   contentFilterToggleIcon: document.querySelector("#content-filter-toggle-icon"),
   contentFilterMenu: document.querySelector("#content-filter-menu"),
+  resourceListHeaderPackage: document.querySelector("#resource-list-header-package"),
+  resourceListHeaderCategory: document.querySelector("#resource-list-header-category"),
   langDropdown: document.querySelector("#lang-dropdown"),
   langToggleBtn: document.querySelector("#lang-toggle-btn"),
   langCurrentCode: document.querySelector("#lang-current-code"),
@@ -645,6 +653,8 @@ function setLanguage(language) {
 
 function applyStaticTranslations() {
   if (el.appTitle) el.appTitle.textContent = t("appTitle");
+  if (el.resourceListHeaderPackage) el.resourceListHeaderPackage.textContent = t("packageHeader");
+  if (el.resourceListHeaderCategory) el.resourceListHeaderCategory.textContent = t("categoryHeader");
   if (el.langLabel) el.langLabel.textContent = t("langLabel");
   if (el.pickPackageBtn) {
     el.pickPackageBtn.textContent = t("pickPackage");
@@ -1156,7 +1166,11 @@ function renderList() {
 
     const pill = document.createElement("div");
     pill.className = "type-pill";
-    pill.textContent = displayType || "-";
+    // Right column shows the CC content category (Sobrancelhas, Cabelo, Roupas…);
+    // the resource type (CASP, OBJD) already sits under the title.
+    const cats = Array.isArray(item?.contentCategories) ? item.contentCategories : [];
+    const catLabels = t("filterLabels") || {};
+    pill.textContent = cats.length ? (catLabels[cats[0]] || cats[0]) : "—";
 
     row.style.position = "absolute";
     row.style.top = `${index * rowHeight + 4}px`;

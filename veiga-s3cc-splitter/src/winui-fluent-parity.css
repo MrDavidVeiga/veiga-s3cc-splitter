@@ -92,3 +92,16 @@ html[data-theme-choice] body.release-v1 .list-header {
 html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list li a {
   border: 1px solid transparent !important;
 }
+
+/* List header columns align with the rows (checkbox · name · category) and the
+ * "Package"/"Categoria" labels, matching the Packer. */
+html[data-theme-choice] body.release-v1 .results-list-column .list-header {
+  grid-template-columns: 34px minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  padding: 10px 9px 8px !important;
+  align-items: end !important;
+}
+html[data-theme-choice] body.release-v1 .results-list-column .list-header .list-header-category {
+  justify-self: end !important;
+  text-align: right !important;
+}
