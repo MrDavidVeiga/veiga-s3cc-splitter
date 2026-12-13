@@ -1,0 +1,71 @@
+/* WinUI 3 / Fluent 2 fidelity — the shared polish the Standard tooling grew:
+ * Fluent focus visuals, a neutral disabled fill, and the social-footer icon
+ * resting/hover treatment. List-header typography, the category column and the
+ * bulk scan counter stay out: this tool has no column labels, no CC-category
+ * list and opens a single package rather than scanning thousands. */
+
+/* Social footer icons: resting in the secondary text color, hover/focus lift
+ * (-2px) with the accent-low fill, accent outline and accent-hover glyph —
+ * overriding the darker resting color and the cancelled transform elsewhere. */
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list li a:not(:hover):not(:focus-visible) {
+  color: var(--winui-text-secondary) !important;
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list li a:hover,
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list li a:focus-visible {
+  color: var(--theme-icon-hover) !important;
+  background: var(--accent-low) !important;
+  border-color: var(--accent-outline) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ===== Fluent focus fidelity =====
+ * Controls get a high-contrast focus ring (2px stroke in the primary text
+ * color, offset 1px so a surface-colored gap shows between control and ring);
+ * text fields get the 2px accent underline. Replaces the hardcoded black
+ * outline + white halo. The ring is an outline rather than a box-shadow
+ * double-ring because the sidebar CTAs (#pick-package-btn, #scan-btn, …) force
+ * box-shadow:none by id, which would eat a shadow ring; the old halo shadow is
+ * neutralised here so it never shows on the controls that escape that id rule. */
+html[data-theme-choice] body.release-v1 :is(
+  button, select, a, summary,
+  [role="button"], [role="option"], [role="menuitemradio"], [role="tab"],
+  input[type="checkbox"], input[type="radio"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--winui-text-primary, CanvasText) !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+html[data-theme-choice] body.release-v1 :is(
+  input[type="text"], input[type="search"], input[type="url"],
+  input[type="email"], input[type="number"], input[type="password"],
+  textarea, .text-input
+):focus-visible,
+html[data-theme-choice] body.release-v1 :is(
+  input[type="text"], input[type="search"], input[type="url"],
+  input[type="email"], input[type="number"], input[type="password"],
+  textarea, .text-input
+):focus {
+  outline: 2px solid transparent !important;
+  outline-offset: 0 !important;
+  box-shadow: inset 0 -2px 0 0 var(--accent) !important;
+}
+@media (forced-colors: active) {
+  html[data-theme-choice] body.release-v1 :is(button, select, a, summary, input, textarea, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 1px !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Fluent disabled buttons: flat neutral fill + faded text, theme-aware
+ * (derived from the primary text color), instead of the dimmed-accent look. */
+html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .mode-btn):disabled,
+html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .mode-btn)[disabled],
+html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .danger-btn, .mode-btn)[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--winui-text-primary) 6%, transparent) !important;
+  color: color-mix(in srgb, var(--winui-text-primary) 36%, transparent) !important;
+  border-color: color-mix(in srgb, var(--winui-text-primary) 10%, transparent) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
