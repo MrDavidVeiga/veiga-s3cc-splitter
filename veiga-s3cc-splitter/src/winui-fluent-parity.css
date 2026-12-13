@@ -105,3 +105,20 @@ html[data-theme-choice] body.release-v1 .results-list-column .list-header .list-
   justify-self: end !important;
   text-align: right !important;
 }
+
+/* Version label moves above the social divider (matches the Packer): it shows
+ * first, full width, a hairline divider sits between it and the icons, and the
+ * footer's own top divider is dropped. The title bar no longer carries it. */
+html[data-theme-choice] body.release-v1 .winui-social-footer {
+  flex-wrap: wrap !important;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+html[data-theme-choice] body.release-v1 .winui-social-footer .build-id {
+  order: -1 !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px solid var(--winui-divider) !important;
+}
