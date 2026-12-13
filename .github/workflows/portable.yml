@@ -281,20 +281,20 @@ jobs:
             exit 1
           }
 
-      - name: Publish V2.0.0
+      - name: Publish V2.0.1
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v2.0.0
+          tag_name: v2.0.1
           target_commitish: ${{ github.sha }}
-          name: V2.0.0
+          name: V2.0.1
           body: |
-            Final release of Veiga's S3CC Splitter V2.0.0.
+            Veiga's S3CC Splitter V2.0.1 — WinUI 3 parity build.
 
             Each platform ZIP contains its executable, README.txt, and LICENSE.txt.
             Windows, Linux, and macOS x64, x86, and ARM64 packages are attached below.
           draft: false
-          prerelease: false
-          make_latest: true
+          prerelease: true
+          make_latest: false
           fail_on_unmatched_files: true
           files: release-assets/*.zip
 
