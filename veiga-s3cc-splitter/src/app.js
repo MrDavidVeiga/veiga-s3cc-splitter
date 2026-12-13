@@ -1174,8 +1174,11 @@ function renderList() {
 
     row.style.position = "absolute";
     row.style.top = `${index * rowHeight + 4}px`;
-    row.style.left = "8px";
-    row.style.width = "calc(100% - 16px)";
+    // The list card's 8px padding already insets the row, matching the Packer
+    // (whose rows inset only via the list padding). An extra inline offset here
+    // pushed the selected row's accent ~8px further from the card edge.
+    row.style.left = "0";
+    row.style.width = "100%";
     row.style.height = `${rowHeight - 8}px`;
     row.style.boxSizing = "border-box";
     row.append(checkWrap, button, pill);

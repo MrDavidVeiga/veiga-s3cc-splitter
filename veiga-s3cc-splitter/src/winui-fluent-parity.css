@@ -122,3 +122,10 @@ html[data-theme-choice] body.release-v1 .winui-social-footer .build-id {
   padding: 0 0 10px !important;
   border-bottom: 1px solid var(--winui-divider) !important;
 }
+
+/* Selected-row fill matches the Packer exactly: a white overlay at 8% (reads as
+ * (67,67,67) on the dark card), not the grey accent-low the base rule applied
+ * (which rendered (61,61,61) — a visibly different, darker tone). */
+html[data-theme-choice] body.release-v1 .resource-row.active {
+  background: rgba(255, 255, 255, 0.08) !important;
+}

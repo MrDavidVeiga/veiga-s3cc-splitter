@@ -216,7 +216,10 @@ html[data-theme-choice] body.release-v1 #results-state .manager-list-card .resou
   min-height:0;
   height:auto;
   max-height:none;
-  padding:8px;
+  /* Rows carry their own 8px inline left/right offset, so the list adds no side
+     padding — this makes the selected row's accent sit 8px from the card edge,
+     exactly like the Packer (whose rows inset only via the list's 8px padding). */
+  padding:8px 0;
   overflow-x:hidden;
   overflow-y:auto;
   background:transparent;
