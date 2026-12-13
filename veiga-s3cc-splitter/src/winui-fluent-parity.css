@@ -69,3 +69,26 @@ html[data-theme-choice] body.release-v1 :is(.primary-btn, .secondary-btn, .dange
   opacity: 1 !important;
   box-shadow: none !important;
 }
+
+/* ===== Cross-app WinUI 3 canonical values (parity with S3CC Packer/Manager) ===== */
+/* D — list header follows WinUI 3 (Body 14/20, SemiBold, sentence case,
+ * secondary colour, hairline divider) like the other tools. */
+html[data-theme-choice] body.release-v1 .list-header {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  color: var(--winui-text-secondary) !important;
+  border-bottom: 1px solid var(--winui-divider) !important;
+}
+
+/* Font stack parity (include system-ui) on the list header. */
+html[data-theme-choice] body.release-v1 .list-header {
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif !important;
+}
+/* Social icons carry a transparent 1px border at rest (like the other tools) so
+ * the hover accent outline has width to show. */
+html[data-theme-choice] body.release-v1 .winui-social-footer .social-icons-list li a {
+  border: 1px solid transparent !important;
+}
