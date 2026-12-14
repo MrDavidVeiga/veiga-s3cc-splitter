@@ -540,6 +540,7 @@ const el = {
   clearBtn: document.querySelector("#clear-btn"),
   selectAllBtn: document.querySelector("#select-all-btn"),
   selectNoneBtn: document.querySelector("#select-none-btn"),
+  selectVisible: document.querySelector("#select-visible"),
   packageDropZone: document.querySelector("#package-drop-zone"),
   packagePath: document.querySelector("#package-path"),
   searchInput: document.querySelector("#search-input"),
@@ -1022,6 +1023,13 @@ function renderMergerSources() {
 }
 
 function render() {
+  if (el.selectVisible) {
+    const visible = getVisibleResources();
+    const selectedVisible = visible.filter((item) => state.selectedKeys.includes(item.key)).length;
+    el.selectVisible.checked = visible.length > 0 && selectedVisible === visible.length;
+    el.selectVisible.indeterminate = selectedVisible > 0 && selectedVisible < visible.length;
+    el.selectVisible.disabled = visible.length === 0;
+  }
   const splitterMode = state.mode === "splitter";
   el.modeSplitterBtn?.classList.toggle("active", splitterMode);
   el.modeMergerBtn?.classList.toggle("active", !splitterMode);
@@ -1762,6 +1770,17 @@ function setupEvents() {
     state.selectionAnchorKey = null;
     render();
   });
+
+  if (el.selectVisible) {
+    el.selectVisible.addEventListener("change", () => {
+      state.selectedKeys = el.selectVisible.checked
+        ? selectVisibleItems(getVisibleResources(), state.selectedKeys, "all")
+        : deselectVisibleItems(getVisibleResources(), state.selectedKeys, "all");
+      state.selectionInitialized = true;
+      state.selectionAnchorKey = null;
+      render();
+    });
+  }
 
   el.selectNoneBtn.addEventListener("click", () => {
     state.selectedKeys = deselectVisibleItems(getVisibleResources(), state.selectedKeys, "all");

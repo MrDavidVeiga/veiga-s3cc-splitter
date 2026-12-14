@@ -150,3 +150,107 @@ html[data-theme-choice] body.release-v1 #results-state .resource-row .resource-c
   border-radius: 0;
   background: transparent;
 }
+
+/* ===== S3CC standard (Manager = Packer = Splitter, David 2026-12-13) =====
+   Identical block in the last-loaded stylesheet of all three tools.
+   Values measured from the Manager, the reference. Do not edit in one
+   tool only: change all three or none. */
+html[data-theme-choice] body.release-v1 :is(.hero p, #results-summary, #aux-results-summary) {
+  font-size: clamp(.68rem, .92vw, .86rem) !important;
+  line-height: 20px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html[data-theme-choice] body.release-v1 .list-header,
+html[data-theme-choice] body.release-v1 #results-state .list-header {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  padding: 10px 9px 8px !important;
+  min-height: 32px !important;
+}
+html[data-theme-choice] body.release-v1 .list-header span {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+}
+html[data-theme-choice] body.release-v1 .operation-progress-text {
+  font-size: .72rem !important;
+  line-height: 20px !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+html[data-theme-choice] body.release-v1 .operation-progress-percent {
+  font-size: .78rem !important;
+  line-height: 20px !important;
+  font-weight: 700 !important;
+}
+html[data-theme-choice] body.release-v1 .primary-btn,
+html[data-theme-choice] body.release-v1 .left-panel :is(#pick-package-btn, #scan-btn, #merger-add-packages-btn) {
+  gap: 8px !important;
+  border: 1px solid var(--accent-dark-1, var(--accent)) !important;
+}
+html[data-theme-choice] body.release-v1 .left-panel {
+  gap: 7px !important;
+}
+html[data-theme-choice] body.release-v1 .social-footer {
+  padding: 10px 4px 0 !important;
+  border-top: 1px solid var(--winui-control-stroke, rgba(128, 128, 128, .18)) !important;
+}
+html[data-theme-choice] body.release-v1 .content-filter-label {
+  font-size: .9rem !important;
+  line-height: 20px !important;
+  font-weight: 700 !important;
+}
+html[data-theme-choice] body.release-v1 .content-filter-current {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+}
+html[data-theme-choice] body.release-v1 .state-title {
+  font-size: 20px !important;
+  line-height: 28px !important;
+  font-weight: 600 !important;
+}
+html[data-theme-choice] body.release-v1 :is(.app-modal-message, .modal-message, .busy-message) {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+}
+html[data-theme-choice] body.release-v1 .path-label {
+  font-size: 13px !important;
+  line-height: 20px !important;
+  min-height: 22px !important;
+}
+html[data-theme-choice] body.release-v1 :is(.titlebar, .app-titlebar, .winui-titlebar) {
+  min-height: 32px !important;
+}
+html[data-theme-choice] body.release-v1 :is(.list-header, #results-state .list-header, .list-card .list-header) {
+  grid-template-columns: 28px minmax(0, 1fr) auto !important;
+}
+html[data-theme-choice] body.release-v1 :is(.resource-row, #packer-page .package-row) {
+  grid-template-columns: 28px minmax(0, 1fr) auto !important;
+}
+html[data-theme-choice] body.release-v1 .dashboard-check {
+  display: grid !important;
+  place-items: center !important;
+}
+html[data-theme-choice] body.release-v1 .dashboard-check input {
+  width: 16px !important;
+  height: 16px !important;
+}
+html[data-theme-choice] body.release-v1 :is(.list-header, .organize-list-head, .dashboard-list-head) {
+  grid-template-columns: 28px minmax(0, 1fr) auto !important;
+}
+html[data-theme-choice] body.release-v1 .list-header > :last-child {
+  justify-self: end !important;
+  text-align: right !important;
+}
+html[data-theme-choice] body.release-v1 #page-manager .manager-list-card .organize-list-head.dashboard-list-head {
+  grid-template-columns: 28px minmax(0, 1fr) auto !important;
+}
+html[data-theme-choice] body.release-v1 #page-manager .organize-head-detected {
+  justify-self: end !important;
+  text-align: right !important;
+}

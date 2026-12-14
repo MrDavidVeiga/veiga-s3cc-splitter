@@ -99,3 +99,15 @@ test("Category column and list spacing match the Packer (David, 2026-12-13)", ()
   assert.ok(source.includes("row.style.top = `${index * rowHeight}px`;"));
   assert.ok(source.includes("row.style.height = `${rowHeight - 10}px`;"));
 });
+
+function fluentParityCss() {
+  return readFileSync(new URL("./winui-fluent-parity.css", import.meta.url), "utf8");
+}
+
+test("Progress message sits at the start of the topline, like the Packer (David, 2026-12-13)", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  // No state-subtitle class: its old centred empty-state rule
+  // (width:100%; text-align:center) pushed the message to the middle.
+  assert.ok(html.includes('<span id="busy-message" class="operation-progress-text"'));
+  assert.match(fluentParityCss(), /\.operation-progress-text \{[^}]*font-size: \.72rem !important;[^}]*font-weight: 700 !important;[^}]*text-align: left !important;/s);
+});

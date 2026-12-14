@@ -168,7 +168,7 @@
                 <div class="results-list-column">
   <section class="list-card manager-list-card">
     <div class="list-header">
-                    <span aria-hidden="true"></span>
+                    <label class="dashboard-check"><input id="select-visible" type="checkbox" /></label>
                     <span id="resource-list-header-package"></span>
                     <span id="resource-list-header-category" class="list-header-category"></span>
                   </div>
@@ -220,7 +220,7 @@
           <div id="busy-title" class="busy-title state-title">Reading package...</div>
           <div class="operation-progress operation-progress-card">
             <div class="operation-progress-topline">
-              <span id="busy-message" class="operation-progress-text state-subtitle" aria-live="polite">Building the resource list from the file.</span>
+              <span id="busy-message" class="operation-progress-text" aria-live="polite">Building the resource list from the file.</span>
               <strong id="busy-percent" class="operation-progress-percent">0%</strong>
             </div>
             <div class="operation-progress-track progress-track" role="progressbar" aria-labelledby="busy-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar" class="progress-fill"></span></div>

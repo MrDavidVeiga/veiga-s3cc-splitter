@@ -1096,8 +1096,10 @@ html[data-theme-choice] body.release-v1 #busy-state .operation-progress-text {
   min-width: 0;
   margin: 0;
   color: var(--winui-text-secondary);
-  font-size: .72rem;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1105,7 +1107,8 @@ html[data-theme-choice] body.release-v1 #busy-state .operation-progress-text {
 html[data-theme-choice] body.release-v1 #busy-state .operation-progress-percent {
   flex: 0 0 auto;
   color: var(--winui-text-primary);
-  font-size: .78rem;
+  font-size: 13px;
+  line-height: 16px;
 }
 html[data-theme-choice] body.release-v1 #busy-state .operation-progress-track {
   box-sizing: border-box;
