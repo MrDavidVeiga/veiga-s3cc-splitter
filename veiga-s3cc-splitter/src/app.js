@@ -145,7 +145,7 @@ const translations = {
     busyDefaultMessage: "Please wait.",
     busyReadTitle: "Reading package...",
     busyReadMessage: "Building the resource list from the file.",
-    cancelOperation: "Cancel operation",
+    cancelOperation: "Cancel",
     busyExportTitle: "Exporting...",
     busyExportMessage: "Saving resources to folder.",
     modalInfoTitle: "Information",
@@ -297,7 +297,7 @@ const translations = {
     busyDefaultMessage: "Aguarde.",
     busyReadTitle: "Lendo package...",
     busyReadMessage: "Montando a lista de recursos do arquivo.",
-    cancelOperation: "Cancelar operação",
+    cancelOperation: "Cancelar",
     busyExportTitle: "Exportando...",
     busyExportMessage: "Gravando recursos em pasta.",
     modalInfoTitle: "Informação",
@@ -449,7 +449,7 @@ const translations = {
     busyDefaultMessage: "Espera un momento.",
     busyReadTitle: "Leyendo package...",
     busyReadMessage: "Armando la lista de recursos del archivo.",
-    cancelOperation: "Cancelar operación",
+    cancelOperation: "Cancelar",
     busyExportTitle: "Exportando...",
     busyExportMessage: "Guardando recursos en la carpeta.",
     modalInfoTitle: "Información",
@@ -1090,7 +1090,9 @@ function render() {
 let cachedListCounts = { source: null, counts: null };
 function renderList() {
   const visibleResources = getVisibleResources();
-  const rowHeight = 76;
+  // Packer list spacing: 72px rows separated by a 10px gap, so the
+  // virtual pitch is 82px (the Packer's flex list uses gap: 10px).
+  const rowHeight = 82;
   const viewportHeight = Math.max(el.resourceList.clientHeight, rowHeight);
   const maxScrollTop = Math.max(0, visibleResources.length * rowHeight - viewportHeight);
   const scrollTop = Math.max(0, Math.min(state.listScrollTop || 0, maxScrollTop));
@@ -1101,7 +1103,7 @@ function renderList() {
   content.className = "resource-virtual-content";
   content.style.position = "relative";
   content.style.width = "100%";
-  content.style.height = `${visibleResources.length * rowHeight}px`;
+  content.style.height = `${Math.max(0, visibleResources.length * rowHeight - 10)}px`;
   el.resourceList.classList.add("resource-virtualized");
   // The historical styles use a flex column; a virtual spacer needs a block scrollport.
   el.resourceList.style.display = "block";
@@ -1165,7 +1167,7 @@ function renderList() {
     button.addEventListener("click", () => loadPreview(item));
 
     const pill = document.createElement("div");
-    pill.className = "type-pill";
+    pill.className = "resource-category";
     // Right column shows the CC content category (Sobrancelhas, Cabelo, Roupas…);
     // the resource type (CASP, OBJD) already sits under the title.
     const cats = Array.isArray(item?.contentCategories) ? item.contentCategories : [];
@@ -1173,13 +1175,13 @@ function renderList() {
     pill.textContent = cats.length ? (catLabels[cats[0]] || cats[0]) : "—";
 
     row.style.position = "absolute";
-    row.style.top = `${index * rowHeight + 4}px`;
+    row.style.top = `${index * rowHeight}px`;
     // The list card's 8px padding already insets the row, matching the Packer
-    // (whose rows inset only via the list padding). An extra inline offset here
+    // (whose rows inset only via the card padding). An extra inline offset here
     // pushed the selected row's accent ~8px further from the card edge.
     row.style.left = "0";
     row.style.width = "100%";
-    row.style.height = `${rowHeight - 8}px`;
+    row.style.height = `${rowHeight - 10}px`;
     row.style.boxSizing = "border-box";
     row.append(checkWrap, button, pill);
     content.appendChild(row);

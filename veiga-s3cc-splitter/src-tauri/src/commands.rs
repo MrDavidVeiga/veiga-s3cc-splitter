@@ -571,22 +571,12 @@ fn normalized_tone_name(name: &str) -> String {
     re.replace(name.trim(), "").to_string()
 }
 
-fn is_bodyhair_label(name: &str) -> bool {
-    let lower = name.trim().to_lowercase();
-    lower.starts_with("bhair")
-        || lower.contains("bodyhair")
-        || lower.contains("armhair")
-        || lower.contains("bellyhair")
-        || lower.contains("chestbellyhair")
-        || lower.contains("chesthair")
-        || lower.contains("leghair")
-        || lower.contains("lowerback")
-        || lower.contains("upperback")
-        || lower.contains("fullback")
-        || lower.contains("legs-calves_hair")
-        || lower.contains("arms_hair")
-        || lower.contains("belly_hair")
-        || lower.contains("chest_hair")
+/// Body hair is recognised by the CASP ClothingType (0x27..=0x2E, the
+/// s3pi BodyTypes), never by words in the file name.
+fn is_bodyhair_casp(entry: &DBPFEntry<'_>) -> bool {
+    casp_parse_core_fields(entry.data())
+        .map(|(clothing, _, _)| matches!(clothing, 0x00000027..=0x0000002E))
+        .unwrap_or(false)
 }
 
 fn normalized_bodyhair_name(name: &str) -> String {
@@ -626,7 +616,7 @@ fn build_casp_group_items(
         .filter(|entry| entry.resource_type == TYPE_CASP)
     {
         let label = object_display_label(package, entry, name_map);
-        if is_bodyhair_label(&label) {
+        if is_bodyhair_casp(entry) {
             let base = normalized_bodyhair_name(&label);
             bodyhair_groups.entry(base).or_default().push(entry);
         } else {
@@ -802,14 +792,13 @@ fn casp_accessories_subcategory(clothing: u32) -> Option<&'static str> {
 
 fn casp_folder_info(
     entry: &DBPFEntry<'_>,
-    name_map: &BTreeMap<u64, String>,
+    _name_map: &BTreeMap<u64, String>,
 ) -> Option<CaspFolderInfo> {
     if entry.resource_type != TYPE_CASP {
         return None;
     }
     let (clothing, data_type, age_gender) = casp_parse_core_fields(entry.data())?;
-    let label = name_map.get(&entry.instance).cloned().unwrap_or_default();
-    let is_body_hair = matches!(clothing, 0x00000027..=0x0000002E) || is_bodyhair_label(&label);
+    let is_body_hair = matches!(clothing, 0x00000027..=0x0000002E);
     if is_body_hair {
         return Some(CaspFolderInfo {
             main_category: "Hair".to_string(),
@@ -831,8 +820,12 @@ fn casp_folder_info(
             ("Accessories".to_string(), Some(sub.to_string()), true, true)
         } else {
             match clothing {
-                0x00000001 => ("Hair".to_string(), Some("Hair".to_string()), true, true),
-                0x00000003 => ("Hair".to_string(), Some("Hair".to_string()), true, true),
+                // s3pi CASPart ClothingType (BodyTypes): the category comes
+                // from this field alone, never from the file name.
+                0x00000001 | 0x00000002 => {
+                    ("Hair".to_string(), Some("Hair".to_string()), true, true)
+                }
+                0x00000003 => ("Face Parts".to_string(), None, true, true),
                 0x00000010 => ("Hair".to_string(), Some("Beard".to_string()), false, false),
                 0x00000016 => (
                     "Hair".to_string(),
@@ -840,9 +833,41 @@ fn casp_folder_info(
                     true,
                     false,
                 ),
-                0x00000004 | 0x00000005 | 0x00000006 | 0x00000007 => {
+                0x00000004 | 0x00000005 | 0x00000006 => {
                     ("Clothing".to_string(), None, true, true)
                 }
+                0x00000007 => (
+                    "Clothing".to_string(),
+                    Some("Shoes".to_string()),
+                    true,
+                    true,
+                ),
+                0x00000008 => (
+                    "Accessories".to_string(),
+                    Some("Accessories".to_string()),
+                    true,
+                    true,
+                ),
+                0x00000017 => ("Eyes".to_string(), None, true, true),
+                0x0000002F | 0x00000030 | 0x00000031 | 0x00000032 | 0x0000003B => (
+                    "Pet Parts".to_string(),
+                    Some("Pet Parts".to_string()),
+                    false,
+                    false,
+                ),
+                0x00000035 | 0x00000036 => (
+                    "Pet Parts".to_string(),
+                    Some("Pet Coats".to_string()),
+                    false,
+                    false,
+                ),
+                0x00000033 | 0x00000034 | 0x00000037 | 0x00000038 | 0x00000039
+                | 0x0000003A => (
+                    "Pet Parts".to_string(),
+                    Some("Pet Accessories".to_string()),
+                    false,
+                    false,
+                ),
                 _ => {
                     if (data_type & 0x00000010) != 0 {
                         (
@@ -878,28 +903,10 @@ fn push_unique_category(categories: &mut Vec<String>, category: &str) {
     }
 }
 
-fn casp_content_category(info: Option<CaspFolderInfo>, label: &str) -> &'static str {
-    let lowered = label.to_ascii_lowercase();
-
-    if lowered.contains("shoe") || lowered.contains("boot") || lowered.contains("sandal") {
-        return "Shoes";
-    }
-    if lowered.contains("eye") && !lowered.contains("eyebrow") {
-        return "Eyes";
-    }
-    if lowered.contains("face") {
-        return "Face Parts";
-    }
-    if lowered.contains("pet") && lowered.contains("coat") {
-        return "Pet Coats";
-    }
-    if lowered.contains("pet") && lowered.contains("accessor") {
-        return "Pet Accessories";
-    }
-    if lowered.contains("pet") {
-        return "Pet Parts";
-    }
-
+fn casp_content_category(info: Option<CaspFolderInfo>) -> &'static str {
+    // Category comes only from the CASP ClothingType parsed into
+    // CaspFolderInfo (the s3pi BodyTypes). Words in the file name must
+    // never decide it: a hair or makeup named "...Eye..." is not Eyes.
     let Some(info) = info else {
         return "Other CASP";
     };
@@ -909,12 +916,18 @@ fn casp_content_category(info: Option<CaspFolderInfo>, label: &str) -> &'static 
         ("Hair", Some("Beard")) => "Facial Hair",
         ("Hair", Some("Eyebrows")) => "Eyebrows",
         ("Hair", _) => "Hair",
+        ("Clothing", Some("Shoes")) => "Shoes",
         ("Clothing", _) => "Clothes",
         ("Accessories", _) => "Accessories",
         ("Makeup", Some("Moles" | "Freckles" | "Weathering" | "BirthMark")) => "Skin Details",
         ("Makeup", Some("Tattoo" | "TattooTemplate")) => "Tattoos",
         ("Makeup", Some("Dental")) => "Teeth",
         ("Makeup", _) => "Makeup",
+        ("Face Parts", _) => "Face Parts",
+        ("Eyes", _) => "Eyes",
+        ("Pet Parts", Some("Pet Coats")) => "Pet Coats",
+        ("Pet Parts", Some("Pet Accessories")) => "Pet Accessories",
+        ("Pet Parts", _) => "Pet Parts",
         _ => "Other CASP",
     }
 }
@@ -1025,10 +1038,9 @@ fn content_categories_for_key(
                 .and_then(|index| package.files.get(index));
 
             if let Some(entry) = entry {
-                let label = object_display_label(package, entry, name_map);
                 push_unique_category(
                     &mut categories,
-                    casp_content_category(casp_folder_info(entry, name_map), &label),
+                    casp_content_category(casp_folder_info(entry, name_map)),
                 );
             } else {
                 push_unique_category(&mut categories, "Other CASP");
@@ -6285,7 +6297,7 @@ fn selection_output_stem(
                         && entry.instance == first.instance
                 }) {
                     let label = object_display_label(package, entry, name_map);
-                    if is_bodyhair_label(&label) {
+                    if is_bodyhair_casp(entry) {
                         return sanitize_file_name(&format!(
                             "{}-BodyHair",
                             normalized_bodyhair_name(&label)
@@ -9527,41 +9539,56 @@ mod content_category_tests {
     #[test]
     fn classifies_core_casp_categories_exclusively() {
         assert_eq!(
-            casp_content_category(Some(casp("Hair", Some("Hair"))), ""),
+            casp_content_category(Some(casp("Hair", Some("Hair")))),
             "Hair"
         );
         assert_eq!(
-            casp_content_category(Some(casp("Hair", Some("Beard"))), ""),
+            casp_content_category(Some(casp("Hair", Some("Beard")))),
             "Facial Hair"
         );
         assert_eq!(
-            casp_content_category(Some(casp("Hair", Some("Eyebrows"))), ""),
+            casp_content_category(Some(casp("Hair", Some("Eyebrows")))),
             "Eyebrows"
         );
         assert_eq!(
-            casp_content_category(Some(casp("Hair", Some("Body Hair"))), ""),
+            casp_content_category(Some(casp("Hair", Some("Body Hair")))),
             "Body Hair"
         );
         assert_eq!(
-            casp_content_category(Some(casp("Accessories", Some("Rings"))), ""),
+            casp_content_category(Some(casp("Accessories", Some("Rings")))),
             "Accessories"
         );
         assert_eq!(
-            casp_content_category(Some(casp("Clothing", None)), ""),
+            casp_content_category(Some(casp("Clothing", None))),
             "Clothes"
         );
-        assert_eq!(casp_content_category(None, ""), "Other CASP");
+        assert_eq!(casp_content_category(None), "Other CASP");
     }
 
     #[test]
-    fn classifies_special_casp_name_fallbacks() {
-        assert_eq!(casp_content_category(None, "Creator_WinterBoot"), "Shoes");
-        assert_eq!(casp_content_category(None, "CustomEye"), "Eyes");
-        assert_eq!(casp_content_category(None, "PetCoatLong"), "Pet Coats");
+    fn classifies_by_clothing_type_never_by_name() {
+        // David, 2026-12-13: hair/makeup with "Eye" in the file name were
+        // landing in Eyes. The CASP ClothingType (s3pi BodyTypes) decides:
+        // EyeColor -> Eyes, Shoes -> Shoes, Face -> Face Parts, pet types.
+        assert_eq!(casp_content_category(Some(casp("Eyes", None))), "Eyes");
         assert_eq!(
-            casp_content_category(None, "PetAccessoryCollar"),
+            casp_content_category(Some(casp("Clothing", Some("Shoes")))),
+            "Shoes"
+        );
+        assert_eq!(
+            casp_content_category(Some(casp("Face Parts", None))),
+            "Face Parts"
+        );
+        assert_eq!(
+            casp_content_category(Some(casp("Pet Parts", Some("Pet Coats")))),
+            "Pet Coats"
+        );
+        assert_eq!(
+            casp_content_category(Some(casp("Pet Parts", Some("Pet Accessories")))),
             "Pet Accessories"
         );
+        // No parsed CASP info means no guessing from the name either.
+        assert_eq!(casp_content_category(None), "Other CASP");
     }
 
     #[test]

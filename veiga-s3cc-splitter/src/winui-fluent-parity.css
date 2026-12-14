@@ -1,8 +1,6 @@
 /* WinUI 3 / Fluent 2 fidelity — the shared polish the Standard tooling grew:
  * Fluent focus visuals, a neutral disabled fill, and the social-footer icon
- * resting/hover treatment. List-header typography, the category column and the
- * bulk scan counter stay out: this tool has no column labels, no CC-category
- * list and opens a single package rather than scanning thousands. */
+ * resting/hover treatment. */
 
 /* Social footer icons: resting in the secondary text color, hover/focus lift
  * (-2px) with the accent-low fill, accent outline and accent-hover glyph —
@@ -128,4 +126,27 @@ html[data-theme-choice] body.release-v1 .winui-social-footer .build-id {
  * (which rendered (61,61,61) — a visibly different, darker tone). */
 html[data-theme-choice] body.release-v1 .resource-row.active {
   background: rgba(255, 255, 255, 0.08) !important;
+}
+
+
+/* Category column = Packer exactly (David, 2026-12-13): plain right-aligned
+ * text in the muted colour, no pill/badge background. Mirrors the Packer's
+ * .package-category rule in its manager-parity.css. */
+html[data-theme-choice] body.release-v1 #results-state .resource-row .resource-category {
+  justify-self: end;
+  align-self: center;
+  min-width: 0;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }

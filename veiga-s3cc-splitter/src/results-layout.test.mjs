@@ -87,3 +87,15 @@ test("Social pinned Manager-style, preview bottom = list bottom, Remove label sh
 test("Footer buttons share equal columns", () => {
   assert.ok(strictCss.includes("grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important"));
 });
+
+test("Category column and list spacing match the Packer (David, 2026-12-13)", () => {
+  const fluentParity = readFileSync(new URL("./winui-fluent-parity.css", import.meta.url), "utf8");
+  // Plain right-aligned category text, no pill.
+  assert.ok(source.includes('pill.className = "resource-category"'));
+  assert.ok(!source.includes('pill.className = "type-pill"'));
+  assert.match(fluentParity, /\.resource-category \{[^}]*text-align: right;[^}]*color: var\(--muted\);[^}]*font-size: \.78rem;[^}]*font-weight: 400;[^}]*background: transparent;/s);
+  // Packer spacing: 72px rows + 10px gap = 82px virtual pitch.
+  assert.ok(source.includes("const rowHeight = 82;"));
+  assert.ok(source.includes("row.style.top = `${index * rowHeight}px`;"));
+  assert.ok(source.includes("row.style.height = `${rowHeight - 10}px`;"));
+});
