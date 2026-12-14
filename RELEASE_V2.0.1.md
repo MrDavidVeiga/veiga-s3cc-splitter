@@ -10,6 +10,10 @@ Manutenção com padronização de interface no WinUI 3, alinhando o Splitter ao
 - Lista igual à do Packer: cor da linha selecionada, inset de 8px e espaçamento vertical de 10px.
 - Foco, estados desabilitados e hover dos ícones sociais unificados; acento do tema EA App mantido azul.
 
+- Mensagem do popup de progresso alinhada ao início, como no Packer.
+- Categoria só pelo ClothingType do CASP, nunca pelo nome do arquivo.
+- Botões de janela (minimizar/maximizar/fechar) padronizados com Packer/Manager.
+
 ## Downloads
 
 Windows x64, x86 e ARM64; Linux x64, x86 e ARM64; macOS Intel e Apple Silicon. Cada pacote traz o executável portátil e os checksums SHA256.
