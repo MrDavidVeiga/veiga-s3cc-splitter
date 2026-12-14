@@ -30,6 +30,8 @@ A WinUI 3 consistency pass that standardizes the Splitter's interface on the sha
 - **Selected-row fill** matched to the Packer (white overlay at 8%, replacing the darker grey it used).
 - **Row inset and spacing** corrected: the selected-row accent sits 8px from the list-card edge, and rows use 10px vertical spacing, matching the Packer.
 - Focus outline (high-contrast), neutral disabled fill, and social-footer icon hover states unified with the Packer and Manager.
+- Progress popup message sits at the start of the card, like the Packer, instead of near the middle.
+- Category recognition no longer reads the file name: only the CASP ClothingType (s3pi BodyTypes) decides, so hair/makeup/clothing with "eye" in the title no longer land in Eyes; Scalp, Face, Shoes, FirstAccessory, EyeColor and pet types now classify correctly, including export folders.
 
 ### Improved
 
