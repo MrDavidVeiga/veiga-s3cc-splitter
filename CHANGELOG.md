@@ -1,5 +1,40 @@
 # Changelog — Veiga's S3CC Splitter
 
+## V2.0.1 — Maintenance release (2026-12-14)
+
+**Release branch:** `main`
+
+**Version:** `2.0.1` across the Tauri app and Rust workspace.
+
+### Summary — changes since V2.0.0
+
+A WinUI 3 consistency pass that standardizes the Splitter's interface on the shared Manager/Packer design, plus layout and list refinements.
+
+### Added
+
+- **Column headers above the resource list** ("Package" / "Categoria"), matching the Packer and Manager.
+- **Startup message popup**, consistent with the Manager and Packer.
+
+### Changed
+
+- The right-hand column shows the **CC content category** (derived from the CASP ClothingType) as plain text, instead of the resource type (CASP/OBJD), which already appears under the item title.
+- **Version label moved above the social divider** and **removed from the title bar** — the title bar shows the app name only; the version stays in the OS window/taskbar title.
+- **Standard geometry aligned with the Manager/Packer:** header height, search field (magnifier and placeholder), filter, checkbox column, header "select visible" control, mode tabs (no strip behind them), and general spacing.
+- Theme button uses the palette icon.
+- Sidebar runs full height with a fixed social row pinned to its bottom; footer button widths equalized; footer sits within the list width.
+- Single-action dialogs no longer show a close "X".
+- EA App theme accent kept blue (`#276AFC`).
+
+### Fixed
+
+- **Selected-row fill** matched to the Packer (white overlay at 8%, replacing the darker grey it used).
+- **Row inset and spacing** corrected: the selected-row accent sits 8px from the list-card edge, and rows use 10px vertical spacing, matching the Packer.
+- Focus outline (high-contrast), neutral disabled fill, and social-footer icon hover states unified with the Packer and Manager.
+
+### Improved
+
+- The shared WinUI 3 standard (Fluent controls, fonts, radii, focus, density) is applied across the list box, rows, preview, headers and dividers, consistent with the Manager and Packer.
+
 ## V2.0.0 — Final release
 
 **Release branch:** `main`
