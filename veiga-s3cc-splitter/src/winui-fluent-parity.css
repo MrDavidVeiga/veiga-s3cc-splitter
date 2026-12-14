@@ -285,3 +285,45 @@ html[data-theme-choice] body.release-v1 .results-actions {
   height: 32px !important;
   align-items: center !important;
 }
+/* Caption buttons identical in the three tools (David 2026-12-14). */
+html[data-theme-choice] body.release-v1 .winui-caption-buttons {
+  align-self: stretch !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button {
+  width: 46px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--winui-text-primary) !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  cursor: default !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button:hover {
+  background: var(--winui-control-fill-hover) !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-buttons button:active {
+  background: var(--winui-control-fill-pressed) !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-buttons .winui-caption-close:hover {
+  background: #c42b1c !important;
+  color: #fff !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-buttons .winui-caption-close:active {
+  background: #a82418 !important;
+  color: #fff !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-icon {
+  width: 12px !important;
+  height: 12px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1 !important;
+  stroke-linecap: square !important;
+}
+html[data-theme-choice] body.release-v1 .winui-caption-icon[hidden] { display: none !important; }
