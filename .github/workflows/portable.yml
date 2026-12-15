@@ -1,6 +1,6 @@
 name: Portable Builds
 
-run-name: V2.0.0 final portable build by @${{ github.actor }}
+run-name: V2.0.1 portable build by @${{ github.actor }}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: Publish the V2.0.0 release after all platform builds pass
+        description: Publish the V2.0.1 release after all platform builds pass
         required: false
         type: boolean
         default: false
@@ -37,49 +37,49 @@ jobs:
             target: ""
             build_args: --no-bundle
             binary_name: veiga-s3cc-splitter.exe
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_Windows_x64
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_Windows_x64
 
           - platform: windows-2022
             target: i686-pc-windows-msvc
             build_args: --target i686-pc-windows-msvc --no-bundle
             binary_name: veiga-s3cc-splitter.exe
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_Windows_x86
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_Windows_x86
 
           - platform: windows-11-arm
             target: aarch64-pc-windows-msvc
             build_args: --target aarch64-pc-windows-msvc --no-bundle
             binary_name: veiga-s3cc-splitter.exe
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_Windows_ARM64
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_Windows_ARM64
 
           - platform: ubuntu-22.04
             target: ""
             build_args: --no-bundle
             binary_name: veiga-s3cc-splitter
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_Linux_x64
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_Linux_x64
 
           - platform: ubuntu-22.04
             target: i686-unknown-linux-gnu
             build_args: --target i686-unknown-linux-gnu --no-bundle
             binary_name: veiga-s3cc-splitter
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_Linux_x86
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_Linux_x86
 
           - platform: ubuntu-22.04-arm
             target: aarch64-unknown-linux-gnu
             build_args: --target aarch64-unknown-linux-gnu --no-bundle
             binary_name: veiga-s3cc-splitter
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_Linux_ARM64
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_Linux_ARM64
 
           - platform: macos-15-intel
             target: x86_64-apple-darwin
             build_args: --target x86_64-apple-darwin --no-bundle
             binary_name: veiga-s3cc-splitter
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_macOS_Intel
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_macOS_Intel
 
           - platform: macos-15
             target: aarch64-apple-darwin
             build_args: --target aarch64-apple-darwin --no-bundle
             binary_name: veiga-s3cc-splitter
-            artifact_name: Veigas_S3CC_Splitter_V2.0.0_macOS_Apple_Silicon
+            artifact_name: Veigas_S3CC_Splitter_V2.0.1_macOS_Apple_Silicon
 
     runs-on: ${{ matrix.platform }}
 
