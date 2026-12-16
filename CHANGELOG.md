@@ -17,7 +17,8 @@ A WinUI 3 consistency pass that standardizes the Splitter's interface on the sha
 
 ### Changed
 
-- The right-hand column shows the **CC content category** (derived from the CASP ClothingType) as plain text, instead of the resource type (CASP/OBJD), which already appears under the item title.
+- The right-hand column shows the **CC content category** (derived from the CASP ClothingType) as plain text, instead of the resource type (CASP/OBJD).
+- **Resource rows show only the resource name**, at the Packer's list font size; the type (CASP/OBJD) and Type/Group lines left the list. The preview sidebar now follows the Packer's layout: name, resource type (CASP/OBJD) where the Packer shows the source, and the full **TGI** (replacing the old Instance line).
 - **Version label moved above the social divider** and **removed from the title bar** — the title bar shows the app name only; the version stays in the OS window/taskbar title.
 - **Standard geometry aligned with the Manager/Packer:** header height, search field (magnifier and placeholder), filter, checkbox column, header "select visible" control, mode tabs (no strip behind them), and general spacing.
 - Theme button uses the palette icon.

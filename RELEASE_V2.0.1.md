@@ -13,6 +13,7 @@ Manutenção com padronização de interface no WinUI 3, alinhando o Splitter ao
 - Mensagem do popup de progresso alinhada ao início, como no Packer.
 - Categoria só pelo ClothingType do CASP, nunca pelo nome do arquivo.
 - Botões de janela (minimizar/maximizar/fechar) padronizados com Packer/Manager.
+- Lista só com o nome do recurso, na fonte da lista do Packer; tipo (CASP/OBJD) e TGI completo foram para a sidebar de pré-visualização, no layout do Packer.
 
 ## Downloads
 

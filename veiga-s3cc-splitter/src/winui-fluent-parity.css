@@ -151,6 +151,13 @@ html[data-theme-choice] body.release-v1 #results-state .resource-row .resource-c
   background: transparent;
 }
 
+/* List name = Packer exactly (David, 2026-12-15): rows show only the
+ * resource name, at the Packer's list font size (1rem, its
+ * .package-row .package-name rule in manager-parity.css). */
+html[data-theme-choice] body.release-v1 #results-state .resource-row .resource-name {
+  font-size: 1rem;
+}
+
 /* ===== S3CC standard (Manager = Packer = Splitter, David 2026-12-13) =====
    Identical block in the last-loaded stylesheet of all three tools.
    Values measured from the Manager, the reference. Do not edit in one
@@ -327,3 +334,8 @@ html[data-theme-choice] body.release-v1 .winui-caption-icon {
   stroke-linecap: square !important;
 }
 html[data-theme-choice] body.release-v1 .winui-caption-icon[hidden] { display: none !important; }
+
+/* Preview sidebar meta (type + TGI) keeps its line break, like the Packer. */
+html[data-theme-choice] body.release-v1 #preview-meta {
+  white-space: pre-line;
+}

@@ -128,7 +128,7 @@ const translations = {
       "Other Build": "Other Build",
     },
     searchPlaceholder: "Search by name, Instance ID or TGI",
-    instanceLabel: "Instance",
+    tgiLabel: "TGI",
     duplicateLabel: (count) => `Duplicate ×${count}`,
     duplicateHint: "Verified duplicate logical content. Names alone are never used to make this classification.",
     tgiConflictLabel: (count) => `TGI conflict ×${count}`,
@@ -280,7 +280,7 @@ const translations = {
       "Other Build": "Outros de Construção",
     },
     searchPlaceholder: "Buscar por nome, Instance ID ou TGI",
-    instanceLabel: "Instância",
+    tgiLabel: "TGI",
     duplicateLabel: (count) => `Duplicado ×${count}`,
     duplicateHint: "Conteúdo lógico duplicado verificado. O nome sozinho nunca é usado para esta classificação.",
     tgiConflictLabel: (count) => `Conflito de TGI ×${count}`,
@@ -432,7 +432,7 @@ const translations = {
       "Other Build": "Otros de Construcción",
     },
     searchPlaceholder: "Buscar por nombre, Instance ID o TGI",
-    instanceLabel: "Instancia",
+    tgiLabel: "TGI",
     duplicateLabel: (count) => `Duplicado ×${count}`,
     duplicateHint: "Contenido lógico duplicado verificado. El nombre por sí solo nunca se usa para esta clasificación.",
     tgiConflictLabel: (count) => `Conflicto TGI ×${count}`,
@@ -581,8 +581,7 @@ const el = {
   previewThumb: document.querySelector("#preview-thumb"),
   previewEmpty: document.querySelector("#preview-empty"),
   previewName: document.querySelector("#preview-name"),
-  previewKind: document.querySelector("#preview-kind"),
-  previewKey: document.querySelector("#preview-key"),
+  previewMeta: document.querySelector("#preview-meta"),
   previewTitle: document.querySelector(".preview-title"),
   emptyTitle: document.querySelector("#empty-state .state-title"),
   emptySubtitle: document.querySelector("#empty-state .state-subtitle"),
@@ -777,10 +776,6 @@ async function cancelCurrentOperation() {
 
 function getDisplayType(item) {
   return item?.kind || item?.type || item?.resourceType || "";
-}
-
-function getDisplayDetails(item) {
-  return item?.details || item?.detail || "";
 }
 
 function normalizedInstanceQuery(query) {
@@ -1126,9 +1121,6 @@ function renderList() {
 
   for (let index = firstIndex; index < lastIndex; index++) {
     const item = visibleResources[index];
-    const displayType = getDisplayType(item);
-    const displayDetails = getDisplayDetails(item);
-
     const sameNameCount = sameNameCountForItem(item, sameNameCounts);
     const relation = displayRelationForItem(item, sameNameCount);
     const row = document.createElement("div");
@@ -1149,35 +1141,29 @@ function renderList() {
     const button = document.createElement("button");
     button.className = "resource-button";
 
-    let sameNameBadge = "";
-    const metaLines = [];
-    if (displayType) metaLines.push(displayType);
-    if (displayDetails) metaLines.push(displayDetails);
+    // Row shows only the resource name (David, 2026-12-15); the type
+    // (CASP/OBJD) and TGI live in the preview sidebar, like the Packer.
+    let relationBadge = "";
     if (relation?.kind === "tgi-conflict") {
-      metaLines.push(
-        `<span class="tgi-conflict-badge" title="${t("tgiConflictHint")}">${t("tgiConflictLabel", relation.count)}</span>`,
-      );
+      relationBadge = `<span class="tgi-conflict-badge" title="${t("tgiConflictHint")}">${t("tgiConflictLabel", relation.count)}</span>`;
     } else if (relation?.kind === "duplicate") {
-      metaLines.push(
-        `<span class="duplicate-badge" title="${t("duplicateHint")}">${t("duplicateLabel", relation.count)}</span>`,
-      );
+      relationBadge = `<span class="duplicate-badge" title="${t("duplicateHint")}">${t("duplicateLabel", relation.count)}</span>`;
     } else if (relation?.kind === "same-name") {
-      sameNameBadge = `<span class="same-name-badge" title="${t("sameNameHint")}">${t("sameNameLabel", relation.count)}</span>`;
+      relationBadge = `<span class="same-name-badge" title="${t("sameNameHint")}">${t("sameNameLabel", relation.count)}</span>`;
     }
 
     button.innerHTML = `
       <div class="resource-heading">
         <div class="resource-name">${item.label}</div>
-        ${sameNameBadge}
+        ${relationBadge}
       </div>
-      <div class="resource-meta">${metaLines.join("<br />")}</div>
     `;
     button.addEventListener("click", () => loadPreview(item));
 
     const pill = document.createElement("div");
     pill.className = "resource-category";
     // Right column shows the CC content category (Sobrancelhas, Cabelo, Roupas…);
-    // the resource type (CASP, OBJD) already sits under the title.
+    // the resource type (CASP, OBJD) sits in the preview sidebar.
     const cats = Array.isArray(item?.contentCategories) ? item.contentCategories : [];
     const catLabels = t("filterLabels") || {};
     pill.textContent = cats.length ? (catLabels[cats[0]] || cats[0]) : "—";
@@ -1209,8 +1195,7 @@ function renderPreview() {
     el.previewThumb.classList.remove("hidden");
     el.previewEmpty.classList.add("hidden");
     el.previewName.textContent = "";
-    el.previewKind.textContent = "";
-    el.previewKey.textContent = "";
+    if (el.previewMeta) el.previewMeta.textContent = "";
     return;
   }
 
@@ -1225,16 +1210,15 @@ function renderPreview() {
     el.previewEmpty.classList.add("hidden");
   }
 
+  // Sidebar like the Packer's (David, 2026-12-15): name, resource type
+  // (CASP/OBJD) where the Packer shows the source, then the full TGI.
   const displayType = getDisplayType(state.preview);
-  const displayDetails = getDisplayDetails(state.preview);
+  const meta = [];
+  if (displayType) meta.push(displayType);
+  if (state.preview.key) meta.push(`${t("tgiLabel")}: ${state.preview.key}`);
 
   el.previewName.textContent = state.preview.label;
-  el.previewKind.textContent = displayDetails
-    ? `${displayType} • ${displayDetails}`
-    : displayType;
-  const keyParts = String(state.preview.key || "").split("-");
-  const instance = keyParts.length >= 3 ? keyParts[2] : "";
-  el.previewKey.textContent = instance ? `${t("instanceLabel")}: ${instance}` : "";
+  if (el.previewMeta) el.previewMeta.textContent = meta.join("\n");
 }
 
 function handleSelectionClick(key, event) {
